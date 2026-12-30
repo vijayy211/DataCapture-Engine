@@ -1,0 +1,98 @@
+key: amfi_sif_ter
+name: "AMFI - SIF Total Expense Ratio"
+kind: json_api
+owner: "Data Entry - SIF"
+notes: >
+  Paginated JSON. The server clamps pageSize to 100 whatever is asked for, and
+  honours "page" only -- "pageNumber" is accepted and silently ignored, so every
+  request comes back as page 1. The loop stops on meta.pageCount.
+
+fetch:
+  # direct, measured 2026-12-23: HTTP 200 in 0.9s, same 5,549 bytes
+  # as zyte. amfiindia.com used to fail the corporate TLS check
+  # (Forward UnTrust CA), which is why this was on zyte. It is
+  # reachable again. If it starts failing, put back: fetcher: zyte
+  fetcher: direct
+  # If direct is blocked or refused, the run retries through Zyte by itself
+  # instead of failing. It is NOT silent: the run reports FETCHER_FELL_BACK,
+  # so you find out the day a site starts blocking you, not at the next bill.
+  fallback: [zyte]
+  # A block page is often HTTP 200 with a short body, so a status check alone
+  # is not enough. This feed is ~5.5 KB; anything under 1 KB is not it.
+  fallback_min_bytes: 1024
+  url: "https://www.amfiindia.com/api/sif-populate-te-rdata-revised"
+  method: GET
+  # The TER page hands out the cookie the API expects.
+  warm_up_url: "https://www.amfiindia.com/sif/ter-of-mf-schemes"
+  params:
+    monthYear: "{mm_yyyy}"
+  timeout: 60
+  retries: 4
+  pagination:
+    enabled: true
+    param: "page"
+    size_param: "pageSize"
+    default_size: 100
+    page_count_path: "meta.pageCount"
+    max_pages: 60
+
+parse:
+  root: "data"
+
+# `synonyms` are not hypothetical here: the aliases below are the names AMFI
+# used before, carried over from the existing SIRIUS collector. A revert to an
+# old name is re-mapped automatically with no code change.
+fields:
+  - { target: "NSDL Scheme Code", source: "NSDL", required: true,
+      synonyms: ["NSDL_Scheme_Code", "SchemeCode"], pattern: "nsdl.*code" }
+  - { target: "Fund Name",        source: "Scheme_Name", required: true,
+      synonyms: ["SchemeName", "Scheme Name"], pattern: "scheme.*name" }
+  - { target: "Fund Type",        source: "SchemeType_Desc",
+      synonyms: ["SchemeType", "Scheme_Type"] }
+  - { target: "Scheme Category",  source: "SchemeCat_Desc",
+      synonyms: ["SchemeCategory", "SchemeCat"] }
+  - { target: "TER Date",         source: "TER_Date", type: date,
+      date_formats: ["%d-%b-%Y", "%Y-%m-%d"] }
+  - { target: "TER Year",         source: "TER_Year" }
+  - { target: "SIF ID",           source: "SIF_Id", synonyms: ["SIFId", "SIF_ID"] }
+  - { target: "Regular - Base Expense Ratio", source: "R_BER", type: decimal,
+      synonyms: ["R_BaseTER"], pattern: "^r_(ber|baseter)$" }
+  - { target: "Regular - Brokerage Cost",     source: "R_BrokerageCost", type: decimal,
+      synonyms: ["R_6A_B"] }
+  - { target: "Regular - Transaction Cost",   source: "R_TransactionCost", type: decimal,
+      synonyms: ["R_6A_C"] }
+  - { target: "Regular - Statutory Levies",   source: "R_StatutoryLevies", type: decimal,
+      synonyms: ["R_GST"] }
+  - { target: "Regular - Total TER",          source: "R_TER", type: decimal,
+      required: true, synonyms: ["galat_col"] }
+  - { target: "Direct - Base Expense Ratio",  source: "D_BER", type: decimal,
+      synonyms: ["D_BaseTER"] }
+  - { target: "Direct - Brokerage Cost",      source: "D_BrokerageCost", type: decimal,
+      synonyms: ["D_6A_B"] }
+  - { target: "Direct - Transaction Cost",    source: "D_TransactionCost", type: decimal,
+      synonyms: ["D_6A_C"] }
+  - { target: "Direct - Statutory Levies",    source: "D_StatutoryLevies", type: decimal,
+      synonyms: ["D_GST"] }
+  - { target: "Direct - Total TER",           source: "D_TER", type: decimal,
+      required: true, synonyms: ["D_TotalTER"] }
+
+validation:
+  min_rows: 1
+  unique_key: ["NSDL Scheme Code", "TER Date"]
+  max_null_ratio: 0.30
+  numeric_ranges:
+    # NOT a business rule yet -- a placeholder wide enough to catch a decimal
+    # shift or a percent/fraction mix-up. The live feed carries values above 5,
+    # so ASK BUSINESS for the real SIF TER ceiling before narrowing this.
+    "Regular - Total TER": [0, 10]
+    "Direct - Total TER": [0, 10]
+
+# fetcher: zyte -- NOT for bot protection. As of 2026-12-22 the corporate
+# firewall signs amfiindia.com with its Forward UnTrust CA (it cannot validate
+# AMFI's own chain), so direct HTTPS fails with CERTIFICATE_VERIFY_FAILED.
+# Zyte fetches from its own network, so the problem does not arise.
+# Revert to direct once the network team clears amfiindia.com.
+
+# What we want from this site, in words. Claude reads it when it has to decide
+# something; a normal run does not. Edit it when the wish changes.
+data_requirement: "The Total Expense Ratio (TER) of every SIF scheme for the current month, from AMFI: one row per scheme and date, with the regular and the direct plan and their parts (base expense ratio, brokerage, transaction cost, statutory levies). SIF only, not ordinary mutual funds."
