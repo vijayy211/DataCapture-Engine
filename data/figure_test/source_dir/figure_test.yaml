@@ -1,0 +1,21 @@
+key: figure_test
+name: "Single figure test"
+kind: text
+data_requirement: "The current, official repo rate. Not an old one, not a forecast, not an example."
+fetch:
+  url: "https://www.bankbazaar.com/home-loan/repo-rate.html"
+parse:
+  shape: single
+  sentences: { type: percent, others: ["reverse repo rate"] }
+match:
+  name: label
+  value: value
+  only: ["repo rate"]
+  order: false
+  confidence: 80
+  seen: { "repo rate": "1 of 10" }
+fields:
+  - { target: "Name", source: "label", required: true }
+  - { target: "Value", source: "value", required: true }
+validation:
+  min_rows: 1
