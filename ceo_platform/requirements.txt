@@ -1,6 +1,5 @@
 # The platform
 streamlit==1.69.0
-xlwt==1.3.0
 
 # The capture engine in ../src, same versions as ../requirements.txt
 requests==2.34.2

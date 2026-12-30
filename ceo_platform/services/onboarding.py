@@ -6,8 +6,6 @@ settings file, the checks and the two proof runs are the engine's own.
 """
 from __future__ import annotations
 
-import csv
-import io
 import json
 import re
 from dataclasses import dataclass
@@ -23,7 +21,6 @@ from .assistant import MEANINGS, choose, meaning_of
 from .engine import Box, Report, Site
 
 from datacapture.models import FieldSpec                # noqa: E402
-from datacapture.parsers import excel_parser            # noqa: E402
 
 MAX_BYTES = 5_000_000
 CATEGORIES = {
@@ -35,37 +32,35 @@ CATEGORIES = {
     "Other": [],
 }
 SAMPLES = {
-    "Excel file with title rows": ("NAV", "Sahyadri MF new NAV file",
-                                   f"{d.AMC}/reports/nav-statement.xlsx",
-                                   lambda: d.xlsx(["Code", "Fund Name", "As on", "NAV per Unit",
-                                                   "Net Assets (Rs. Cr)"], d.NAV_ROWS,
-                                                  ["Sahyadri Mutual Fund", "NAV statement"])),
-    "Web page with two tables": ("Portfolio disclosure", "Sahyadri MF portfolio page",
-                                 f"{d.AMC}/portfolio",
-                                 lambda: d.page("Portfolio", "<h2>Our fund managers</h2>"
-                                                + d.html_table(["Name", "Experience"],
-                                                               [["Manager A", "12 years"],
-                                                                ["Manager B", "9 years"]])
-                                                + "<h2>Equity portfolio as on 30 November 2026"
-                                                "</h2>" + d.html_table(d.PORTFOLIO_HEADER,
-                                                                       d.EQUITY))),
-    "CSV file": ("NAV", "Sahyadri MF NAV feed", f"{d.AMC}/feeds/nav.csv",
-                 lambda: d.csv(d.NAV_HEADER, d.NAV_ROWS)),
+    "API with nested records": (
+        "NAV", "Sahyadri MF new NAV API", f"{d.AMC}/api/v2/nav-statement",
+        lambda: d.api(["code", "fundName", "asOnDate", "navPerUnit", "netAssetsCr"], d.NAV_ROWS,
+                      "result.schemes", notices=[{"id": 1, "text": "Holiday on 26 January"}])),
+    "Web page with two tables": (
+        "Portfolio disclosure", "Sahyadri MF portfolio page", f"{d.AMC}/portfolio",
+        lambda: d.page("Portfolio", "<h2>Our fund managers</h2>"
+                       + d.html_table(["Name", "Experience"],
+                                      [["Manager A", "12 years"], ["Manager B", "9 years"]])
+                       + "<h2>Equity portfolio as on 30 November 2026</h2>"
+                       + d.html_table(d.PORTFOLIO_HEADER, d.EQUITY))),
+    "Web page with one table": (
+        "Index / benchmark", "National Rates Bulletin index values", f"{d.RATES}/indices",
+        lambda: d.page("Indices", "<h2>Closing index values</h2>"
+                       + d.html_table(["Index", "Date", "Close"], d.INDEX_ROWS),
+                       "National Rates Bulletin (made up)")),
 }
 
 
 @dataclass(frozen=True)
 class Layout:
     """What was found in the sample."""
-    kind: str                   # excel | delimited | text
+    kind: str                   # json_api | text
     label: str                  # for people
     headers: list[str]
     rows: list[list[str]]
-    header_row: int = 0
-    sheet: str = ""
-    delimiter: str = ","
-    heading: str = ""
-    skipped: str = ""           # what else was in the file
+    root: str = ""              # API: where the records stand in the answer
+    heading: str = ""           # web page: the heading above the table
+    skipped: str = ""           # what else was there
 
 
 class CannotRead(ValueError):
@@ -90,45 +85,49 @@ def key_of(name: str) -> str:
 
 
 def analyse(content: bytes) -> Layout:
-    """Find the format and the table. Looks at the content, not at the file name."""
+    """Find out whether this is a web page or an API answer, and where the records are."""
     if len(content) > MAX_BYTES:
         raise CannotRead("The sample is larger than 5 MB.")
-    if content.startswith(b"%PDF"):
-        raise CannotRead("This is a PDF. The engine does not read PDF today.")
     try:
-        if content.startswith((excel_parser.XLSX_MAGIC, excel_parser.XLS_MAGIC)):
-            return _workbook(content)
-        if excel_parser.looks_like_html(content) or b"<table" in content.lower():
+        text = content.decode("utf-8-sig").strip()
+    except UnicodeDecodeError:
+        raise CannotRead(ONLY) from None
+    try:
+        if text.startswith("<"):
             return _web_page(content)
-        return _text_file(content)
+        if text.startswith(("{", "[")):
+            return _api(text)
     except CannotRead:
         raise
-    except Exception as exc:        # any library error on a file the user gave
-        raise CannotRead(f"The file could not be read ({type(exc).__name__}).") from exc
+    except Exception as exc:        # any library error on a sample the user gave
+        raise CannotRead(f"The sample could not be read ({type(exc).__name__}).") from exc
+    raise CannotRead(ONLY)
 
 
-def _workbook(content: bytes) -> Layout:
-    cells = [[_show(c) for c in row] for row in excel_parser.matrix(content, 0)]
-    # the engine counts from the first row of the sheet
-    at = _header_row(cells)
-    new = content.startswith(excel_parser.XLSX_MAGIC)
-    return Layout("excel", "Excel workbook (XLSX)" if new else "Excel workbook (old XLS)",
-                  *_table(cells, at), header_row=at,
-                  skipped=f"{at} title row{'s' * (at != 1)} above the column names" if at else "")
+ONLY = "This is neither a web page nor an API answer. Use a saved page (HTML) or a JSON answer."
 
 
-def _text_file(content: bytes) -> Layout:
-    text = content.decode("utf-8-sig", errors="replace")
-    if "\0" in text or not text.strip():
-        raise CannotRead("The format is not known. Use Excel, CSV or a saved web page.")
-    first = text.splitlines()[0]
-    delimiter = max(",;|\t", key=first.count)
-    if not first.count(delimiter):
-        raise CannotRead("No columns were found. Use Excel, CSV or a saved web page.")
-    cells = [row for row in csv.reader(io.StringIO(text), delimiter=delimiter)]
-    name = {",": "comma", ";": "semicolon", "|": "pipe", "\t": "tab"}[delimiter]
-    return Layout("delimited", f"Text file with columns ({name})", *_table(cells, 0),
-                  delimiter=delimiter)
+def _api(text: str) -> Layout:
+    found = []
+
+    def look(value: Any, path: str) -> None:
+        if isinstance(value, dict):
+            for key, inner in value.items():
+                look(inner, f"{path}.{key}".lstrip("."))
+        elif isinstance(value, list) and value and all(isinstance(r, dict) for r in value):
+            found.append((len(value) * len(value[0]), path, value))
+    look(json.loads(text), "")
+    if not found:
+        raise CannotRead("The answer has no list of records.")
+    _, root, records = max(found, key=lambda f: f[0])
+    # a field that is itself a list or a group is not a column
+    headers = [k for k, v in records[0].items() if not isinstance(v, (dict, list))]
+    if not headers:
+        raise CannotRead("The records of the answer have no simple fields.")
+    others = len(found) - 1
+    return Layout("json_api", "API answer (JSON)", headers,
+                  [[_show(r.get(h)) for h in headers] for r in records], root=root,
+                  skipped=f"{others} other list{'s' * (others != 1)} in the answer" if others else "")
 
 
 def _web_page(content: bytes) -> Layout:
@@ -151,35 +150,20 @@ def _web_page(content: bytes) -> Layout:
                          "recognise the table later.")
     # dates in a heading change every month: keep the words in front of them
     heading = re.split(r"\s+(?:as on|as of|for|dated)\b|\s*\d", title, flags=re.I)[0].strip()
-    return Layout("text", "Web page with a table", *_table(cells, 0), heading=heading or title,
+    return Layout("text", "Web page with a table", *_table(cells), heading=heading or title,
                   skipped=f"{len(found) - 1} other table{'s' * (len(found) != 2)} on the page"
                   if len(found) > 1 else "")
 
 
-def _header_row(cells: list[list[str]]) -> int:
-    """The first row that is as wide as the table and has no numbers in it."""
-    wide = max((sum(bool(c) for c in row) for row in cells[:40]), default=0)
-    for i, row in enumerate(cells[:40]):
-        filled = [c for c in row if c]
-        if len(filled) >= max(2, wide * 0.7) and not any(_is_number(c) for c in filled):
-            return i
-    raise CannotRead("No row with column names was found.")
-
-
-def _table(cells: list[list[str]], at: int) -> tuple[list[str], list[list[str]]]:
-    headers = [c.strip() for c in cells[at]]
-    rows = [row for row in cells[at + 1:] if any(row)]
+def _table(cells: list[list[str]]) -> tuple[list[str], list[list[str]]]:
+    rows = [row for row in cells[1:] if any(row)]
     if not rows:
         raise CannotRead("There are column names, but no records.")
-    return [h for h in headers if h], rows
+    return [h for h in cells[0] if h], rows
 
 
-def _show(cell: Any) -> str:
-    if cell is None:
-        return ""
-    if hasattr(cell, "strftime"):
-        return cell.strftime("%d-%b-%Y")
-    return str(cell).strip()
+def _show(value: Any) -> str:
+    return "" if value is None else str(value).strip()
 
 
 def _is_number(text: str) -> bool:
@@ -216,8 +200,7 @@ def build(name: str, url: str, layout: Layout, mapping: list[dict[str, Any]],
           min_rows: int, unique: str = "") -> str:
     """The settings file, in the format of ../configs/sources."""
     q = json.dumps                      # a JSON string is a valid YAML string
-    parse = {"excel": f"  sheet: 0\n  header_row: {layout.header_row}\n",
-             "delimited": f"  delimiter: {q(layout.delimiter)}\n",
+    parse = {"json_api": f"  root: {q(layout.root)}\n",
              "text": f"  shape: table\n  heading: {q(layout.heading)}\n"}[layout.kind]
     fields = ""
     for row in mapping:

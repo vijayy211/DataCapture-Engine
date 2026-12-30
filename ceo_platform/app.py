@@ -36,7 +36,7 @@ pages = st.navigation({
                        page("header_fix", "Header Auto-Fix", "table_chart"),
                        page("register", "New Website Registration", "add_circle"),
                        page("change", "Website Change Detection", "difference"),
-                       page("file_format", "File Format Adaptation", "description"),
+                       page("api_change", "API Change", "api"),
                        page("figure", "Right Figure Check", "percent")],
     "Operations": [page("quality", "Data Quality Monitoring", "fact_check"),
                    page("exceptions", "Exception Management", "assignment_late"),

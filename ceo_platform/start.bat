@@ -4,7 +4,7 @@ cd /d "%~dp0"
 if not exist ".venv\Scripts\python.exe" (
     python -m venv .venv || goto :failed
 )
-".venv\Scripts\python.exe" -c "import streamlit, xlwt, lxml, anthropic" 2>nul || (
+".venv\Scripts\python.exe" -c "import streamlit, lxml, anthropic" 2>nul || (
     if exist "..\corp-ca-bundle.pem" (
         ".venv\Scripts\python.exe" -m pip install --cert "..\corp-ca-bundle.pem" -r requirements.txt || goto :failed
     ) else (

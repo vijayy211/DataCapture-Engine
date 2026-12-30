@@ -8,7 +8,7 @@ BLOCKS = {"FIELD_MISSING", "FIELD_MISSING_REQUIRED", "ROW_COUNT_LOW", "REQUIRED_
 
 # code -> (what happened, what a person should look at). First match wins.
 CAUSES: list[tuple[str, str, str]] = [
-    ("NOT_THE_SAME_DATA", "The file reads well, but it holds other records than the ones we know.",
+    ("NOT_THE_SAME_DATA", "The data reads well, but these are other records than the ones we know.",
      "Compare the records with the last published list."),
     ("REPAIR_NEEDS_REVIEW", "There is a possible repair, but it is not certain enough to apply.",
      "Compare the options below and choose one."),
@@ -17,11 +17,11 @@ CAUSES: list[tuple[str, str, str]] = [
     ("MATCH_UNSURE", "The name is there, but the text around it does not read like the current "
      "figure.", "Check the page: is this figure still valid today?"),
     ("FIELD_MISSING_REQUIRED", "Columns that we must have were not found.",
-     "Look at the new column names or the file format."),
-    ("ROW_COUNT_LOW", "Far fewer records than expected.", "Check whether the file is complete."),
+     "Look at the new names on the website or in the API."),
+    ("ROW_COUNT_LOW", "Far fewer records than expected.", "Check whether the website or API sends everything, or only a first page."),
     ("REQUIRED_NULL", "Mandatory values are empty or cannot be read.",
-     "Ask the publisher for a corrected file."),
-    ("NULL_RATIO_HIGH", "Too many empty values in one column.", "Check the file."),
+     "Ask the publisher to correct the data."),
+    ("NULL_RATIO_HIGH", "Too many empty values in one column.", "Look at the website or API answer."),
 ]
 
 
@@ -34,9 +34,9 @@ def cause(report: Report) -> tuple[str, str]:
     if "404" in first:
         return ("The address no longer exists, and the site has no similar link that we may use.",
                 "Find the new address, or confirm a new website by hand.")
-    if "not a recognised" in first:
-        return ("The file is in a format that the engine does not read.",
-                "Ask for Excel or CSV, or plan support for this format.")
+    if "not JSON" in first:
+        return ("The API sent a web page in place of data. The address and the settings are fine.",
+                "Wait and run again. Do not change the settings.")
     if report.outcome == "held_for_approval":
         return ("The repair passed every test. The policy asks for a signature first.",
                 "Check the change and approve it.")
@@ -44,9 +44,9 @@ def cause(report: Report) -> tuple[str, str]:
                for w in (r.get("evidence") or {}).values()]
     doubt = next((r for r in reasons if "both fit" in r), "")
     lost = sum(c.startswith("FIELD_MISSING") for c, _, _ in report.issues)
-    if lost >= 5:
-        return ("None of our columns was found. The file has another format or another layout.",
-                "Check the format of the file, then test the prepared option.")
+    if lost >= 5 or any("has the columns of this source" in m for _, _, m in report.issues):
+        return ("Too few of our columns were found, so nothing on the page is surely our table.",
+                "Look at the new column names, then test the prepared option.")
     if doubt:
         return f"{doubt}. The engine does not choose between them.", (
             "Compare the options below and choose one.")
@@ -82,7 +82,7 @@ def checks(report: Report) -> list[tuple[str, str, str]]:
     loaded = "FETCH_FAILED" not in codes
     if not loaded:
         why = cause(report)[0]
-        return [("File reached and readable", "bad", why)] + [
+        return [("Website or API answers", "bad", why)] + [
             (name, "skip", "Not reached") for name in
             ("All mandatory columns found", "Values filled and readable",
              "Number of records", "Same data as last time")]
@@ -91,7 +91,7 @@ def checks(report: Report) -> list[tuple[str, str, str]]:
     other = codes & {"NOT_THE_SAME_DATA", "MATCH_UNSURE", "REPAIR_NEEDS_REVIEW"}
     skip = bool(columns)
     return [
-        ("File reached and readable", "ok", "Opened"),
+        ("Website or API answers", "ok", "Opened and read"),
         ("All mandatory columns found", "bad" if columns else "ok",
          cause(report)[0] if columns else "Every column has its place"),
         ("Values filled and readable", "skip" if skip else "bad" if empty else "ok",

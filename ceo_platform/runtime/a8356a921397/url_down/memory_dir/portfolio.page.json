@@ -1,0 +1,21 @@
+{
+ "header": [
+  "ISIN",
+  "Name of the Instrument",
+  "Quantity",
+  "Market Value (Rs. Lakhs)",
+  "% to Net Assets"
+ ],
+ "heading": "Monthly portfolio - equity",
+ "around": [
+  "Monthly portfolio - equity"
+ ],
+ "kinds": {
+  "ISIN": "text",
+  "Instrument": "text",
+  "Quantity": "number",
+  "Market_Value": "number",
+  "Weight": "number"
+ },
+ "rows": 8
+}

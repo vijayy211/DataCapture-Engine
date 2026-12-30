@@ -1,7 +1,7 @@
 # Demo platform for management
 
-Shows what the Data Capture Engine does when a financial website changes. It runs offline, without
-a key, on made-up websites. The engine behind it is the real one in `../src`.
+Shows what the Data Capture Engine does when a financial website or its API changes. It runs offline,
+without a key, on made-up websites and APIs. The engine behind it is the real one in `../src`.
 
 | | |
 |---|---|
@@ -27,11 +27,12 @@ The folder must stay inside the project, because it uses `../src`.
 ## Ten minutes for the CEO
 
 1. **Executive Overview**: what exists, and what is real here.
-2. **URL Auto-Fix**, "The file moved to a new folder", *Run full demo*: solved without a person.
+2. **URL Auto-Fix**, "The page moved to a new address", *Run full demo*: solved without a person.
 3. **Header Auto-Fix**, "One column became two", *Run full demo*: the engine stops. Choose *NAV Direct
    Plan* and show the +6.1%, then approve *NAV Regular Plan*.
-4. **Right Figure Check**: a simple program takes the forecast, the engine takes the official rate.
-5. **Business Value and Roadmap**: enter your own numbers, then the decision on the pilot.
+4. **API Change**, "The records moved deeper into the answer", *Run full demo*: the same for an API.
+5. **Right Figure Check**: a simple program takes the forecast, the engine takes the official rate.
+6. **Business Value and Roadmap**: enter your own numbers, then the decision on the pilot.
 
 Before the next meeting: *Reset all demos* in the menu on the left.
 
@@ -40,10 +41,10 @@ Before the next meeting: *Reset all demos* in the menu on the left.
 | Part | |
 |---|---|
 | Reading, mapping, checks, repair, 95% rule, settings files, log | **Real**: `pipeline.run_source` of the engine |
-| Websites, files, companies, figures | Made up (`data/demo_data.py`) |
+| Websites, APIs, companies, figures | Made up (`data/demo_data.py`) |
 | AI | Stand-in with fixed rules (`services/assistant.py`). It says nothing about how good Claude is |
 | Registration | Structure found by rules of the demo. Settings, checks and test runs are the engine's |
-| CSV to Excel, approval screen, exception list | Demo only. The engine holds such a case, but has no screen |
+| Approval screen, exception list | Demo only. The engine holds such a case, but has no screen |
 | Schedule, SQL Server, Azure, Databricks, alerts | Not built. Shown as proposed |
 | "One month with 40 sources" | Simulated, marked on the page |
 
@@ -56,6 +57,7 @@ Before the next meeting: *Reset all demos* in the menu on the left.
     services/         bridge to the engine, stand-in for the AI, registration, quality
     assets/           logo and styles
     presentation/     the presentation
+    parked/           the earlier version of the demo, with Excel, CSV and PDF. Not used now
     tests/            every scenario, every page, every button
     runtime/          created by the demo, can be deleted
 

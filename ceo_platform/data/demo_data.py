@@ -1,17 +1,14 @@
-"""Made-up websites and files. No real company, scheme or figure is in here.
+"""Made-up websites and APIs. No real company, scheme or figure is in here.
 
 The fund house "Sahyadri" and the "National Rates Bulletin" do not exist; their
 addresses end in .example, which no real website can use.
 """
 from __future__ import annotations
 
-import io
+import json
 import random
 from datetime import date, timedelta
 from typing import Any
-
-import openpyxl
-import xlwt
 
 AMC = "https://www.sahyadrimf.example"
 RATES = "https://www.ratesbulletin.example"
@@ -33,6 +30,9 @@ NAV_ROWS: list[list[Any]] = [
     ["SHY011", "Sahyadri Nifty 50 Index Fund", "24-Dec-2026", 24.9036, 1604.49],
     ["SHY012", "Sahyadri Gold ETF Fund of Fund", "24-Dec-2026", 31.0752, 742.83],
 ]
+# the same data as an API names it
+NAV_KEYS = ["schemeCode", "schemeName", "navDate", "navValue", "aumCr"]
+PORTFOLIO_KEYS = ["isin", "instrument", "quantity", "marketValue", "navPercent"]
 PORTFOLIO_HEADER = ["ISIN", "Name of the Instrument", "Quantity",
                     "Market Value (Rs. Lakhs)", "% to Net Assets"]
 EQUITY: list[list[Any]] = [
@@ -54,38 +54,24 @@ DEBT: list[list[Any]] = [
     ["INE901B16016", "Nilgiri Bank CD", 300, 14722.35, 6.35],
 ]
 
-
-# --- files --------------------------------------------------------------------
-
-def xlsx(header: list[str], rows: list[list[Any]], title: list[str] | None = None,
-         sheet: str = "Sheet1") -> bytes:
-    book = openpyxl.Workbook()
-    page = book.active
-    page.title = sheet
-    for line in title or []:
-        page.append([line])
-    page.append(header)
-    for row in rows:
-        page.append(row)
-    out = io.BytesIO()
-    book.save(out)
-    return out.getvalue()
+INDEX_ROWS: list[list[Any]] = [
+    ["Bulletin 50 Index", "24-Dec-2026", 18422.35],
+    ["Bulletin Midcap Index", "24-Dec-2026", 9310.80],
+    ["Bulletin Bank Index", "24-Dec-2026", 31204.15],
+    ["Bulletin Bond Index", "24-Dec-2026", 4120.62],
+    ["Bulletin Energy Index", "24-Dec-2026", 12890.47],
+    ["Bulletin Pharma Index", "24-Dec-2026", 15377.90],
+]
 
 
-def xls(header: list[str], rows: list[list[Any]], sheet: str = "Sheet1") -> bytes:
-    """The old Excel format, a real binary file."""
-    book = xlwt.Workbook()
-    page = book.add_sheet(sheet)
-    for r, row in enumerate([header, *rows]):
-        for c, value in enumerate(row):
-            page.write(r, c, value)
-    out = io.BytesIO()
-    book.save(out)
-    return out.getvalue()
+# --- pages and API answers ----------------------------------------------------
 
-
-def csv(header: list[str], rows: list[list[Any]]) -> bytes:
-    return "\n".join(",".join(str(c) for c in row) for row in [header, *rows]).encode()
+def api(keys: list[str], rows: list[list[Any]], root: str = "data", **more: Any) -> bytes:
+    """A JSON answer. `root` is the dotted place of the records, `more` stands beside it."""
+    body: Any = [dict(zip(keys, row)) for row in rows]
+    for part in reversed(root.split(".")):
+        body = {part: body}
+    return json.dumps({"status": "ok", **more, **body}, indent=2).encode()
 
 
 def html_table(header: list[str], rows: list[list[Any]]) -> str:
@@ -115,16 +101,16 @@ def page(title: str, body: str, site: str = "Sahyadri Mutual Fund (made up)") ->
 
 # --- settings files -----------------------------------------------------------
 
-PORTFOLIO_URL = f"{AMC}/downloads/monthly-portfolio-equity.xlsx"
+PORTFOLIO_URL = f"{AMC}/monthly-portfolio-equity"
 PORTFOLIO_YAML = f"""key: portfolio
-name: "Sahyadri MF - monthly equity portfolio"
-kind: excel
+name: "Sahyadri MF - monthly equity portfolio (web page)"
+kind: text
 fetch:
   url: "{PORTFOLIO_URL}"
   warm_up_url: "{AMC}/disclosures"
 parse:
-  sheet: 0
-  header_row: 0
+  shape: table
+  heading: "Monthly portfolio"
 fields:
   - {{ target: "ISIN", source: "ISIN", required: true }}
   - {{ target: "Instrument", source: "Name of the Instrument", required: true }}
@@ -136,14 +122,34 @@ validation:
   unique_key: ["ISIN"]
 """
 
-NAV_URL = f"{AMC}/downloads/daily-nav.xlsx"
+PORTFOLIO_API_URL = f"{AMC}/api/v1/portfolio/equity"
+PORTFOLIO_API_YAML = f"""key: portfolio_api
+name: "Sahyadri MF - monthly equity portfolio (API)"
+kind: json_api
+fetch:
+  url: "{PORTFOLIO_API_URL}"
+  warm_up_url: "{AMC}/portfolio-viewer"
+parse:
+  root: "data"
+fields:
+  - {{ target: "ISIN", source: "isin", required: true }}
+  - {{ target: "Instrument", source: "instrument", required: true }}
+  - {{ target: "Quantity", source: "quantity", type: decimal }}
+  - {{ target: "Market_Value", source: "marketValue", type: decimal, required: true }}
+  - {{ target: "Weight", source: "navPercent", type: decimal, required: true }}
+validation:
+  min_rows: 5
+  unique_key: ["ISIN"]
+"""
+
 NAV_FIELDS = """fields:
   - { target: "Scheme_Code", source: "Scheme Code", required: true, synonyms: ["AMFI Code"] }
   - { target: "Scheme_Name", source: "Scheme Name", required: true, synonyms: ["Fund Name"] }
   - { target: "NAV_Date", source: "NAV Date", type: date, required: true }
   - { target: "NAV", source: "NAV Value", type: decimal, required: true, synonyms: ["Net Asset Value"] }
   - { target: "AUM_Cr", source: "AUM (Rs. Cr)", type: decimal }
-validation:
+"""
+NAV_RULES = """validation:
   min_rows: 10
   unique_key: ["Scheme_Code"]
   max_null_ratio: 0.20
@@ -152,39 +158,37 @@ validation:
 """
 
 
-def nav_yaml(kind: str = "excel", url: str = NAV_URL) -> str:
-    where = "  sheet: 0\n  header_row: 0\n" if kind == "excel" else "  delimiter: \",\"\n"
-    return (f'key: nav\nname: "Sahyadri MF - daily NAV"\nkind: {kind}\n'
-            f'fetch:\n  url: "{url}"\nparse:\n{where}{NAV_FIELDS}')
-
-
 NAV_PAGE_URL = f"{AMC}/nav"
 NAV_PAGE_YAML = f"""key: nav_page
-name: "Sahyadri MF - NAV web page"
+name: "Sahyadri MF - daily NAV (web page)"
 kind: text
 fetch:
   url: "{NAV_PAGE_URL}"
 parse:
   shape: table
   heading: "Daily NAV"
-{NAV_FIELDS}"""
+{NAV_FIELDS}{NAV_RULES}"""
 
-DOWNLOAD_YAML = f"""key: aaum
-name: "Sahyadri MF - monthly AAUM file"
-kind: excel
+NAV_API_URL = f"{AMC}/api/v1/daily-nav"
+NAV_API_YAML = f"""key: nav_api
+name: "Sahyadri MF - daily NAV (API)"
+kind: json_api
 fetch:
-  fetcher: download
-  url: "{AMC}/disclosures"
-  download:
-    via: direct
-    link_selector: "div.downloads a"
-    match: "\\\\.xlsx?$"
-    pick: first
-    base_url: "{AMC}/"
+  url: "{NAV_API_URL}"
+  pagination:
+    enabled: false
+    param: "page"
+    size_param: ""
+    page_count_path: "meta.pages"
 parse:
-  sheet: 0
-  header_row: 0
-{NAV_FIELDS}"""
+  root: "data"
+fields:
+  - {{ target: "Scheme_Code", source: "schemeCode", required: true, synonyms: ["amfiCode"] }}
+  - {{ target: "Scheme_Name", source: "schemeName", required: true, synonyms: ["fundName"] }}
+  - {{ target: "NAV_Date", source: "navDate", type: date, required: true }}
+  - {{ target: "NAV", source: "navValue", type: decimal, required: true, synonyms: ["netAssetValue"] }}
+  - {{ target: "AUM_Cr", source: "aumCr", type: decimal }}
+{NAV_RULES}"""
 
 RATE_YAML = f"""key: policy_rates
 name: "National Rates Bulletin - policy rates"

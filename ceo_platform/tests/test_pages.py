@@ -29,7 +29,7 @@ def test_opens(name):
     open_page(name)
 
 
-@pytest.mark.parametrize("name", ["url_fix", "header_fix", "change", "file_format", "figure"])
+@pytest.mark.parametrize("name", ["url_fix", "header_fix", "change", "api_change", "figure"])
 def test_every_scenario(name):
     at = open_page(name)
     keys = at.session_state.plays.keys()
@@ -95,14 +95,14 @@ def test_exceptions():
 
 def test_quality():
     at = open_page("quality")
-    click(at, "Validate the file")
+    click(at, "Validate the data")
     assert not at.session_state.quality[1].delivered
     click(at, "Reset demo")
     assert "quality" not in at.session_state
 
 
-@pytest.mark.parametrize("sample", ["Excel file with title rows", "Web page with two tables",
-                                    "CSV file"])
+@pytest.mark.parametrize("sample", ["API with nested records", "Web page with two tables",
+                                    "Web page with one table"])
 def test_register(sample):
     at = open_page("register")
     at.session_state.reg_sample = sample

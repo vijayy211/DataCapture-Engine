@@ -54,18 +54,19 @@ def test_policy_always_ask():
 
 def test_candidates():
     fits = {}
-    for key in ("url_moved", "url_two", "url_foreign"):
+    for key in ("url_moved", "url_api", "url_two", "url_foreign"):
         play = Play(ALL[key], "tests").start()
         play.fail()
         fits[key] = [(c["allowed"], c["fits"]) for c in candidates.examine(play)]
     assert fits == {"url_moved": [(True, True), (True, False)],
+                    "url_api": [(True, True)],
                     "url_two": [(True, False), (True, True)], "url_foreign": [(False, False)]}
 
 
 @pytest.mark.parametrize("fault", quality.FAULTS)
 def test_faults(fault):
     report, _, _ = quality.run([fault], "tests")
-    warns = {"Duplicate record", "Value out of range", "New column added"}
+    warns = {"Duplicate record", "Value out of range", "New field added"}
     assert report.delivered == (fault in warns), report.issues
     assert report.issues
 
@@ -88,7 +89,8 @@ def test_register(sample):
 
 
 @pytest.mark.parametrize("bad", [b"", b"%PDF-1.7", b"hello", b"PK\x03\x04broken",
-                                 b"<html><body>no table</body></html>", b"a,b\n", bytes(200)])
+                                 b"<html><body>no table</body></html>", b"a,b\n1,2", bytes(200),
+                                 b"{}", b"{broken", b'{"a": [1, 2]}', b'{"a": [{"b": []}]}', b"<"])
 def test_bad_samples(bad):
     with pytest.raises(onboarding.CannotRead):
         onboarding.analyse(bad)
@@ -107,3 +109,15 @@ def test_nothing_outside_runtime():
     before = look()
     Play(ALL["url_moved"], "tests").start().detect()
     assert look() == before
+
+
+def test_no_files_in_the_demo():
+    """For now the demo is about websites and APIs only."""
+    home = Path(__file__).resolve().parents[1]
+    text = "".join(p.read_text(encoding="utf-8") for f in ("data", "components", "services")
+                   for p in (home / f).glob("*.py"))
+    assert not [w for w in ("xlsx", "openpyxl", "excel_parser", "%PDF") if w in text]
+    for s in ALL.values():
+        for site in (s.before, s.after):
+            for page in site.pages.values():
+                assert isinstance(page, int) or page.lstrip()[:1] in (b"<", b"{")

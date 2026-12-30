@@ -14,7 +14,7 @@ impact.problem("When a job fails today, somebody has to find out what happened, 
                "It collects the held cases with the cause in plain words. The person chooses, the "
                "engine tests the choice, runs again and writes the log.")
 
-SAMPLES = ("header_two", "url_two", "url_foreign", "lookalike", "fmt_csv", "url_down")
+SAMPLES = ("header_two", "url_two", "url_foreign", "lookalike", "api_pages", "url_down")
 a, b, _ = st.columns([1, 1, 2])
 if a.button("Load sample exceptions", type="primary", width="stretch",
             icon=":material/download:"):

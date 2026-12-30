@@ -7,7 +7,7 @@ from services import explain, onboarding as ob
 ui.head("Demonstration", "New Website Registration",
         "From an address to an approved source in six steps. No code is written.")
 
-STEPS = ["Details", "Format and structure", "Column mapping", "Rules", "Test", "Approval"]
+STEPS = ["Details", "Structure", "Column mapping", "Rules", "Test", "Approval"]
 W = st.session_state.setdefault("wizard", {"step": 0})
 REGISTERED = st.session_state.setdefault("registered", [])
 
@@ -29,7 +29,7 @@ step = W["step"]
 ui.steps([(n, "ok" if i < step else "now" if i == step else "") for i, n in enumerate(STEPS)])
 
 if step == 0:
-    sample = st.segmented_control("Example", [*ob.SAMPLES, "My own file"],
+    sample = st.segmented_control("Example", [*ob.SAMPLES, "My own sample"],
                                   default=next(iter(ob.SAMPLES)), required=True, key="reg_sample")
     category, name, url, _ = ob.SAMPLES.get(sample, ("Other", "", "https://", None))
     kinds = list(ob.CATEGORIES)
@@ -45,10 +45,10 @@ if step == 0:
                                placeholder="Leave empty to use the usual columns of the category")
         file = None
         if sample not in ob.SAMPLES:
-            st.caption("The demo does not open the internet. Upload a file from the website, or the "
-                       "saved page.")
-            file = st.file_uploader("Sample (Excel, CSV or HTML, up to 5 MB)",
-                                    type=["xlsx", "xls", "csv", "txt", "html", "htm"])
+            st.caption("The demo does not open the internet. Upload the saved web page, or the "
+                       "saved answer of the API.")
+            file = st.file_uploader("Sample (HTML or JSON, up to 5 MB)",
+                                    type=["html", "htm", "json"])
         if st.form_submit_button("Analyse", type="primary"):
             bad = ob.check_details(name, url, [r["key"] for r in REGISTERED])
             if sample not in ob.SAMPLES and file is None:
@@ -70,13 +70,13 @@ if step == 0:
 
 elif step == 1:
     layout = W["layout"]
-    ui.banner("good", f"Format found: {layout.label}",
-              "Recognised from the content, not from the file name.")
+    ui.banner("good", f"Found: {layout.label}", "Recognised from the content.")
     ui.kpis([(len(layout.headers), "Columns", ""), (len(layout.rows), "Records", ""),
-             (layout.header_row + 1, "Row with column names", ""),
-             (layout.skipped or "Nothing", "Left out", "")])
+             (layout.skipped or "Nothing", "Left out", "")], 3)
     if layout.heading:
         st.write(f"The table is recognised later by its heading: **{layout.heading}**")
+    if layout.root:
+        st.write(f"The records stand in the answer under **{layout.root}**")
     ui.caption("What the engine sees")
     ui.table(layout.headers, [r[:len(layout.headers)] for r in layout.rows], limit=5)
     row = st.container(horizontal=True)
@@ -192,5 +192,5 @@ if REGISTERED:
          ui.tag("Noted, no scheduler yet", "next")) for r in REGISTERED])
 impact.value("A new source is a settings file with a test and an approval, so it can be repeated "
              "for many websites.",
-             "PDF, pages behind a login and pages without a clear table are refused at the start, "
+             "Pages behind a login and pages without a clear table are refused at the start, "
              "with the reason.")

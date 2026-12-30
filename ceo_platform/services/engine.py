@@ -22,8 +22,8 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 from functools import wraps
 from pathlib import Path
-from types import SimpleNamespace
 from typing import Any, Callable, Iterator
+from urllib.parse import urlencode
 
 HOME = Path(__file__).resolve().parents[1]
 PROJECT = HOME.parent
@@ -33,7 +33,7 @@ if str(PROJECT / "src") not in sys.path:
 
 from datacapture import settings                                      # noqa: E402
 from datacapture.config.loader import load_source, parse_source       # noqa: E402
-from datacapture.fetchers import download_fetcher, registry           # noqa: E402
+from datacapture.fetchers import registry                             # noqa: E402
 from datacapture.fetchers.base import FetchError                      # noqa: E402
 from datacapture.models import FetchResult, Source                    # noqa: E402
 from datacapture.pipeline import change_for, run_source               # noqa: E402
@@ -119,7 +119,8 @@ class _SiteFetcher:
     def fetch(self, source: Source, url: str = "", params: dict | None = None,
               **_: Any) -> FetchResult:
         url = url or source.fetch.url
-        status, content = self.site.get(url)
+        paged = f"{url}?{urlencode(params)}" if params else url
+        status, content = self.site.get(paged if paged in self.site.pages else url)
         if status == 503:
             raise FetchError(f"{url} did not answer: the site is down (HTTP 503)")
         return FetchResult(source.key, url, status, content, "direct", 0.0)
@@ -155,15 +156,10 @@ class Box:
                "DC_AUTO_APPLY_MIN_CONFIDENCE": "0.95", "LLM_PICK_MIN_CONFIDENCE": "0.95",
                "LLM_MAX_ATTEMPTS": "2", "MAX_YAML_CHANGES": "10"}
 
-        def download(url: str, **_: Any) -> SimpleNamespace:
-            status, content = site.get(url)
-            return SimpleNamespace(status_code=status, content=content)
-
         with _LOCK:
             old_env = {k: os.environ.get(k) for k in env}
             old = {n: getattr(settings, n) for n in (*_FOLDERS, "FIXLOG_PATH")}
             old_capture, old_builders = capture.CAPTURE_DIR, dict(registry._BUILDERS)
-            old_requests = download_fetcher.requests
             try:
                 os.environ.update(env)
                 for name in _FOLDERS:
@@ -173,8 +169,6 @@ class Box:
                 settings.SOURCE_DIR.mkdir(parents=True, exist_ok=True)
                 registry._BUILDERS.update({n: lambda: _SiteFetcher(site)
                                            for n in ("direct", "zyte", "selenium")})
-                download_fetcher.requests = SimpleNamespace(
-                    get=download, RequestException=old_requests.RequestException)
                 yield
             finally:
                 for name, value in old.items():
@@ -182,7 +176,6 @@ class Box:
                 capture.CAPTURE_DIR = old_capture
                 registry._BUILDERS.clear()
                 registry._BUILDERS.update(old_builders)
-                download_fetcher.requests = old_requests
                 for name, value in old_env.items():
                     if value is None:
                         os.environ.pop(name, None)

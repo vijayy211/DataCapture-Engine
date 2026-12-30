@@ -10,12 +10,11 @@ finance words and nothing else.
 """
 from __future__ import annotations
 
+import ast
 import json
 import re
-from typing import Any
+from typing import Any, Iterator
 from urllib.parse import urlparse
-
-from lxml import html as LH
 
 from datacapture.agents.reviewer import Verdict
 from datacapture.models import FieldSpec
@@ -102,20 +101,22 @@ class Assistant:
         if "NOT_THE_SAME_DATA" in problem:
             return _nothing("The settings still work. The page shows other data, and no table "
                             "with the data we had was found.")
-        old = _setting(prompt, "url")
-        if "link_selector" in prompt.partition("</config>")[0]:
-            return self._link(prompt, evidence, failed)
+        config = prompt.partition("</config>")[0]
         if "HTTP 404" in problem:
-            return self._address(old, evidence, failed)
-        if evidence.lstrip().startswith("Workbook"):
-            return self._workbook(prompt, evidence)
+            return self._address(_setting(prompt, "url"), evidence, failed)
+        if failed:
+            return _nothing("The first idea did not pass the test, and there is no second one.")
+        if "TABLE_NOT_FOUND" in problem:
+            return self._table(config, evidence)
+        if "path '" in problem and "JSON structure:" in evidence:
+            return self._records(config, evidence)
         return _nothing("No change of the settings would solve this.")
 
     def _address(self, old: str, evidence: str, failed: str) -> dict[str, Any]:
         found = [c for c in ranked_links(old, evidence) if c["url"] not in failed]
         if not found or found[0]["likeness"] < 0.4:
             return _nothing("The address is gone and no page of this site links to a "
-                            "similar file.")
+                            "similar page or API.")
         best = found[0]
         lead = best["likeness"] - (found[1]["likeness"] if len(found) > 1 else 0.0)
         sure = lead >= CLEAR_LEAD
@@ -123,54 +124,59 @@ class Assistant:
                f"'{best['text']}' and '{found[1]['text']}' both fit")
         return _edit("fetch.url", best["url"], SURE if sure else UNSURE, why)
 
-    def _link(self, prompt: str, evidence: str, failed: str) -> dict[str, Any]:
-        """The file link moved to another part of the page: describe where it is now."""
-        markup = evidence.partition("HTML, scripts and styling removed:")[2].strip()
-        if not markup:
-            return _nothing("The page has no content to look at.")
-        want = re.compile(_setting(prompt, "match") or r"\.xlsx?$", re.I)
-        links = [a for a in LH.fromstring(markup).cssselect("a[href]")
-                 if want.search(a.get("href"))]
-        if not links:
-            return _nothing("The page no longer links to a file of this type.")
-        parent = next((p for p in links[0].iterancestors() if p.get("id") or p.get("class")),
-                      None)
-        place = ("" if parent is None else f"#{parent.get('id')} " if parent.get("id")
-                 else f"{parent.tag}.{parent.get('class').split()[0]} ")
-        own = f".{links[0].get('class').split()[0]}" if links[0].get("class") else ""
-        text = " ".join(links[0].text_content().split())
-        return _edit("fetch.download.link_selector", f"{place}a{own}", SURE,
-                     f"the file link now stands there, with the text '{text}'")
+    def _table(self, config: str, evidence: str) -> dict[str, Any]:
+        """Has the table another heading, or other column names?"""
+        specs = _columns(config)
+        found = [(heading.strip(), [n for n in ast.literal_eval(names)])
+                 for heading, names in re.findall(
+                     r"^table under heading: (.*)\n  column names: (\[.*\])$", evidence, re.M)]
+        if not found:
+            return _nothing("There is no table on the page.")
 
-    def _workbook(self, prompt: str, evidence: str) -> dict[str, Any]:
-        """Is the header further down, or are the columns called otherwise?"""
-        rows = [json.loads(r) for r in re.findall(r"^row \d+: (\[.*\])$", evidence, re.M)]
-        names = re.findall(r'source: "([^"]+)"', prompt.partition("</config>")[0])
-        specs = [FieldSpec(target=n, source=n) for n in names]
-        targets = re.findall(r'target: "([^"]+)"', prompt.partition("</config>")[0])
-
-        def fits(row: list[Any]) -> int:
-            heads = [str(c) for c in row if c not in (None, "")]
-            return sum(any(closeness(s, h) >= 0.99 for h in heads) for s in specs)
-        best = max(range(len(rows)), key=lambda i: fits(rows[i]), default=0)
-        if rows and best and fits(rows[best]) >= max(2, len(specs) // 2):
-            return _edit("parse.header_row", str(best), SURE,
-                         f"the column names now stand in row {best + 1}; the rows above "
-                         "are a title")
-        edits = []
-        heads = [str(c) for c in (rows[0] if rows else []) if c]
-        used = {h for h in heads if any(normalise_key(h) == normalise_key(n) for n in names)}
-        for target, spec in zip(targets, specs):
-            if any(normalise_key(spec.source) == normalise_key(h) for h in heads):
+        def fits(names: list[str]) -> int:
+            return sum(any(closeness(s, n) >= 0.99 for n in names) for s in specs)
+        heading, names = max(found, key=lambda t: fits(t[1]))
+        late = sorted(NOT_CURRENT & _words(heading))
+        if late:
+            return _nothing(f"The heading '{heading}' says this is not the current official data.")
+        wanted = set(normalise_key(_setting(config, "heading")).split())
+        if not wanted <= set(normalise_key(heading).split()):
+            if fits(names) < len(specs):
+                return _nothing("No table on the page has all our columns.")
+            return _edit("parse.heading", heading, SURE,
+                         f"the table with all our columns now stands under '{heading}'")
+        edits, free = [], [n for n in names
+                           if normalise_key(n) not in {normalise_key(s.source) for s in specs}]
+        for spec in specs:
+            if any(normalise_key(spec.source) == normalise_key(n) for n in names):
                 continue
-            answer = choose(FieldSpec(target=target, source=spec.source),
-                            [h for h in heads if h not in used])
+            answer = choose(spec, free)
             if answer:
-                used.add(answer[0])
-                edits.append({"path": f"fields[{target}].source", "value": answer[0],
+                free.remove(answer[0])
+                edits.append({"path": f"fields[{spec.target}].source", "value": answer[0],
                               "confidence": answer[1], "reason": answer[2]})
-        return ({"diagnosis": "Columns were renamed", "edits": edits} if edits
+        return ({"diagnosis": "The columns were renamed", "edits": edits} if edits
                 else _nothing("None of the column names looks like ours."))
+
+    def _records(self, config: str, evidence: str) -> dict[str, Any]:
+        """The list of records stands in another place of the API answer."""
+        try:
+            answer = json.JSONDecoder().raw_decode(
+                evidence.partition("JSON structure:")[2].strip())[0]
+        except ValueError:
+            return _nothing("The answer of the API is too long to look at.")
+        specs = _columns(config)
+        found = []
+        for path, record in _lists(answer):
+            fits = sum(any(closeness(s, key) >= 0.99 for key in record) for s in specs)
+            if fits * 2 > len(specs):
+                found.append((fits, path))
+        if not found:
+            return _nothing("No list in the answer has our fields.")
+        best = max(found)
+        alone = sum(f == best[0] for f, _ in found) == 1
+        return _edit("parse.root", best[1], SURE if alone else UNSURE,
+                     f"the records with our fields now stand under '{best[1]}'")
 
     # -- which of several places is ours -------------------------------------
     def pick(self, source: Any, doubts: list[Any]) -> list[Any]:
@@ -247,17 +253,38 @@ def choose(spec: FieldSpec, headers: list[str]) -> tuple[str, float, str] | None
 
 
 def ranked_links(old: str, evidence: str) -> list[dict[str, Any]]:
-    """Files the site links to, the most similar to the old address first."""
-    was = _words(re.sub(r"[-_/.%]+", " ", urlparse(old).path)) - {"download", "downloads"}
+    """Pages and APIs that the site names, the most similar to the old address first."""
+    was = _address_words(old)
     out: dict[str, dict[str, Any]] = {}
     for url, text in re.findall(r"^(https?://\S+)  <- (.*)$", evidence, re.M):
-        if not re.search(r"\.(xlsx?|csv)$", url, re.I) or url == old or url in out:
+        if url == old or url in out:
             continue
-        now = _words(re.sub(r"[-_/.%]+", " ", urlparse(url).path) + " " + text)
+        now = _address_words(url) | (_words(text) if "/api/" not in url else set())
         shared = len(was & now) / len(was) if was else 0.0
         extra = len(now - was) / len(now) if now else 0.0
-        out[url] = {"url": url, "text": text, "likeness": round(shared * (1 - extra / 4), 2)}
+        if shared:
+            out[url] = {"url": url, "text": text, "likeness": round(shared * (1 - extra / 4), 2)}
     return sorted(out.values(), key=lambda c: -c["likeness"])
+
+
+def _address_words(url: str) -> set[str]:
+    words = _words(re.sub(r"[-_/.%]+", " ", urlparse(url).path))
+    return {w for w in words if w != "api" and not re.fullmatch(r"v\d+", w)}
+
+
+def _columns(config: str) -> list[FieldSpec]:
+    """Our columns, as the settings name them."""
+    return [FieldSpec(target=t, source=s) for t, s in
+            re.findall(r'target: "([^"]+)", source: "([^"]+)"', config)]
+
+
+def _lists(value: Any, path: str = "") -> Iterator[tuple[str, dict[str, Any]]]:
+    """(dotted path, first record) of every list of records in an API answer."""
+    if isinstance(value, dict):
+        for key, inner in value.items():
+            yield from _lists(inner, f"{path}.{key}".lstrip("."))
+    elif isinstance(value, list) and value and isinstance(value[0], dict):
+        yield path, value[0]
 
 
 def _dated(option: Any) -> bool:

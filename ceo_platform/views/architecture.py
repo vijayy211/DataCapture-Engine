@@ -11,13 +11,12 @@ st.html(ui.tag("Demonstrated", "demo") + " works in the engine today &nbsp; "
 st.html("""<div class='arch' style='margin-top:1rem'>
 <div class='col'><b>Sources</b>
 <div class='box'>Web services<small>AMFI</small></div><div class='box'>Web pages<small>RBI</small></div>
-<div class='box'>File downloads<small>Fund houses</small></div>
 <div class='box'>Browser with clicks<small>CAMS</small></div>
 <div class='box next'>More AMCs, NSE, BSE, SEBI<small>Proposed</small></div></div>
 <div class='go'>&rarr;</div>
 <div class='col core'><b>Data Capture Engine (Python)</b><div class='two'>
-<div class='box'>Fetch<small>Direct, download, browser</small></div>
-<div class='box'>Read<small>JSON, HTML, Excel, CSV, text</small></div>
+<div class='box'>Fetch<small>Direct call or browser</small></div>
+<div class='box'>Read<small>API answers, web tables, text</small></div>
 <div class='box'>Map<small>Site columns to our columns</small></div>
 <div class='box'>Check<small>Rules, and the last good run</small></div>
 <div class='box'>Repair<small>Rules first, then AI, always tested</small></div>
@@ -27,7 +26,7 @@ st.html("""<div class='arch' style='margin-top:1rem'>
 <div class='box next'>Approval screen and alerts<small>Proposed. This demo shows how it could look</small></div></div>
 <div class='go'>&rarr;</div>
 <div class='col'><b>Our systems</b>
-<div class='box'>CSV files<small>Demonstrated</small></div>
+<div class='box'>Checked records<small>As CSV, demonstrated</small></div>
 <div class='box next'>SQL Server<small>Proposed</small></div>
 <div class='box next'>Azure Blob Storage<small>Proposed</small></div>
 <div class='box next'>Databricks<small>Proposed</small></div>
@@ -44,13 +43,12 @@ ui.table(["System", "Status", "Role", "What is needed"], [
      "Windows Task Scheduler, SQL Server Agent or Databricks Jobs"),
     ("SQL Server", P, "Checked records go to staging tables, then to the final tables",
      "Table design, a login with few rights"),
-    ("Azure Blob Storage", P, "Original files and old settings, as proof", "A container and a "
+    ("Azure Blob Storage", P, "Original pages and API answers, as proof", "A container and a "
      "retention rule"),
     ("Databricks", P, "Large volumes and analysis", "Only if the volume needs it"),
     ("Alerts", P, "E-mail or Teams message when a case is held", "A mail account"),
     ("SIF scheme codes", P, "The engine delivers AMC, fund, sub-category, plan and option, from "
      "which the proposed 13-character code is built", "Approval of the scheme code proposal"),
-    ("PDF reading", F, "Factsheets and notices", "Its own reader and stricter checks"),
     ("Learning across sources", F, "A rename solved once helps other sources", "Enough history"),
 ])
 

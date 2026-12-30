@@ -37,14 +37,14 @@ ui.cards([
 
 ui.section("Roadmap")
 ui.cards([
-    ("1. Proof of concept", ["4 live sources, one per type", "Repair, checks and log",
+    ("1. Proof of concept", ["3 live sources: API and websites", "Repair, checks and log",
                              "This demonstration"], "Done, for approval", "good"),
     ("2. Pilot", ["10 to 15 sources chosen by the business", "SQL Server, scheduler, alerts",
                   "Runs next to the present process"], "Needs approval", "warn"),
     ("3. Controlled rollout", ["Source by source, old job kept as backup",
                                "Approval screen with roles", "Monthly review of repairs"],
      "After the pilot", "sim"),
-    ("4. Expansion", ["More categories and publishers", "PDF, if the pilot shows the need",
+    ("4. Expansion", ["More categories and publishers", "More websites and APIs",
                       "Azure and Databricks for volume"], "Later", "sim"),
 ], 4)
 
@@ -53,7 +53,7 @@ ui.table(["Before", "Decision", "Based on"], [
     ("Pilot", "Sources, owner, server, AI budget", "This demonstration"),
     ("Rollout", "Which sources may be repaired without a person", "Measured in the pilot: share "
      "solved alone, wrong repairs, hours saved"),
-    ("Expansion", "New categories, PDF, cloud", "Rollout results and cost"),
+    ("Expansion", "New categories, cloud", "Rollout results and cost"),
 ])
 ui.section("Risks")
 ui.table(["Risk", "Control"], [

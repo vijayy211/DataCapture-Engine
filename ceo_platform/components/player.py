@@ -7,8 +7,7 @@ from typing import Any, Callable
 import streamlit as st
 
 from data.scenarios import Scenario
-from datacapture.parsers import excel_parser
-from services import explain
+from services import explain, onboarding
 from services.play import DECIDED, FAILED, RAN, READY, Play, difference
 
 from . import ui
@@ -45,7 +44,7 @@ def demo(scenarios: tuple[Scenario, ...], slug: str,
                                   default=scenarios[0].key, required=True, key=f"pick_{slug}")
     scenario = names[chosen]
     play = play_of(scenario)
-    ui.banner("plain", "What happens on the website", scenario.change)
+    ui.banner("plain", "What changed", scenario.change)
     controls(play, slug)
     show_steps(play)
     (before or before_after)(play)
@@ -99,7 +98,7 @@ def _animate(play: Play) -> None:
 
 def show_steps(play: Play) -> None:
     run, final = play.broken, play.final
-    names = ["Normal day", "Website changes", "Change detected", "Repair searched",
+    names = ["Normal day", "Source changes", "Change detected", "Repair searched",
              "Tested on real data", "Published"]
     if play.stage == READY:
         states = ["ok", "now", "", "", "", ""]
@@ -148,48 +147,44 @@ def _first(play: Play, site: Any) -> tuple[str, bytes | int]:
     return (url, site.pages[url]) if url in site.pages else next(iter(site.pages.items()))
 
 
-def _cells(content: bytes) -> list[list[str]]:
-    if content.startswith((excel_parser.XLSX_MAGIC, excel_parser.XLS_MAGIC)):
-        rows = excel_parser.matrix(content, 0)
-        return [["" if c is None else str(c) for c in r] for r in rows]
-    return [line.split(",") for line in content.decode(errors="replace").splitlines()]
+def headers(content: bytes | int) -> list[str]:
+    """Column names of a page or an API answer, [] when it has none."""
+    try:
+        return [] if isinstance(content, int) else onboarding.analyse(content).headers
+    except onboarding.CannotRead:
+        return []
 
 
 def _headers(play: Play, site: Any) -> list[str]:
-    content = _first(play, site)[1]
-    if isinstance(content, int) or content.lstrip().startswith((b"<", b"%PDF")):
-        return []
-    return _cells(content)[0]
+    return headers(_first(play, site)[1])
 
 
 def website(play: Play, site: Any, old: list[str]) -> None:
     url, content = _first(play, site)
-    pages = [(u, c) for u, c in site.pages.items()
-             if isinstance(c, bytes) and c.startswith(b"<!doctype")]
     if isinstance(content, int):
         ui.address(f"{url}   (HTTP {content})", bad=True)
+        pages = [(u, c) for u, c in site.pages.items()
+                 if isinstance(c, bytes) and c.startswith(b"<")]
         for u, c in pages[-1:]:
             ui.website(u, c, 330)
         if not pages:
             ui.banner("bad", "The website does not answer")
-    elif pages:
-        ui.website(*pages[0], 400)
-    elif content.startswith(b"%PDF"):
-        ui.address(url)
-        ui.banner("bad", "PDF document", "First bytes of the file: %PDF-1.7")
     elif content.startswith(b"<"):
-        ui.address(url)
-        ui.banner("warn", "An HTML page inside a file named .xlsx")
-        ui.caption("First characters of the file")
-        st.code(content[:150].decode(), language="html", wrap_lines=True)
+        if "/api/" in url:
+            ui.banner("warn", "A web page in place of an API answer")
+        ui.website(url, content, 400)
     else:
-        rows = _cells(content)
-        kind = ("XLSX" if content.startswith(excel_parser.XLSX_MAGIC) else
-                "XLS" if content.startswith(excel_parser.XLS_MAGIC) else "CSV")
-        ui.address(f"{url}   (content: {kind})")
-        marks = {(-1, c): "new" for c, h in enumerate(rows[0]) if old and h not in old}
-        ui.table(rows[0] if any(rows[0][1:]) else [rows[0][0]] + [""] * (len(rows[0]) - 1),
-                 rows[1:], marks, limit=5, compact=True)
+        api_answer(url, content, old)
+
+
+def api_answer(url: str, content: bytes, old: list[str]) -> None:
+    """An API has no page to look at: its records as a table, and the start of the text."""
+    layout = onboarding.analyse(content)
+    ui.address(f"{url}   (API, JSON)")
+    marks = {(-1, c): "new" for c, h in enumerate(layout.headers) if old and h not in old}
+    ui.table(layout.headers, layout.rows, marks, limit=4, compact=True)
+    ui.caption("Start of the answer", f"records stand under '{layout.root}'")
+    st.code("\n".join(content.decode().splitlines()[:11]) + "\n...", language="json")
 
 
 # -- result -------------------------------------------------------------------------
