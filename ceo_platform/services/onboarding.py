@@ -16,10 +16,11 @@ from lxml import html as LH
 
 from data import demo_data as d
 
-from . import engine                                    # first: puts ../src on the path
+from . import engine, live                              # first: puts ../src on the path
 from .assistant import MEANINGS, choose, meaning_of
 from .engine import Box, Report, Site
 
+from datacapture.fetchers.base import FetchError        # noqa: E402
 from datacapture.models import FieldSpec                # noqa: E402
 
 MAX_BYTES = 5_000_000
@@ -82,6 +83,21 @@ def check_details(name: str, url: str, taken: list[str]) -> list[str]:
 
 def key_of(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")[:40] or "source"
+
+
+def open_real(url: str) -> bytes:
+    """A public website, opened now."""
+    if not live.public(url):
+        raise CannotRead("This address is not a website on the internet, or it cannot be found.")
+    try:
+        status, content = live.LiveSite().get(url)
+    except FetchError as exc:
+        raise CannotRead(f"The website did not answer: {exc}.") from exc
+    if status != 200:
+        raise CannotRead(f"The website answered with HTTP {status}. " + (
+            "It does not allow automatic reading." if status in (401, 403) else
+            "Check the address."))
+    return content
 
 
 def analyse(content: bytes) -> Layout:

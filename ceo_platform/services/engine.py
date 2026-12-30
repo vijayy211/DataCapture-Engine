@@ -119,6 +119,10 @@ class _SiteFetcher:
     def fetch(self, source: Source, url: str = "", params: dict | None = None,
               **_: Any) -> FetchResult:
         url = url or source.fetch.url
+        if not isinstance(self.site, Site):             # a real website, services/live.py
+            # the engine looks around with one try; the source itself has more
+            status, content = self.site.get(url, params, fresh=source.fetch.retries > 1)
+            return FetchResult(source.key, url, status, content, "direct", 0.0)
         paged = f"{url}?{urlencode(params)}" if params else url
         status, content = self.site.get(paged if paged in self.site.pages else url)
         if status == 503:
@@ -154,7 +158,9 @@ class Box:
         env = {"LLM_ENABLED": "false", "SEMANTIC_SEARCH": "off",
                "DC_AUTO_APPLY": "true" if auto_apply else "false",
                "DC_AUTO_APPLY_MIN_CONFIDENCE": "0.95", "LLM_PICK_MIN_CONFIDENCE": "0.95",
-               "LLM_MAX_ATTEMPTS": "2", "MAX_YAML_CHANGES": "10"}
+               "LLM_MAX_ATTEMPTS": "2",
+               # the stand-in cannot ask for the rest of a long menu, so it gets all of it
+               "LLM_MAX_EVIDENCE_CHARS": "4000000", "MAX_YAML_CHANGES": "10"}
 
         with _LOCK:
             old_env = {k: os.environ.get(k) for k in env}
@@ -198,6 +204,10 @@ class Box:
 
     def source(self, key: str) -> Source:
         return load_source(self.root / "source_dir" / f"{key}.yaml")
+
+    def forget_good(self, key: str) -> None:
+        """Live demos: the engine may not look up the right address in its own archive."""
+        (self.root / "last_good_dir" / f"{key}.yaml").unlink(missing_ok=True)
 
     # -- running -------------------------------------------------------------
     @_patient

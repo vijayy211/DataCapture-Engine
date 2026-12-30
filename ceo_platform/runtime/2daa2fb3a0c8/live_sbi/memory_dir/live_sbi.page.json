@@ -1,0 +1,20 @@
+{
+ "header": [
+  "Tenors",
+  "Public",
+  "Senior Citizen"
+ ],
+ "heading": "Revision in Interest Rates on Retail Domestic Term Deposits (Below Rs. 3 crore) w.e.f 15.12.2026",
+ "around": [
+  "The revised interest rates are as under :",
+  "(Rates in % p.a)",
+  "*Including additional premium of 50 bps under ”SBI We-care” deposit scheme.",
+  "The interest rate of specific tenor scheme of \"Amrit Vrishti\"(444 days) has also been revised from 6.45% to 6.60% wef 15-Dec-2026. Senior Citizens and Super Senior Citizens are eligible for their addi"
+ ],
+ "kinds": {
+  "Tenor": "text",
+  "Public_Rate": "number",
+  "Senior_Citizen_Rate": "number"
+ },
+ "rows": 9
+}

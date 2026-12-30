@@ -1,0 +1,17 @@
+key: live_sbi
+name: "SBI - interest rates on retail term deposits (web page)"
+kind: text
+fetch:
+  url: "https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits"
+  timeout: 30
+  retries: 2
+parse:
+  shape: table
+  heading: "Interest Rates on Retail Domestic Term Deposits"
+fields:
+  - { target: "Tenor", source: "Tenors", required: true }
+  - { target: "Public_Rate", source: "Public", type: decimal, required: true }
+  - { target: "Senior_Citizen_Rate", source: "Senior Citizen", required: true }
+validation:
+  min_rows: 5
+  unique_key: ["Tenor"]

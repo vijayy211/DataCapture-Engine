@@ -31,6 +31,9 @@ def cause(report: Report) -> tuple[str, str]:
     if "503" in first:
         return ("The website does not answer. The address and the settings are fine.",
                 "Wait and run again. Do not change the settings.")
+    if "could not be reached" in first or "HTTP 429" in first or "HTTP 403" in first:
+        return ("The website does not answer us at the moment, or limits our requests.",
+                "Wait and run again. Do not change the settings.")
     if "404" in first:
         return ("The address no longer exists, and the site has no similar link that we may use.",
                 "Find the new address, or confirm a new website by hand.")

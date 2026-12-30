@@ -1,0 +1,15 @@
+{
+ "Policy Repo Rate": {
+  "name": "Policy Repo Rate",
+  "value": "6.00%",
+  "kind": "percent",
+  "heading": "Monetary Policy Decision",
+  "neighbours": [
+   "The committee met in Mumbai this week.",
+   "All members voted for this decision."
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": "The policy repo rate is 6.00% for all scheduled banks with immediate effect."
+ }
+}

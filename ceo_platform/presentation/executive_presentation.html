@@ -81,8 +81,10 @@ footer{padding:26px 0;border-top:1px solid var(--line);color:var(--soft);font-si
 <h4>With a person: one column became two</h4><div class="flow"><div><b>Detect</b>"NAV Value" is gone</div><div><b>Search</b>Regular Plan and Direct Plan both fit</div><div class="stop"><b>Hold</b>60% sure is not enough</div><div><b>Decide</b>Person sees each option tested</div><div class="ok"><b>Run again</b>Publish and log the name</div></div>
 <h4>New source</h4><div class="flow"><div><b>Details</b>Name, address, category</div><div><b>Structure</b>Page or API, table, columns</div><div><b>Mapping and rules</b>Proposed, then edited</div><div><b>Two test runs</b>Both must pass</div><div class="ok"><b>Approval</b>Registered</div></div></div></section>
 
-<section id="demo" class="alt"><div class="wrap"><h2>Demo guide</h2><p class="lead">The websites and figures in the demo are made up. The engine that works on them is the real one. The AI is replaced by fixed rules, so the result is the same every time.</p>
+<section id="demo" class="alt"><div class="wrap"><h2>Demo guide</h2><p class="lead">Two demos read real websites live: SBI and AMFI. There, only the outdated setting is ours. The other websites and figures are made up, so that every kind of change can be shown. The engine that works on them is the real one. The AI is replaced by fixed rules, so the result is the same every time.</p>
 <div class="tw"><table><tr><th>Use case</th><th>Scenario</th><th>You do</th><th>The system</th><th>Result</th></tr>
+<tr><td>URL auto-fix, live</td><td>SBI: outdated page address</td><td>Run full demo</td><td>Finds the right page on the real SBI website and compares the rates</td><td><span class="tag d">Automatic</span></td></tr>
+<tr><td>URL auto-fix, live</td><td>AMFI: outdated API address</td><td>Run full demo</td><td>Finds the API that AMFI's own page uses</td><td><span class="tag d">Automatic</span></td></tr>
 <tr><td>URL auto-fix</td><td>The page moved to a new address</td><td>Run full demo</td><td>Finds two pages, opens both, compares the records</td><td><span class="tag d">Automatic</span></td></tr>
 <tr><td>URL auto-fix</td><td>Two new pages, both possible</td><td>Run, choose part 1, approve</td><td>Stops the wrong choice and puts the settings back</td><td><span class="tag p">Person</span></td></tr>
 <tr><td>Header auto-fix</td><td>One column became two</td><td>Run, compare both options</td><td>Shows that Direct Plan is 6.1% away from the last values</td><td><span class="tag p">Person</span></td></tr>
@@ -93,7 +95,7 @@ footer{padding:26px 0;border-top:1px solid var(--line);color:var(--soft);font-si
 <tr><td>Right figure</td><td>The same name three times</td><td>Run full demo</td><td>Scores every place: 100 against 26 and 26</td><td><span class="tag d">Automatic</span></td></tr>
 <tr><td>Data quality</td><td>Empty mandatory values</td><td>Choose faults, validate</td><td>Marks the cells and names the rule</td><td><span class="tag r">Held</span></td></tr>
 <tr><td>Exceptions</td><td>Six open cases</td><td>Load samples, decide</td><td>Tests the choice, runs again, writes the trail</td><td><span class="tag p">Person</span></td></tr></table></div>
-<p class="note">Short on time? Show the first, third and eighth row.</p></div></section>
+<p class="note">Short on time? Show the first, fifth and tenth row.</p></div></section>
 
 <section id="value"><div class="wrap"><h2>Business value</h2><p class="lead">We have no measured savings yet, so this proposal does not claim any. The pilot will measure them.</p>
 <div class="g g3"><div class="card"><h3>Fewer wrong values</h3><p>Doubtful data is held back before it reaches a client.</p></div><div class="card"><h3>Data on time</h3><p>Many changes are repaired in the same run.</p></div><div class="card"><h3>Faster new sources</h3><p>A settings file, tests and an approval replace a new program.</p></div></div>
@@ -124,5 +126,5 @@ footer{padding:26px 0;border-top:1px solid var(--line);color:var(--soft);font-si
 <ol><li>Approve a pilot with 10 to 15 sources.</li><li>Name a business owner who chooses the sources and decides open cases.</li><li>Provide a server, a SQL Server login and an AI budget with a limit.</li><li>Ask Legal to check the terms of use of the chosen websites.</li></ol></div>
 <h4>First steps after approval</h4><div class="flow"><div><b>Choose</b>Sources and success measures</div><div><b>Connect</b>SQL Server, scheduler, alerts</div><div><b>Run in parallel</b>Compare with the present process</div><div class="ok"><b>Report</b>Measured results, decision on rollout</div></div>
 <p class="note">Link to the SIF scheme code proposal: the engine could deliver the scheme details (AMC, fund, sub-category, plan, option) from which the proposed code is built. This is proposed, not built.</p></div></section>
-<footer><div class="wrap">ICRA Analytics, IAL Engineering Team. Demo companies and figures are made up.</div></footer>
+<footer><div class="wrap">ICRA Analytics, IAL Engineering Team. Demo figures of SBI and AMFI are read live, all others are made up.</div></footer>
 </body></html>

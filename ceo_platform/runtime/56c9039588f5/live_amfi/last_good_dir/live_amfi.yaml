@@ -1,0 +1,29 @@
+key: live_amfi
+name: "AMFI - expense ratio (TER) of Axis Mutual Fund (API)"
+kind: json_api
+fetch:
+  url: "https://www.amfiindia.com/api/populate-te-rdata-revised"
+  warm_up_url: "https://www.amfiindia.com/ter-of-mf-schemes"
+  params:
+    MF_ID: "53"
+    Month: "{mm_yyyy}"
+    strCat: "-1"
+    strType: "-1"
+    page: "1"
+    pageSize: "100"
+  date_offset_days: -4
+  timeout: 40
+  retries: 2
+parse:
+  root: "data"
+fields:
+  - { target: "Scheme_Code", source: "NSDLSchemeCode", required: true }
+  - { target: "Scheme_Name", source: "Scheme_Name", required: true }
+  - { target: "TER_Date", source: "TER_Date", type: date, required: true }
+  - { target: "Regular_BER", source: "R_BER", type: decimal, required: true }
+  - { target: "Regular_TER", source: "R_TER", type: decimal, required: true }
+  - { target: "Direct_BER", source: "D_BER", type: decimal, required: true }
+  - { target: "Direct_TER", source: "D_TER", type: decimal, required: true }
+validation:
+  min_rows: 5
+  unique_key: ["Scheme_Code", "TER_Date"]

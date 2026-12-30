@@ -1,6 +1,7 @@
 """The demo page that all website changes share: choose, break, repair, decide."""
 from __future__ import annotations
 
+import os
 import time
 from typing import Any, Callable
 
@@ -22,8 +23,29 @@ ENDS = {"auto": "solved automatically", "person": "a person chooses", "stop": "e
 def play_of(scenario: Scenario) -> Play:
     plays = st.session_state.setdefault("plays", {})
     if scenario.key not in plays:
-        plays[scenario.key] = Play(scenario, st.session_state.sid).start()
+        play = Play(scenario, st.session_state.sid)
+        if scenario.live:
+            with st.spinner("Reading the real website"):
+                play.start()
+        else:
+            play.start()
+        plays[scenario.key] = play
     return plays[scenario.key]
+
+
+REAL, MADE_UP = "Real websites (live)", "Made-up websites (offline)"
+
+
+def kind_of_website(slug: str) -> bool:
+    """True for real websites. The tests set DEMO_WEBSITES=offline."""
+    first = MADE_UP if os.environ.get("DEMO_WEBSITES") == "offline" else REAL
+    chosen = st.segmented_control("Websites", [REAL, MADE_UP], default=first, required=True,
+                                  key=f"web_{slug}")
+    if chosen == REAL:
+        st.caption("The websites, addresses and figures are real and are read now, so this needs "
+                   "the internet. Only the outdated setting is ours, because a website does not "
+                   "change on request.")
+    return chosen == REAL
 
 
 def automatic() -> bool:
@@ -45,9 +67,17 @@ def demo(scenarios: tuple[Scenario, ...], slug: str,
     scenario = names[chosen]
     play = play_of(scenario)
     ui.banner("plain", "What changed", scenario.change)
+    if scenario.live and not play.normal.delivered:
+        ui.banner("bad", "The real website cannot be read at the moment",
+                  f"{explain.cause(play.normal)[0]} Nothing is wrong with the demo. Try again in a "
+                  "minute, or use the made-up websites.")
+        if st.button("Try again", key=f"again_{slug}", icon=":material/refresh:"):
+            st.session_state.plays.pop(scenario.key)
+            st.rerun()
+        return play
     controls(play, slug)
     show_steps(play)
-    (before or before_after)(play)
+    (live_before_after if scenario.live else before or before_after)(play)
     if play.stage >= RAN:
         result(play)
         if extra:
@@ -61,7 +91,8 @@ def controls(play: Play, slug: str) -> None:
     a, b, c, d = st.columns(4)
     if a.button("Run full demo", type="primary", width="stretch", key=f"run_{slug}",
                 icon=":material/play_arrow:"):
-        play.start()
+        if not play.scenario.live or play.stage != READY:       # a real website is read once
+            play.start()
         play.fail()
         _animate(play)
         st.rerun()
@@ -82,7 +113,8 @@ def controls(play: Play, slug: str) -> None:
 def _animate(play: Play) -> None:
     """The engine needs milliseconds. The steps are shown slowly to be followed."""
     with st.status("The engine is working", expanded=True) as box:
-        st.write("Open the website and read the data")
+        st.write("Open the real website, and search it when needed. This can take half a minute"
+                 if play.scenario.live else "Open the website and read the data")
         report = play.detect(automatic())
         time.sleep(0.35)
         for name, state, detail in explain.checks(report):
@@ -98,7 +130,7 @@ def _animate(play: Play) -> None:
 
 def show_steps(play: Play) -> None:
     run, final = play.broken, play.final
-    names = ["Normal day", "Source changes", "Change detected", "Repair searched",
+    names = ["Normal day", "Setting outdated" if play.scenario.live else "Source changes", "Change detected", "Repair searched",
              "Tested on real data", "Published"]
     if play.stage == READY:
         states = ["ok", "now", "", "", "", ""]
@@ -139,6 +171,37 @@ def before_after(play: Play) -> None:
         else:
             ui.caption("After", "today")
             website(play, play.scenario.after, _headers(play, play.scenario.before))
+
+
+def live_before_after(play: Play) -> None:
+    good, old = play.scenario.yaml, play.scenario.yaml_after
+    changed = [(a.strip(), b.strip()) for a, b in zip(good.splitlines(), old.splitlines()) if a != b]
+    left, right = st.columns(2)
+    with left:
+        ui.caption("Before", "read from the real website just now")
+        opened = play.scenario.before.opened
+        ui.link(play.normal.url, opens=opened.get(play.normal.url, ""))
+        columns = [c for c in play.scenario.columns if c in play.normal.rows[0]]
+        columns = columns if len(columns) < 5 else columns[1:5]         # no room for the code
+        ui.table(columns, [[r[c] for c in columns] for r in play.normal.rows], limit=6,
+                 compact=True)
+    with right:
+        if play.stage == READY:
+            ui.caption("After", "press 'Simulate failure'")
+            ui.banner("plain", "Our settings are still right",
+                      "'Simulate failure' puts an outdated value into them.")
+            return
+        ui.caption("After", "our settings are outdated")
+        for good_line, old_line in changed:
+            if old_line.startswith("url:"):
+                ui.link(old_line.partition('"')[2].rstrip('"'), bad=True)
+                st.caption("Open it: the website itself answers 'not found'.")
+            else:
+                ui.diff([f"- {good_line}", f"+ {old_line}"])
+        if play.stage >= RAN and play.broken.delivered and any(o.startswith("url:")
+                                                              for _, o in changed):
+            ui.caption("Found by the engine on the website")
+            ui.link(play.broken.url, opens=play.scenario.before.opened.get(play.broken.url, ""))
 
 
 def _first(play: Play, site: Any) -> tuple[str, bytes | int]:

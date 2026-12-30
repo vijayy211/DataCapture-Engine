@@ -110,6 +110,14 @@ def website(url: str, content: bytes, height: int = 300) -> None:
                   alt=f"Made-up website {url}")
 
 
+def link(url: str, bad: bool = False, opens: str = "") -> None:
+    """A real address that the audience can open."""
+    st.html(f"<div class='bar {'err' if bad else ''}' style='border-radius:10px;border-bottom:"
+            f"1px solid var(--line);margin-bottom:.5rem;white-space:normal;word-break:break-all'>"
+            f"<a href='{e(opens or url, quote=True)}' target='_blank' rel='noopener noreferrer'>{e(url)}</a>"
+            "</div>")
+
+
 def address(url: str, bad: bool = False) -> None:
     st.html(f"<div class='bar {'err' if bad else ''}' style='border-radius:10px;border-bottom:"
             f"1px solid var(--line);margin-bottom:.5rem'>{e(url)}</div>")

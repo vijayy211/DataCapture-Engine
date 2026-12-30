@@ -1,0 +1,19 @@
+{
+ "header": [
+  "isin",
+  "instrument",
+  "quantity",
+  "marketValue",
+  "navPercent"
+ ],
+ "heading": "",
+ "around": [],
+ "kinds": {
+  "ISIN": "text",
+  "Instrument": "text",
+  "Quantity": "number",
+  "Market_Value": "number",
+  "Weight": "number"
+ },
+ "rows": 8
+}

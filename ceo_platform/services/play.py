@@ -44,7 +44,13 @@ class Play:
 
     def fail(self) -> None:
         self.stage = FAILED
-        self.note("Website", self.scenario.title)
+        if self.scenario.live:
+            box = self.box
+            box.register(self.scenario.source, self.scenario.yaml_after)
+            box.forget_good(self.scenario.source)
+            self.note("Demo", "Outdated setting put into our settings file")
+        else:
+            self.note("Website", self.scenario.title)
 
     def detect(self, auto_apply: bool = True) -> Report:
         if self.stage == READY:

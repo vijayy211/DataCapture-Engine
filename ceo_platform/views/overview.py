@@ -52,8 +52,8 @@ ui.section("What is real in this demonstration")
 ui.table(["Part", "Status", "Meaning"], [
     ("Capture engine", ui.tag("Real", "good"), "Reading, checking, repairing, logging: the same "
      "code as the daily run"),
-    ("Websites and APIs", ui.tag("Made up", "sim"), "Offline, so the demo works anywhere and "
-     "gives the same result every time"),
+    ("Websites and APIs", ui.tag("Real or made up", "warn"), "SBI and AMFI are read live. The "
+     "made-up ones work offline and can show every kind of change"),
     ("AI assistant", ui.tag("Stand-in", "warn"), "Fixed rules answer here. In production the "
      "engine asks Claude. The tests on the answer are the same"),
     ("Monthly figures on the monitor", ui.tag("Simulated", "sim"), "Marked on the page"),

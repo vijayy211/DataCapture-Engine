@@ -2,6 +2,7 @@ import streamlit as st
 
 from components import impact, ui
 from datacapture.config.loader import ConfigError
+from data.live import SBI_URL
 from services import explain, onboarding as ob
 
 ui.head("Demonstration", "New Website Registration",
@@ -25,13 +26,19 @@ def back(row, step: int) -> None:
         st.rerun()
 
 
+REAL = "A real website"
+
 step = W["step"]
 ui.steps([(n, "ok" if i < step else "now" if i == step else "") for i, n in enumerate(STEPS)])
 
 if step == 0:
-    sample = st.segmented_control("Example", [*ob.SAMPLES, "My own sample"],
+    sample = st.segmented_control("Example", [*ob.SAMPLES, REAL, "My own sample"],
                                   default=next(iter(ob.SAMPLES)), required=True, key="reg_sample")
     category, name, url, _ = ob.SAMPLES.get(sample, ("Other", "", "https://", None))
+    if sample == REAL:
+        name, url = "SBI term deposit rates", SBI_URL
+        st.caption("The page is opened now, on the internet. Try any public page with a table, or a "
+                   "public API that answers with JSON.")
     kinds = list(ob.CATEGORIES)
     with st.form("details"):
         a, b = st.columns(2)
@@ -44,14 +51,14 @@ if step == 0:
                                "", key=f"w_{sample}", max_chars=500,
                                placeholder="Leave empty to use the usual columns of the category")
         file = None
-        if sample not in ob.SAMPLES:
-            st.caption("The demo does not open the internet. Upload the saved web page, or the "
+        if sample == "My own sample":
+            st.caption("Upload the saved web page, or the "
                        "saved answer of the API.")
             file = st.file_uploader("Sample (HTML or JSON, up to 5 MB)",
                                     type=["html", "htm", "json"])
         if st.form_submit_button("Analyse", type="primary"):
             bad = ob.check_details(name, url, [r["key"] for r in REGISTERED])
-            if sample not in ob.SAMPLES and file is None:
+            if sample == "My own sample" and file is None:
                 bad.append("Upload a sample.")
             columns = [c.strip().replace(" ", "_") for c in wanted.split(",") if c.strip()]
             columns = list(dict.fromkeys(columns)) or ob.CATEGORIES[category]
@@ -59,7 +66,9 @@ if step == 0:
                 ui.banner("bad", "Please check", " ".join(bad))
             else:
                 try:
-                    content = file.getvalue() if file else ob.SAMPLES[sample][3]()
+                    with st.spinner("Opening the website" if sample == REAL else "Reading"):
+                        content = (ob.open_real(url.strip()) if sample == REAL else
+                                   file.getvalue() if file else ob.SAMPLES[sample][3]())
                     layout = ob.analyse(content)
                 except ob.CannotRead as exc:
                     ui.banner("bad", "This sample cannot be used", str(exc))

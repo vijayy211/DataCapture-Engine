@@ -55,6 +55,7 @@ with st.sidebar:
         for name in [k for k in st.session_state if k != "sid"]:
             del st.session_state[name]
         st.rerun()
-    st.caption("Websites, companies and figures are made up. The capture engine is the real one.")
+    st.caption("SBI and AMFI are real and read live. Sahyadri and the Rates Bulletin are made up. The "
+               "capture engine is the real one.")
 
 pages.run()

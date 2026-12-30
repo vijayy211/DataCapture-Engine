@@ -1,7 +1,11 @@
 # Demo platform for management
 
-Shows what the Data Capture Engine does when a financial website or its API changes. It runs offline,
-without a key, on made-up websites and APIs. The engine behind it is the real one in `../src`.
+Shows what the Data Capture Engine does when a financial website or its API changes. Two ways:
+
+- **Real websites (live)**: SBI and AMFI, read at that moment. Needs the internet.
+- **Made-up websites (offline)**: every kind of change, the same result every time.
+
+No key is needed. The engine behind it is the real one in `../src`.
 
 | | |
 |---|---|
@@ -27,12 +31,17 @@ The folder must stay inside the project, because it uses `../src`.
 ## Ten minutes for the CEO
 
 1. **Executive Overview**: what exists, and what is real here.
-2. **URL Auto-Fix**, "The page moved to a new address", *Run full demo*: solved without a person.
-3. **Header Auto-Fix**, "One column became two", *Run full demo*: the engine stops. Choose *NAV Direct
+2. **URL Auto-Fix**, *Real websites (live)*, "SBI: outdated page address", *Run full demo*: found on
+   the real SBI website, about 20 seconds. Without internet: *Made-up websites (offline)*, "The page
+   moved to a new address".
+3. **Header Auto-Fix**, *Made-up websites (offline)*, "One column became two", *Run full demo*: the engine stops. Choose *NAV Direct
    Plan* and show the +6.1%, then approve *NAV Regular Plan*.
 4. **API Change**, "The records moved deeper into the answer", *Run full demo*: the same for an API.
 5. **Right Figure Check**: a simple program takes the forecast, the engine takes the official rate.
 6. **Business Value and Roadmap**: enter your own numbers, then the decision on the pilot.
+
+Run the live demos once shortly before the meeting: menus and scripts are then kept for ten minutes
+and the search is faster. AMFI refuses many requests in a short time, so do not repeat it endlessly.
 
 Before the next meeting: *Reset all demos* in the menu on the left.
 
@@ -41,7 +50,8 @@ Before the next meeting: *Reset all demos* in the menu on the left.
 | Part | |
 |---|---|
 | Reading, mapping, checks, repair, 95% rule, settings files, log | **Real**: `pipeline.run_source` of the engine |
-| Websites, APIs, companies, figures | Made up (`data/demo_data.py`) |
+| SBI and AMFI demos | **Real** websites and figures. Only the outdated setting is ours (`data/live.py`) |
+| Other websites, companies, figures | Made up (`data/demo_data.py`) |
 | AI | Stand-in with fixed rules (`services/assistant.py`). It says nothing about how good Claude is |
 | Registration | Structure found by rules of the demo. Settings, checks and test runs are the engine's |
 | Approval screen, exception list | Demo only. The engine holds such a case, but has no screen |

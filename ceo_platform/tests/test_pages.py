@@ -1,10 +1,12 @@
 """Every page opens and its buttons work, without a browser."""
+import os
 import sys
 from pathlib import Path
 
 import pytest
 from streamlit.testing.v1 import AppTest
 
+os.environ["DEMO_WEBSITES"] = "offline"       # no test goes to the internet
 HOME = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HOME))
 VIEWS = sorted(p.stem for p in (HOME / "views").glob("*.py") if p.stem != "__init__")

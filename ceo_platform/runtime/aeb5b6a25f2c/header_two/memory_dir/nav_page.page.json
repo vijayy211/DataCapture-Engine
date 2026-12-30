@@ -1,0 +1,21 @@
+{
+ "header": [
+  "Scheme Code",
+  "Scheme Name",
+  "NAV Date",
+  "NAV Value",
+  "AUM (Rs. Cr)"
+ ],
+ "heading": "Daily NAV of all schemes",
+ "around": [
+  "Daily NAV of all schemes"
+ ],
+ "kinds": {
+  "Scheme_Code": "text",
+  "Scheme_Name": "text",
+  "NAV_Date": "date",
+  "NAV": "number",
+  "AUM_Cr": "number"
+ },
+ "rows": 12
+}

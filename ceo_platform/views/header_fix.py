@@ -3,7 +3,8 @@ from pathlib import Path
 import streamlit as st
 
 from components import impact, ui
-from components.player import demo, headers, play_of
+from components.player import demo, headers, kind_of_website, play_of
+from data.live import LIVE_HEADER
 from data import demo_data as d
 from data.scenarios import HEADER, Option, Scenario, nav_site
 from datacapture.config.loader import parse_source
@@ -39,9 +40,12 @@ def scores(play) -> None:
                "pass the test on the values.")
 
 
-mode = st.segmented_control("Mode", ["Prepared scenarios", "Try your own column names"],
+real = kind_of_website("header")
+mode = "Real" if real else st.segmented_control("Mode", ["Prepared scenarios", "Try your own column names"],
                             default="Prepared scenarios", required=True, key="header_mode")
-if mode == "Prepared scenarios":
+if real:
+    demo(LIVE_HEADER, "header_live")
+elif mode == "Prepared scenarios":
     demo(HEADER, "header", scores)
 else:
     st.write("Rename the columns of the web page in any way. Then let the engine read it.")

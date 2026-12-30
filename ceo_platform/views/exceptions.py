@@ -24,8 +24,12 @@ if a.button("Load sample exceptions", type="primary", width="stretch",
                 play_of(ALL[key]).detect()
     st.rerun()
 if b.button("Clear the list", width="stretch", icon=":material/restart_alt:"):
-    for play in st.session_state.get("plays", {}).values():
-        play.start()
+    plays = st.session_state.get("plays", {})
+    for key in list(plays):
+        if plays[key].scenario.live:
+            plays.pop(key)              # read again when its page is opened
+        else:
+            plays[key].start()
     st.rerun()
 
 cases = [p for p in st.session_state.get("plays", {}).values()

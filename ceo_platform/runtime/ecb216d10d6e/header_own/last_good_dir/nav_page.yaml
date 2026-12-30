@@ -1,0 +1,20 @@
+key: nav_page
+name: "Sahyadri MF - daily NAV (web page)"
+kind: text
+fetch:
+  url: "https://www.sahyadrimf.example/nav"
+parse:
+  shape: table
+  heading: "Daily NAV"
+fields:
+  - { target: "Scheme_Code", source: "AMFI Code", required: true, synonyms: ["Scheme Code", "AMFI Code"] }
+  - { target: "Scheme_Name", source: "Name of the Scheme", required: true, synonyms: ["Scheme Name", "Fund Name"] }
+  - { target: "NAV_Date", source: "As on", synonyms: ["NAV Date"], type: date, required: true }
+  - { target: "NAV", source: "Blue sky", type: decimal, required: true, synonyms: ["NAV Value", "Net Asset Value"] }
+  - { target: "AUM_Cr", source: "Average AUM", synonyms: ["AUM (Rs. Cr)"], type: decimal }
+validation:
+  min_rows: 10
+  unique_key: ["Scheme_Code"]
+  max_null_ratio: 0.20
+  numeric_ranges:
+    "NAV": [1, 10000]

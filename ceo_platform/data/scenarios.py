@@ -33,6 +33,11 @@ class Scenario:
     ends: str                   # auto | person | stop: what this scenario shows
     options: tuple[Option, ...] = ()
     columns: tuple[str, ...] = ()       # shown in the result
+    yaml_after: str = ""                # live demos: our settings, made outdated
+
+    @property
+    def live(self) -> bool:
+        return bool(self.yaml_after)
 
 
 _PORTFOLIO_COLUMNS = ("ISIN", "Instrument", "Market_Value", "Weight")

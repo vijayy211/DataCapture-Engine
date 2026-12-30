@@ -1,7 +1,8 @@
 import streamlit as st
 
 from components import impact, ui
-from components.player import demo
+from components.player import demo, kind_of_website
+from data.live import LIVE_URL
 from data.scenarios import URL
 from services import candidates
 
@@ -13,6 +14,17 @@ impact.problem(
     "the job fails until somebody finds the new one.",
     "It reads the links and scripts on the pages around the old address, opens the best one, and compares the "
     "content with the last good data. A guessed address is never used without this test.")
+
+
+def found_live(play) -> None:
+    ui.section("Addresses found on the real website", "most similar first")
+    with st.spinner("Listing the addresses"):
+        rows = candidates.examine(play)
+    ui.table(["Address", "Found as", "Name alike", ""], [
+        (r["url"], r["text"], f"{r['likeness']:.0%}",
+         ui.tag("Opened, tested, used", "good") if r["used"] else ui.tag("Not needed", "sim"))
+        for r in rows])
+    st.caption("Used only after the test: same columns and the same records as the last good run.")
 
 
 def found(play) -> None:
@@ -33,7 +45,10 @@ def found(play) -> None:
                "of yesterday's ISINs are there.")
 
 
-demo(URL, "url", found)
+if kind_of_website("url"):
+    demo(LIVE_URL, "url_live", found_live)
+else:
+    demo(URL, "url", found)
 impact.value("The data arrives on the same day, and nobody has to search a website for a link.",
              "Two pages that both fit, or a link to an unknown website, go to a person. When the "
              "website is only down, the settings stay as they are.")

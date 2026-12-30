@@ -17,7 +17,7 @@ from typing import Any, Iterator
 from urllib.parse import urlparse
 
 from datacapture.agents.reviewer import Verdict
-from datacapture.models import FieldSpec
+from datacapture.models import FieldSpec, FieldType
 from datacapture.parsers.base import normalise_key
 from datacapture.repair import pick_row
 from datacapture.repair.slm_repair import SlmRepairer, _offered
@@ -224,11 +224,21 @@ class ColumnMatcher(SlmRepairer):
         free = [h for h in _offered(ctx) if h not in healthy]
         out = []
         for target in ctx.broken_targets:
-            answer = choose(ctx.source.field_by_target(target), free)
+            spec = ctx.source.field_by_target(target)
+            answer = choose(spec, [h for h in free if _same_kind(ctx.rows, h, spec)])
             if answer:
                 out.append({"column": target, "locator": answer[0],
                             "confidence": answer[1], "reason": answer[2]})
         return out
+
+
+def _same_kind(rows: list[Any], header: str, spec: FieldSpec) -> bool:
+    """Could the first values of this column be ours? A year is no rate."""
+    if spec.type is not FieldType.DECIMAL:
+        return True
+    values = [v for row in rows[:5] if (v := row.get(header)) not in (None, "")]
+    return not values or any(
+        re.fullmatch(r"-?[\d,]*\.?\d+ ?%?", str(v).strip()) for v in values)
 
 
 class _Fixed:
@@ -256,15 +266,25 @@ def ranked_links(old: str, evidence: str) -> list[dict[str, Any]]:
     """Pages and APIs that the site names, the most similar to the old address first."""
     was = _address_words(old)
     out: dict[str, dict[str, Any]] = {}
+    seen: set[str] = set()
     for url, text in re.findall(r"^(https?://\S+)  <- (.*)$", evidence, re.M):
-        if url == old or url in out:
-            continue
+        if "#" in url or _plain_address(url) in seen or url == old:
+            continue                    # a place on a page, or the same page again
+        seen.add(_plain_address(url))
+        url = _plain_address(url)
         now = _address_words(url) | (_words(text) if "/api/" not in url else set())
         shared = len(was & now) / len(was) if was else 0.0
         extra = len(now - was) / len(now) if now else 0.0
         if shared:
             out[url] = {"url": url, "text": text, "likeness": round(shared * (1 - extra / 4), 2)}
     return sorted(out.values(), key=lambda c: -c["likeness"])
+
+
+def _plain_address(url: str) -> str:
+    """Without the parameters of a script and without the language copy (/en/)."""
+    if "/api/" in url:
+        url = url.partition("?")[0]
+    return re.sub(r"^(https?://[^/]+)/en/", r"\1/", url)
 
 
 def _address_words(url: str) -> set[str]:

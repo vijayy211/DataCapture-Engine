@@ -1,6 +1,7 @@
 import streamlit as st
 
 from components import ui
+from data.live import LIVE
 from data.scenarios import ALL
 from components.player import ENDS, STATUS_TONE
 
@@ -38,8 +39,8 @@ for start in range(0, len(CASES), 4):
 ui.section("All scenarios", "state of this session")
 plays = st.session_state.get("plays", {})
 rows = []
-for key, s in ALL.items():
+for key, s in {**LIVE, **ALL}.items():
     status = plays[key].status if key in plays else "Not run"
-    rows.append((s.use_case, s.title, ENDS[s.ends].capitalize(),
+    rows.append((s.use_case, s.title, "Real, live" if s.live else "Made up", ENDS[s.ends].capitalize(),
                  ui.tag(status, STATUS_TONE[status])))
-ui.table(["Use case", "Scenario", "What it shows", "Now"], rows)
+ui.table(["Use case", "Scenario", "Website", "What it shows", "Now"], rows)
