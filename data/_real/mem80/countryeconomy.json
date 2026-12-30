@@ -1,0 +1,15 @@
+{
+ "annual rate": {
+  "name": "annual rate",
+  "value": "6%",
+  "kind": "percent",
+  "heading": "Interest rates goes up in India",
+  "neighbours": [
+   "The key rates a tool used by Central Banks to implement monetary policy.",
+   "An increase in interest rates is used to slow down inflation and protect the currency."
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": "India has increased its interest rates by 0.5 percentage points, from 5.5% to an annual rate of 6%."
+ }
+}

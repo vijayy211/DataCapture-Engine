@@ -1,0 +1,396 @@
+{
+ "Policy Repo Rate": {
+  "name": "Policy Repo Rate",
+  "value": "6.00%",
+  "kind": "percent",
+  "heading": "Policy Rates",
+  "neighbours": [
+   "Standing Deposit Facility Rate",
+   "Marginal Standing Facility Rate"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "Standing Deposit Facility Rate": {
+  "name": "Standing Deposit Facility Rate",
+  "value": "5.75%",
+  "kind": "percent",
+  "heading": "Policy Rates",
+  "neighbours": [
+   "Policy Repo Rate",
+   "Marginal Standing Facility Rate",
+   "Bank Rate"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "Marginal Standing Facility Rate": {
+  "name": "Marginal Standing Facility Rate",
+  "value": "6.25%",
+  "kind": "percent",
+  "heading": "Policy Rates",
+  "neighbours": [
+   "Policy Repo Rate",
+   "Standing Deposit Facility Rate",
+   "Bank Rate",
+   "Fixed Reverse Repo Rate"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "Bank Rate": {
+  "name": "Bank Rate",
+  "value": "6.25%",
+  "kind": "percent",
+  "heading": "Policy Rates",
+  "neighbours": [
+   "Standing Deposit Facility Rate",
+   "Marginal Standing Facility Rate",
+   "Fixed Reverse Repo Rate"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "Fixed Reverse Repo Rate": {
+  "name": "Fixed Reverse Repo Rate",
+  "value": "3.35%",
+  "kind": "percent",
+  "heading": "Policy Rates",
+  "neighbours": [
+   "Marginal Standing Facility Rate",
+   "Bank Rate"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "CRR": {
+  "name": "CRR",
+  "value": "3.00%",
+  "kind": "percent",
+  "heading": "Reserve Ratios",
+  "neighbours": [
+   "SLR"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "SLR": {
+  "name": "SLR",
+  "value": "18.00%",
+  "kind": "percent",
+  "heading": "Reserve Ratios",
+  "neighbours": [
+   "CRR"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "INR / 1 USD": {
+  "name": "INR / 1 USD",
+  "value": "92.8311",
+  "kind": "number",
+  "heading": "Exchange Rates",
+  "neighbours": [
+   "INR / 1 GBP",
+   "INR / 1 EUR"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "INR / 1 GBP": {
+  "name": "INR / 1 GBP",
+  "value": "118.5506",
+  "kind": "number",
+  "heading": "Exchange Rates",
+  "neighbours": [
+   "INR / 1 USD",
+   "INR / 1 EUR",
+   "INR / 100 JPY"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "INR / 1 EUR": {
+  "name": "INR / 1 EUR",
+  "value": "99.2074",
+  "kind": "number",
+  "heading": "Exchange Rates",
+  "neighbours": [
+   "INR / 1 USD",
+   "INR / 1 GBP",
+   "INR / 100 JPY",
+   "INR / 1 AED"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "INR / 100 JPY": {
+  "name": "INR / 100 JPY",
+  "value": "57.3500",
+  "kind": "number",
+  "heading": "Exchange Rates",
+  "neighbours": [
+   "INR / 1 GBP",
+   "INR / 1 EUR",
+   "INR / 1 AED",
+   "INR / 10000 IDR"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "INR / 1 AED": {
+  "name": "INR / 1 AED",
+  "value": "25.2746",
+  "kind": "number",
+  "heading": "Exchange Rates",
+  "neighbours": [
+   "INR / 1 EUR",
+   "INR / 100 JPY",
+   "INR / 10000 IDR",
+   "INR / 1 RUB*"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "INR / 10000 IDR": {
+  "name": "INR / 10000 IDR",
+  "value": "50.3524",
+  "kind": "number",
+  "heading": "Exchange Rates",
+  "neighbours": [
+   "INR / 100 JPY",
+   "INR / 1 AED",
+   "INR / 1 RUB*"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "INR / 1 RUB*": {
+  "name": "INR / 1 RUB*",
+  "value": "1.1307",
+  "kind": "number",
+  "heading": "Exchange Rates",
+  "neighbours": [
+   "INR / 1 AED",
+   "INR / 10000 IDR"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "Base Rate": {
+  "name": "Base Rate",
+  "value": "8.40% - 10.20%",
+  "kind": "percent",
+  "heading": "Lending / Deposit Rates",
+  "neighbours": [
+   "MCLR (Overnight)",
+   "Savings Deposit Rate"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "MCLR (Overnight)": {
+  "name": "MCLR (Overnight)",
+  "value": "7.95% - 8.20%",
+  "kind": "percent",
+  "heading": "Lending / Deposit Rates",
+  "neighbours": [
+   "Base Rate",
+   "Savings Deposit Rate",
+   "Term Deposit Rate > 1 Year"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "Savings Deposit Rate": {
+  "name": "Savings Deposit Rate",
+  "value": "2.50%",
+  "kind": "percent",
+  "heading": "Lending / Deposit Rates",
+  "neighbours": [
+   "Base Rate",
+   "MCLR (Overnight)",
+   "Term Deposit Rate > 1 Year"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "Term Deposit Rate > 1 Year": {
+  "name": "Term Deposit Rate > 1 Year",
+  "value": "6.00% - 7.15%",
+  "kind": "percent",
+  "heading": "Lending / Deposit Rates",
+  "neighbours": [
+   "MCLR (Overnight)",
+   "Savings Deposit Rate"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "Call Rates": {
+  "name": "Call Rates",
+  "value": "4.80% - 6.30% *",
+  "kind": "percent",
+  "heading": "Money Market",
+  "neighbours": [],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "6.20% GS 2029": {
+  "name": "6.20% GS 2029",
+  "value": "6.8404% #",
+  "kind": "percent",
+  "heading": "Government Securities Market",
+  "neighbours": [
+   "6.53% GS 2031",
+   "6.94% GS 2036"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "6.53% GS 2031": {
+  "name": "6.53% GS 2031",
+  "value": "7.1257% #",
+  "kind": "percent",
+  "heading": "Government Securities Market",
+  "neighbours": [
+   "6.20% GS 2029",
+   "6.94% GS 2036",
+   "7.06% GS 2041"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "6.94% GS 2036": {
+  "name": "6.94% GS 2036",
+  "value": "7.2472% #",
+  "kind": "percent",
+  "heading": "Government Securities Market",
+  "neighbours": [
+   "6.20% GS 2029",
+   "6.53% GS 2031",
+   "7.06% GS 2041",
+   "7.63% GS 2056"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "7.06% GS 2041": {
+  "name": "7.06% GS 2041",
+  "value": "7.4032% #",
+  "kind": "percent",
+  "heading": "Government Securities Market",
+  "neighbours": [
+   "6.53% GS 2031",
+   "6.94% GS 2036",
+   "7.63% GS 2056",
+   "91 day T-bills"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "7.63% GS 2056": {
+  "name": "7.63% GS 2056",
+  "value": "7.7813% #",
+  "kind": "percent",
+  "heading": "Government Securities Market",
+  "neighbours": [
+   "6.94% GS 2036",
+   "7.06% GS 2041",
+   "91 day T-bills",
+   "182 day T-bills"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "91 day T-bills": {
+  "name": "91 day T-bills",
+  "value": "6.1077%*",
+  "kind": "percent",
+  "heading": "Government Securities Market",
+  "neighbours": [
+   "7.06% GS 2041",
+   "7.63% GS 2056",
+   "182 day T-bills",
+   "364 day T-bills"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "182 day T-bills": {
+  "name": "182 day T-bills",
+  "value": "-%*",
+  "kind": "percent",
+  "heading": "Government Securities Market",
+  "neighbours": [
+   "7.63% GS 2056",
+   "91 day T-bills",
+   "364 day T-bills"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "364 day T-bills": {
+  "name": "364 day T-bills",
+  "value": "-%*",
+  "kind": "percent",
+  "heading": "Government Securities Market",
+  "neighbours": [
+   "91 day T-bills",
+   "182 day T-bills"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "S&P BSE Sensex": {
+  "name": "S&P BSE Sensex",
+  "value": "82965.33 *",
+  "kind": "number",
+  "heading": "Capital Market",
+  "neighbours": [
+   "Nifty 50"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ },
+ "Nifty 50": {
+  "name": "Nifty 50",
+  "value": "25526.00 *",
+  "kind": "number",
+  "heading": "Capital Market",
+  "neighbours": [
+   "S&P BSE Sensex"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ }
+}

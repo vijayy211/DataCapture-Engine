@@ -1,0 +1,1 @@
+{"at": "2026-12-28T23:21:08+00:00", "source": "demo_site3", "event": "held_for_ops", "issues": ["[MATCH_UNSURE] Claude could not read it: LLM is off: set LLM_ENABLED=true and ANTHROPIC_API_KEY in .env"]}

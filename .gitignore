@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/output/
+data/raw/
+data/demo/
+models/
+data/test_tmp/
+logs/*.log
+.pytest_cache/

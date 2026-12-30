@@ -1,0 +1,16 @@
+{
+ "30-year fixed-rate mortgage": {
+  "name": "30-year fixed-rate mortgage",
+  "value": "7.21%",
+  "kind": "percent",
+  "heading": "Mortgage Rates Average 7.21%",
+  "neighbours": [
+   "The average 30-year fixed-rate mortgage remains within a narrow range approaching the Christmas holiday.",
+   "A year ago at this time, the 30-year FRM averaged 6.18%.",
+   "The 15-year fixed-rate mortgage averaged 6.59%, up from last week when it averaged 6.55%."
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": "The 30-year fixed-rate mortgage averaged 7.21% as of December 24, 2026, up from last week when it averaged 7.15%."
+ }
+}

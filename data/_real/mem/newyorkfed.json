@@ -1,0 +1,17 @@
+{
+ "inflation expectations": {
+  "name": "inflation expectations",
+  "value": "3.5%",
+  "kind": "percent",
+  "heading": "Center for Microeconomic Data",
+  "neighbours": [
+   "SURVEY OF CONSUMER EXPECTATIONS",
+   "November Survey: Inflation Expectations Down at Short- and Medium-Term Horizons; Household Finance Expectations Mixed",
+   "They remained unchanged at 3.0 percent at the five-year-ahead horizon.",
+   "Mean unemployment expectationsâor the mean probability that the U.S. unemployment rate will be higher one year from nowâ decreased by 3.5 ppt to 41.8 percent."
+  ],
+  "position": 1,
+  "count": 2,
+  "sentence": "Median inflation expectations decreased by 0.4 percentage point (ppt) to 3.5 percent at the one-year-ahead horizon and by 0.1 ppt to 3.2 percent at the three-year-ahead horizon."
+ }
+}

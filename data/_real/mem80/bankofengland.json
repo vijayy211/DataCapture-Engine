@@ -1,0 +1,15 @@
+{
+ "Bank Rate": {
+  "name": "Bank Rate",
+  "value": "4%",
+  "kind": "percent",
+  "heading": "Interest rates and Bank Rate: our latest decision",
+  "neighbours": [
+   "Savings calculator",
+   "Monetary Policy Reports"
+  ],
+  "position": 1,
+  "count": 8,
+  "sentence": "Current Bank Rate 4%"
+ }
+}

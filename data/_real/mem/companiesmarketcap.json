@@ -1,0 +1,15 @@
+{
+ "market cap": {
+  "name": "market cap",
+  "value": "4.995",
+  "kind": "number",
+  "heading": "Market cap: $4.995 Trillion USD",
+  "neighbours": [
+   "This makes Apple the world's most valuable company by market cap according to our data.",
+   "The market capitalization, commonly called market cap, is the total market value of a publicly traded company's outstanding shares and is commonly used to measure how much a company is worth."
+  ],
+  "position": 3,
+  "count": 3,
+  "sentence": "As of December 2026 Apple has a market cap of $4.995 Trillion USD."
+ }
+}

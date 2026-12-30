@@ -1,0 +1,15 @@
+{
+ "24 karat gold": {
+  "name": "24 karat gold",
+  "value": "12,594",
+  "kind": "number",
+  "heading": "Gold Rate Today in India",
+  "neighbours": [
+   "Gold has long been considered a reliable hedge against inflation.",
+   "Investors increasingly view it as an important investment option."
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": "Today's gold price in India stands at ₹12,594 per gram for 24 karat gold (99.9&percnt; purity), ₹11,544 per gram for 22 karat gold (91.6&percnt; purity), and ₹9,445 per gram for 18 karat gold (75&percnt; purity)."
+ }
+}

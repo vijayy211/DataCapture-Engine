@@ -1,0 +1,15 @@
+{
+ "inflation rate": {
+  "name": "inflation rate",
+  "value": "3.7%",
+  "kind": "percent",
+  "heading": "Current U.S. Inflation Rates (2000-2026)",
+  "neighbours": [
+   "In November alone, consumer prices fell 0.1% after seasonal adjustment.",
+   "On average, what cost $100 in November 2025 cost about $103.68 in November 2026."
+  ],
+  "position": 1,
+  "count": 2,
+  "sentence": "The U.S. inflation rate was 3.7% for the 12 months ending in November 2026, unchanged from September 2026."
+ }
+}

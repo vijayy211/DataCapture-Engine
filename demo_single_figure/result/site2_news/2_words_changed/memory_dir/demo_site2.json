@@ -1,0 +1,32 @@
+{
+ "Dollar Rate": {
+  "name": "Dollar Rate",
+  "value": "93.10",
+  "kind": "number",
+  "heading": "Rupee Update",
+  "neighbours": [
+   "Trading was calm on Friday.",
+   "Importers bought early in the day.",
+   "Oil prices were steady.",
+   "Markets are closed on Monday."
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": "The dollar rate is 93.10 rupees at the close."
+ },
+ "Repo Rate": {
+  "name": "Repo Rate",
+  "value": "5.75%",
+  "kind": "percent",
+  "heading": "Reserve Bank Decision",
+  "neighbours": [
+   "The central bank ended its three day meeting on Wednesday.",
+   "The governor met the press in Mumbai.",
+   "Home loan customers will soon pay less every month.",
+   "The next meeting is planned for February."
+  ],
+  "position": 3,
+  "count": 3,
+  "sentence": "The repo rate is now cut to 5.75% for all banks."
+ }
+}

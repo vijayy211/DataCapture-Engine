@@ -1,0 +1,40 @@
+key: demo_repair
+name: "DEMO - watch a broken config repair itself"
+kind: json_api
+enabled: false          # never runs in `run.bat run`; call it by name
+owner: "demo"
+notes: >
+  A deliberately broken copy of nse_all_indices, for demonstrating Step 1.
+  NSE publishes the closing value under the key "last". This config asks for
+  "lastTradedPrice", which does not exist -- the same situation as a publisher
+  renaming a field without telling anyone.
+
+  Run it and watch: validation blocks, the synonym+regex repairer finds the
+  real key, the data publishes, and the CONFIG CHANGE is queued for approval.
+
+      run.bat run demo_repair
+      run.bat approvals
+      run.bat approve demo_repair
+
+fetch:
+  url: "https://www.nseindia.com/api/allIndices"
+  warm_up_url: "https://www.nseindia.com/market-data/live-market-indices"
+  headers:
+    Accept: "application/json, text/plain, */*"
+    Referer: "https://www.nseindia.com/market-data/live-market-indices"
+  timeout: 45
+
+parse:
+  root: "data"
+
+fields:
+  - { target: "Index_Name", source: "index", required: true }
+  - { target: "Open",  source: "open", type: decimal }
+  # BROKEN ON PURPOSE. The pattern is what lets the repairer find "last".
+  - { target: "Close", source: "lastTradedPrice", type: decimal,
+      pattern: "^last$|^close$" }
+
+validation:
+  min_rows: 50
+  unique_key: ["Index_Name"]
+  max_null_ratio: 0.10

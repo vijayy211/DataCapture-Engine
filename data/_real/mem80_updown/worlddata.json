@@ -1,0 +1,17 @@
+{
+ "inflation rate": {
+  "name": "inflation rate",
+  "value": "6.09%",
+  "kind": "percent",
+  "heading": "Inflation trends in India",
+  "neighbours": [
+   "Overall, the price increase was 8,643%.",
+   "An item that cost 100 rupees in 1960 costs 8,743 rupees at the beginning of 2026.",
+   "› Inflation rates in global comparison",
+   "Back to overview: India"
+  ],
+  "position": 3,
+  "count": 4,
+  "sentence": "For October 2026, the year-over-year inflation rate was 6.09%."
+ }
+}

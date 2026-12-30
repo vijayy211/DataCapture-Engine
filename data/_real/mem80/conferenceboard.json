@@ -1,0 +1,17 @@
+{
+ "Consumer Confidence Index": {
+  "name": "Consumer Confidence Index",
+  "value": "92.2",
+  "kind": "number",
+  "heading": "Latest Press Release",
+  "neighbours": [
+   "Updated: Tuesday, December 22, 2026",
+   "Overall confidence partially retraced November’s surge, dipping to just above October levels",
+   "The Present Situation Index—based on consumers’ assessment of current business and labor market conditions—fell by 11.4 points to 119.9.",
+   "The Expectations Index—based on consumers’ short-term outlook for income, business, and labor market conditions—fell by 9.2 points to 73.8."
+  ],
+  "position": 2,
+  "count": 5,
+  "sentence": "The Conference Board Consumer Confidence Index® declined by 10.2 points to 92.2 (1985=100) in December, down from 102.4 in November."
+ }
+}

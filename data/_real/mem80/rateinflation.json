@@ -1,0 +1,16 @@
+{
+ "inflation rate": {
+  "name": "inflation rate",
+  "value": "3.677%",
+  "kind": "percent",
+  "heading": "Current USA inflation rate",
+  "neighbours": [
+   "3.677%",
+   "The Consumer Price Index for United States of America is 336.04 for the month of November 2026.",
+   "Inflation from October 2026 to November 2026 was -0.436%."
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": "The inflation rate year over year is 3.677% (compared to N/A* for the previous month)."
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "PE Ratio": {
+  "name": "PE Ratio",
+  "value": "38.34",
+  "kind": "ratio",
+  "heading": "What is Apple PE Ratio (Price-to-Earnings (P/E) Ratio)?",
+  "neighbours": [
+   "Apple's Earnings per Share (Diluted) for the trailing twelve months (TTM) ended in Sep.",
+   "2026 was $8.98.",
+   "Warning Sign:",
+   "Apple Inc stock PE Ratio (=38.5) is close to 10-year high of 42.11."
+  ],
+  "position": 4,
+  "count": 35,
+  "sentence": "Therefore, Apple's PE Ratio for today is 38.34."
+ }
+}

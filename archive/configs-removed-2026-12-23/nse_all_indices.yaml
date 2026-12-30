@@ -1,0 +1,41 @@
+key: nse_all_indices
+name: "NSE - All Indices snapshot"
+kind: json_api
+owner: "Research Data Entry"
+notes: >
+  No API key exists for this endpoint; access is an Akamai browser check, not
+  credentials. The API returns 200 while the NSE home page returns 403, so the
+  warm-up below is what makes the direct fetcher work at all. When NSE tightens
+  the check, switch this source to the zyte fetcher -- no other change.
+
+fetch:
+  url: "https://www.nseindia.com/api/allIndices"
+  warm_up_url: "https://www.nseindia.com/market-data/live-market-indices"
+  headers:
+    Accept: "application/json, text/plain, */*"
+    Referer: "https://www.nseindia.com/market-data/live-market-indices"
+  timeout: 45
+  geo: "IN"
+
+parse:
+  root: "data"
+
+fields:
+  - { target: "Index_Name", source: "index", required: true,
+      synonyms: ["indexName", "index_name"], pattern: "index.*name|^index$" }
+  - { target: "Open",   source: "open",  type: decimal, synonyms: ["openPrice"] }
+  - { target: "High",   source: "high",  type: decimal, synonyms: ["dayHigh", "highPrice"] }
+  - { target: "Low",    source: "low",   type: decimal, synonyms: ["dayLow", "lowPrice"] }
+  - { target: "Close",  source: "last",  type: decimal,
+      synonyms: ["lastPrice", "closePrice", "close"], pattern: "last|close" }
+  - { target: "PE",        source: "pe", type: decimal }
+  - { target: "PB",        source: "pb", type: decimal }
+  - { target: "Div_Yield", source: "dy", type: decimal, synonyms: ["divYield"] }
+
+validation:
+  min_rows: 50
+  unique_key: ["Index_Name"]
+  max_null_ratio: 0.45     # sectoral indices legitimately publish no PE/PB
+  numeric_ranges:
+    PE: [0, 500]
+    Div_Yield: [0, 50]

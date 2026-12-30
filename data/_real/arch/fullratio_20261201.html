@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+      <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-P89HSN4');</script>
+  <!-- End Google Tag Manager -->
+
+<title>AAPL - Apple PE ratio, current and historical analysis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+  <meta name="description" content="AAPL stock PE ratio - current, average and historical price to earnings." />
+
+  <link rel="canonical" href="https://fullratio.com/stocks/nasdaq-aapl/pe-ratio" />
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" type="image/png">
+
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="Wxn0tUtYC7sLTfDodp_Oz9Z0-GQe6Xhq6HQZ7GIkbEIFy-QGkl4YY_VipjFnLtbl1owYwG3QFHTLs9S9AO-oPg" />
+
+
+<script type="text/javascript" charset="utf-8">
+  window.adConfig = {"ads":{"wisesheets":{"id":"wisesheets","link":"https://wisesheets.io/?utm_source=keyratio\u0026utm_medium=referral\u0026utm_campaign=partnership"}},"locations":{"sidebar":[],"stock-after-stats":[],"stock-after-growth":[],"dividends-after-yield":[],"pe-ratio-in-history":[],"market-analysis-content":[],"market-analysis-bottom":[],"terms-bottom":[]}};
+  window.appConfig = {"user":null,"user_subscription":{"premium":null,"billing_period":null},"page_meta":{"type":"stock_pe_ratio","object":"AAPL"}}
+</script>
+
+<meta name="turbolinks-cache-control" content="no-cache">
+<link rel="stylesheet" href="/assets/application-e9801db2ea6ef6463a27e3b5b00476694c959a79009d5f5ea82bfcdba8b7503e.css" media="all" data-turbolinks-track="reload" />
+<script src="/assets/application-75ced20c04208e3834ef9dcbaaa4a2addeaa24548fc321db040b468875bd78d4.js" data-turbolinks-track="reload" defer="defer"></script>
+
+
+  </head>
+
+  <body class="layout-app">
+    <div class="container p-0">
+      <div class="top-bar">
+  <div class="container p-0 grid-xl">
+    <header class="header" id="header">
+      <div class="navbar" :class="{'navbar-search-focused': searchFocused}">
+        <div class="navbar-section mobile-menu-btn">
+          <toggle-button icon="menu" v-model="mobileMenuActive"/>
+        </div>
+        <div class="app-brand navbar-section">
+          <div class="logo">
+            <a href="https://fullratio.com/">
+              <img src="https://fullratio.com/assets/fr-logo-d3da3f2c7294f9e3cde33e45d8353a1864f4cd3ed8e0c19d6dc6333dd6c3d3a9.svg" alt="Logo" />
+            </a>
+          </div>
+        </div>
+
+        <div class="flex-filler flex-filler-before-search"></div>
+
+        <div class="navbar-section header-search">
+          <search @focused="onSearchFocusIn" @unfocused="onSearchFocusOut"/>
+        </div>
+
+        <div class="flex-filler flex-filler-after-search"></div>
+
+          <section class="header-menu navbar-section float-right hide-md">
+      <a class="header-menu-item" href="/">Home</a>
+      <div class="dropdown " v-dropdown>
+        <a class="header-menu-item menu-item-parent" href="/stocks">Stocks</a>
+        <ul class="menu">
+            <li class="menu-item"><a class="header-menu-item" href="/dividends">Dividends</a></li>
+            <li class="menu-item"><a class="header-menu-item" href="/terms">Glossary</a></li>
+        </ul>
+      </div>
+      <a class="header-menu-item" href="/stock-screener">Screener</a>
+      <div class="dropdown " v-dropdown>
+        <a class="header-menu-item menu-item-parent" href="#">Charts</a>
+        <ul class="menu">
+            <li class="menu-item"><a class="header-menu-item" href="/charts/data-comparison">Data comparison</a></li>
+            <li class="menu-item"><a class="header-menu-item" href="/charts/bubble">Bubble chart</a></li>
+            <li class="menu-item"><a class="header-menu-item" href="/charts/price-vs-fair-value">Price vs Fair Value</a></li>
+        </ul>
+      </div>
+      <a class="header-menu-item" href="/plans">Pricing</a>
+      <a class="btn btn-primary" href="/account/sign_in">Sign in</a>
+</section>
+
+
+      </div>
+
+        <section class="header-menu-mobile" v-cloak v-show="mobileMenuActive">
+      <a class="header-menu-item" href="/">Home</a>
+      <div class="accordion" v-dropdown.mobile>
+        <label class="accordion-header" for="accordion-1">
+          <i class="icon icon-chevron-right mr-1"></i>
+          <a class="header-menu-item menu-item-parent" href="/stocks">Stocks</a>
+        </label>
+        <div class="accordion-body">
+          <ul class="menu">
+              <li class="mt-0"><a class="header-menu-item" href="/dividends">Dividends</a></li>
+              <li class="mt-0"><a class="header-menu-item" href="/terms">Glossary</a></li>
+          </ul>
+        </div>
+      </div>
+      <a class="header-menu-item" href="/stock-screener">Screener</a>
+      <div class="accordion" v-dropdown.mobile>
+        <label class="accordion-header" for="accordion-1">
+          <i class="icon icon-chevron-right mr-1"></i>
+          <a class="header-menu-item menu-item-parent" href="#">Charts</a>
+        </label>
+        <div class="accordion-body">
+          <ul class="menu">
+              <li class="mt-0"><a class="header-menu-item" href="/charts/data-comparison">Data comparison</a></li>
+              <li class="mt-0"><a class="header-menu-item" href="/charts/bubble">Bubble chart</a></li>
+              <li class="mt-0"><a class="header-menu-item" href="/charts/price-vs-fair-value">Price vs Fair Value</a></li>
+          </ul>
+        </div>
+      </div>
+      <a class="header-menu-item" href="/plans">Pricing</a>
+      <a class="btn btn-primary" href="/account/sign_in">Sign in</a>
+</section>
+
+    </header>
+  </div>
+</div>
+      <div class="content-container">
+        
+        
+        <div class="stock-profile-container">
+  <div id="stock-profile" class="container grid-xl stock-profile">
+    <div class="off-canvas off-canvas-sidebar-show">
+      <internal-navigation :items="[{&quot;id&quot;:&quot;overview&quot;,&quot;name&quot;:&quot;Overview&quot;,&quot;icon&quot;:&quot;home&quot;},{&quot;id&quot;:&quot;pe-history&quot;,&quot;name&quot;:&quot;P/E history&quot;,&quot;icon&quot;:&quot;bar-chart-2&quot;},{&quot;id&quot;:&quot;price-vs-fair-value&quot;,&quot;name&quot;:&quot;Price vs fair value&quot;,&quot;icon&quot;:&quot;repeat&quot;},{&quot;id&quot;:&quot;avg-pe&quot;,&quot;name&quot;:&quot;Average P/E&quot;,&quot;icon&quot;:&quot;dollar-sign&quot;},{&quot;id&quot;:&quot;peer-comparison&quot;,&quot;name&quot;:&quot;Peer comparison&quot;,&quot;icon&quot;:&quot;copy&quot;},{&quot;id&quot;:&quot;faq&quot;,&quot;name&quot;:&quot;FAQ&quot;,&quot;icon&quot;:&quot;help-circle&quot;}]" ad="sidebar">
+        <div class="mt-1 hide-lg">
+          <div class="divider mt-1 mb-3"></div>
+          
+<watchlist-widget stock="nasdaq-aapl"
+                  :text="true"
+                  :tooltip="false"
+                  size="small"
+                  title="Add AAPL to watchlist">
+</watchlist-widget>
+        </div>
+      </internal-navigation>
+      <div class="container off-canvas-content grid-xl pt-5 mb-5 stock-profile-content">
+        <div id="overview"></div>
+        <div class="columns col-gapless flex-v-centered stock-pages-nav-horizontal">
+  <div class="column stock-pages-nav col-auto">
+    <ul class="nav nav-horizontal">
+      <li class="nav-item">
+        <stock-switch btn-text="AAPL" current-page="pe_ratio">
+        </stock-switch>
+      </li>
+      <li class="nav-item ">
+        <a href="/stocks/nasdaq-aapl/apple">Stock Analysis</a>
+      </li>
+        <li class="nav-item active">
+          <a href="/stocks/nasdaq-aapl/pe-ratio">P/E Ratio</a>
+        </li>
+        <li class="nav-item ">
+          <a href="/stocks/nasdaq-aapl/earnings">Earnings</a>
+        </li>
+        <li class="nav-item ">
+          <a href="/stocks/nasdaq-aapl/dividend">Dividend</a>
+        </li>
+      <li class="nav-item">
+        <stock-search-dropdown
+          :enable-links="true"
+          btn-text="Compare"
+          :primary="false"
+          source="comparison"
+          :has-arrow="false"
+          :class="{ 'selected': 'pe_ratio' === 'compare' }"
+          class="stock-compare-dropdown"
+          :exclude="['nasdaq-aapl']">
+        </stock-search-dropdown>
+      </li>
+    </ul>
+  </div>
+</div>
+
+        <div class="card mt-5">
+      <div class="card-body">
+      <div class="columns col-gapless">
+      <div class="col col-10">
+        <h1 class="h4 mb-1">
+          <span class="label label-secondary label-ticker">AAPL</span> Apple
+          PE ratio, current and historical analysis</h1>
+
+          <ol itemscope itemtype="https://schema.org/BreadcrumbList" class="breadcrumb">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="breadcrumb-item">
+        <a itemprop="item" href="https://fullratio.com/stocks">
+        <span itemprop="name">Stocks</span>
+        </a>
+        <meta itemprop="position" content="1"/>
+      </li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="breadcrumb-item">
+        <a itemprop="item" href="https://fullratio.com/stocks/sectors/technology">
+        <span itemprop="name">Technology</span>
+        </a>
+        <meta itemprop="position" content="2"/>
+      </li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="breadcrumb-item">
+        <a itemprop="item" href="https://fullratio.com/stocks/nasdaq-aapl/apple">
+        <span itemprop="name">NASDAQ: AAPL</span>
+        </a>
+        <meta itemprop="position" content="3"/>
+      </li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="breadcrumb-item">
+                <span itemprop="name">PE Ratio</span>
+                <meta itemprop="position" content="4"/>
+      </li>
+  </ol>
+
+      </div>
+      <div class="col col-auto col-ml-auto">
+        
+<watchlist-widget stock="nasdaq-aapl"
+                  :text="null"
+                  :tooltip="null"
+                  size="medium"
+                  title="Add AAPL to watchlist">
+</watchlist-widget>
+      </div>
+    </div>
+
+    <p>As at Sep 12, 2025, the AAPL stock has a PE ratio of 35.41. This is based on the current EPS of $6.61 and the stock price of $234.07 per share. The current PE ratio is comparable to the past four-quarter average.</p>
+
+</div>
+
+</div>
+        <div id="pe-history">
+  <h2 class="title h4">AAPL PE ratio history</h2>
+    <div class="subtitle">How has AAPL&#39;s PE ratio performed in the past</div>
+</div>
+<div class="card mt-5">
+      <div class="card-body">
+        <p>The mean historical PE ratio of Apple over the last ten years is 22.93. The current 35.41 PE ratio is 54% above the historical average. Over the past ten years, AAPL&#39;s PE ratio was at its highest in the Dec 2024 quarter at 40.44, with a price of $255.59 and an EPS of $6.32. The Jun 2016 quarter recorded the bottom point at 10.81, with a price of $23.35 and an EPS of $2.16.</p>
+    <div class="columns col-gapless">
+    <div class="column col-2 col-mx-auto">
+      <div class="metric-box metric-box-square">
+        <div class="metric-box-title">Today</div>
+        <div class="metric-box-value">
+          35.71
+        </div>
+      </div>
+</div>    <div class="column col-2 col-mx-auto">
+      <div class="metric-box metric-box-square">
+        <div class="metric-box-title">Average</div>
+        <div class="metric-box-value">
+          22.93
+        </div>
+      </div>
+</div>    <div class="column col-2 col-mx-auto">
+      <div class="metric-box metric-box-square">
+        <div class="metric-box-title">Median</div>
+        <div class="metric-box-value">
+          22.97
+        </div>
+      </div>
+</div>    <div class="column col-2 col-mx-auto">
+      <div class="metric-box metric-box-square">
+        <div class="metric-box-title">Minimum</div>
+        <div class="metric-box-value">
+          10.81
+        </div>
+      </div>
+</div>    <div class="column col-2 col-mx-auto">
+      <div class="metric-box metric-box-square">
+        <div class="metric-box-title">Maximum</div>
+        <div class="metric-box-value">
+          40.44
+        </div>
+      </div>
+</div></div>
+
+
+</div>
+
+</div>
+<div class="card mt-5">
+      <div class="card-body-full">
+      <remote-chart-switcher
+      title="Apple PE ratio history chart"
+      height="70%"
+      remote-path="/stocks/nasdaq-aapl/charts/pe_price_eps"
+      :chart-options="{&quot;periods&quot;:[{&quot;id&quot;:&quot;ttm&quot;,&quot;title&quot;:&quot;Quarterly (TTM)&quot;},{&quot;id&quot;:&quot;annual&quot;,&quot;title&quot;:&quot;Annual&quot;}],&quot;intervals&quot;:[{&quot;id&quot;:&quot;1Y&quot;,&quot;title&quot;:&quot;1Y&quot;},{&quot;id&quot;:&quot;3Y&quot;,&quot;title&quot;:&quot;3Y&quot;},{&quot;id&quot;:&quot;5Y&quot;,&quot;title&quot;:&quot;5Y&quot;},{&quot;id&quot;:&quot;10Y&quot;,&quot;title&quot;:&quot;10Y&quot;},{&quot;id&quot;:&quot;15Y&quot;,&quot;title&quot;:&quot;15Y&quot;},{&quot;id&quot;:&quot;20Y&quot;,&quot;title&quot;:&quot;20Y&quot;}],&quot;intervals_map&quot;:{&quot;annual&quot;:&quot;10Y&quot;,&quot;ttm&quot;:&quot;3Y&quot;,&quot;quarterly&quot;:&quot;3Y&quot;}}">
+    </remote-chart-switcher>
+
+</div>
+
+</div>
+  <div class="card mt-5">
+    <div class="card-body">
+      
+    <tabs>
+        <tab title="PE ratio by year">
+          <h3 class="h4">Apple PE ratio by year</h3>
+
+            <p class="mb-0">Maximum annual increase: 85.36%
+              in 2020</p>
+
+            <p class="mb-0">Maximum annual decrease: -23.92%
+              in 2011</p>
+
+          <table class="table table-striped mt-4" v-collapse-table.require-login="8" v-cloak>
+  <tr>
+    <th>Year</th>
+    <th>PE ratio</th>
+    <th>PE change</th>
+    <th>Price</th>
+    <th>EPS</th>
+  </tr>
+    <tr>
+      <td>2024</td>
+      <td class="text-primary">37.28</td>
+      <td>34.15%</td>
+      <td>$227.79</td>
+      <td>$6.11</td>
+    </tr>
+    <tr>
+      <td>2023</td>
+      <td class="text-primary">27.79</td>
+      <td>13.61%</td>
+      <td>$171.21</td>
+      <td>$6.16</td>
+    </tr>
+    <tr>
+      <td>2022</td>
+      <td class="text-primary">24.46</td>
+      <td>-5.6%</td>
+      <td>$150.43</td>
+      <td>$6.15</td>
+    </tr>
+    <tr>
+      <td>2021</td>
+      <td class="text-primary">25.91</td>
+      <td>-23.61%</td>
+      <td>$146.92</td>
+      <td>$5.67</td>
+    </tr>
+    <tr>
+      <td>2020</td>
+      <td class="text-primary">33.92</td>
+      <td>85.36%</td>
+      <td>$112.28</td>
+      <td>$3.31</td>
+    </tr>
+    <tr>
+      <td>2019</td>
+      <td class="text-primary">18.3</td>
+      <td>-2.71%</td>
+      <td>$54.71</td>
+      <td>$2.99</td>
+    </tr>
+    <tr>
+      <td>2018</td>
+      <td class="text-primary">18.81</td>
+      <td>13.25%</td>
+      <td>$56.44</td>
+      <td>$3</td>
+    </tr>
+    <tr>
+      <td>2017</td>
+      <td class="text-primary">16.61</td>
+      <td>23.22%</td>
+      <td>$38.53</td>
+      <td>$2.32</td>
+    </tr>
+    <tr>
+      <td>2016</td>
+      <td class="text-primary">13.48</td>
+      <td>9.06%</td>
+      <td>$28.18</td>
+      <td>$2.09</td>
+    </tr>
+    <tr>
+      <td>2015</td>
+      <td class="text-primary">12.36</td>
+      <td>-20.51%</td>
+      <td>$28.68</td>
+      <td>$2.32</td>
+    </tr>
+    <tr>
+      <td>2014</td>
+      <td class="text-primary">15.55</td>
+      <td>28.94%</td>
+      <td>$25.19</td>
+      <td>$1.62</td>
+    </tr>
+    <tr>
+      <td>2013</td>
+      <td class="text-primary">12.06</td>
+      <td>-19.01%</td>
+      <td>$17.24</td>
+      <td>$1.43</td>
+    </tr>
+    <tr>
+      <td>2012</td>
+      <td class="text-primary">14.89</td>
+      <td>3.12%</td>
+      <td>$23.83</td>
+      <td>$1.6</td>
+    </tr>
+    <tr>
+      <td>2011</td>
+      <td class="text-primary">14.44</td>
+      <td>-23.92%</td>
+      <td>$14.44</td>
+      <td>$1</td>
+    </tr>
+    <tr>
+      <td>2010</td>
+      <td class="text-primary">18.98</td>
+      <td>-3.85%</td>
+      <td>$10.44</td>
+      <td>$0.55</td>
+    </tr>
+</table>
+        </tab>
+
+        <tab title="PE ratio by quarter">
+          <h3 class="h4">Apple PE ratio by quarter (TTM)</h3>
+
+          <table class="table table-striped mt-4" v-collapse-table.require-login="8" v-cloak>
+  <tr>
+    <th>Year</th>
+    <th>PE ratio</th>
+    <th>PE change</th>
+    <th>Price</th>
+    <th>EPS</th>
+  </tr>
+    <tr>
+      <td>Jun 2025</td>
+      <td class="text-primary">30.42</td>
+      <td>-10.11%</td>
+      <td>$201.08</td>
+      <td>$6.61</td>
+    </tr>
+    <tr>
+      <td>Mar 2025</td>
+      <td class="text-primary">33.84</td>
+      <td>-16.32%</td>
+      <td>$217.9</td>
+      <td>$6.44</td>
+    </tr>
+    <tr>
+      <td>Dec 2024</td>
+      <td class="text-primary">40.44</td>
+      <td>8.48%</td>
+      <td>$255.59</td>
+      <td>$6.32</td>
+    </tr>
+    <tr>
+      <td>Sep 2024</td>
+      <td class="text-primary">37.28</td>
+      <td>16.65%</td>
+      <td>$227.79</td>
+      <td>$6.11</td>
+    </tr>
+    <tr>
+      <td>Jun 2024</td>
+      <td class="text-primary">31.96</td>
+      <td>20.42%</td>
+      <td>$210.62</td>
+      <td>$6.59</td>
+    </tr>
+    <tr>
+      <td>Mar 2024</td>
+      <td class="text-primary">26.54</td>
+      <td>-10.94%</td>
+      <td>$171.48</td>
+      <td>$6.46</td>
+    </tr>
+    <tr>
+      <td>Dec 2023</td>
+      <td class="text-primary">29.8</td>
+      <td>7.23%</td>
+      <td>$192.53</td>
+      <td>$6.46</td>
+    </tr>
+    <tr>
+      <td>Sep 2023</td>
+      <td class="text-primary">27.79</td>
+      <td>-14.33%</td>
+      <td>$171.21</td>
+      <td>$6.16</td>
+    </tr>
+    <tr>
+      <td>Jul 2023</td>
+      <td class="text-primary">32.44</td>
+      <td>16.27%</td>
+      <td>$193.97</td>
+      <td>$5.98</td>
+    </tr>
+    <tr>
+      <td>Apr 2023</td>
+      <td class="text-primary">27.9</td>
+      <td>27.11%</td>
+      <td>$164.9</td>
+      <td>$5.91</td>
+    </tr>
+    <tr>
+      <td>Dec 2022</td>
+      <td class="text-primary">21.95</td>
+      <td>-10.26%</td>
+      <td>$129.93</td>
+      <td>$5.92</td>
+    </tr>
+    <tr>
+      <td>Sep 2022</td>
+      <td class="text-primary">24.46</td>
+      <td>5.34%</td>
+      <td>$150.43</td>
+      <td>$6.15</td>
+    </tr>
+    <tr>
+      <td>Jun 2022</td>
+      <td class="text-primary">23.22</td>
+      <td>-17.48%</td>
+      <td>$141.66</td>
+      <td>$6.1</td>
+    </tr>
+    <tr>
+      <td>Mar 2022</td>
+      <td class="text-primary">28.14</td>
+      <td>-2.93%</td>
+      <td>$174.72</td>
+      <td>$6.21</td>
+    </tr>
+    <tr>
+      <td>Dec 2021</td>
+      <td class="text-primary">28.99</td>
+      <td>11.89%</td>
+      <td>$176.28</td>
+      <td>$6.08</td>
+    </tr>
+</table>
+        </tab>
+    </tabs>
+
+    </div>
+</div>
+<ad location="pe-ratio-in-history"></ad>
+          <div id="price-vs-fair-value" class="mb-5">
+  <h2 class="title h4">AAPL Price vs fair value</h2>
+    <div class="subtitle">How does AAPL&#39;s price compare to its estimated fair value based on its growth</div>
+</div>
+
+  <price-vs-fair-value-chart :chart-options="{&quot;periods&quot;:[{&quot;id&quot;:&quot;ttm&quot;,&quot;title&quot;:&quot;Quarterly (TTM)&quot;}],&quot;intervals&quot;:[{&quot;id&quot;:&quot;5Y&quot;,&quot;title&quot;:&quot;5Y&quot;},{&quot;id&quot;:&quot;10Y&quot;,&quot;title&quot;:&quot;10Y&quot;},{&quot;id&quot;:&quot;15Y&quot;,&quot;title&quot;:&quot;15Y&quot;},{&quot;id&quot;:&quot;20Y&quot;,&quot;title&quot;:&quot;20Y&quot;}],&quot;intervals_map&quot;:{&quot;annual&quot;:&quot;10Y&quot;,&quot;ttm&quot;:&quot;10Y&quot;}}"
+                             :init-stock="{&quot;key&quot;:&quot;nasdaq-aapl&quot;,&quot;ticker&quot;:&quot;AAPL&quot;,&quot;name&quot;:&quot;Apple Inc&quot;}"
+                             :allow-stock-switch="false">
+  </price-vs-fair-value-chart>
+
+        <div id="avg-pe">
+  <h2 class="title h4">AAPL average PE ratio chart</h2>
+    <div class="subtitle">What is the average PE ratio of AAPL for the past years</div>
+</div>
+
+  <div class="card mt-5">
+    <div class="card-body">
+      
+
+      <p>The current PE ratio of AAPL is greater than its 3, 5 and 10-year historical averages.</p>
+
+    <div class="columns col-gapless">
+    <div class="column col-3">
+      <div class="metric-box metric-box-square">
+        <div class="metric-box-title">3-year avg</div>
+        <div class="metric-box-value">
+          30.4
+        </div>
+      </div>
+</div>    <div class="column col-3">
+      <div class="metric-box metric-box-square">
+        <div class="metric-box-title">5-year avg</div>
+        <div class="metric-box-value">
+          29.65
+        </div>
+      </div>
+</div>    <div class="column col-3">
+      <div class="metric-box metric-box-square">
+        <div class="metric-box-title">10-year avg</div>
+        <div class="metric-box-value">
+          22.93
+        </div>
+      </div>
+</div>    <div class="column col-3">
+      <div class="metric-box metric-box-square">
+        <div class="metric-box-title">15-year avg</div>
+        <div class="metric-box-value">
+          19.95
+        </div>
+      </div>
+</div></div>
+
+
+    <chart :data="{&quot;series&quot;:[{&quot;id&quot;:&quot;pe&quot;,&quot;name&quot;:&quot;Price to earnings (P/E)&quot;,&quot;points&quot;:[{&quot;x&quot;:&quot;Today&quot;,&quot;y&quot;:35.71,&quot;label&quot;:&quot;Today&quot;,&quot;formatted&quot;:35.71,&quot;color&quot;:&quot;#31b683&quot;},{&quot;x&quot;:&quot;1Y&quot;,&quot;y&quot;:35.5,&quot;label&quot;:&quot;1-year average&quot;,&quot;formatted&quot;:35.5},{&quot;x&quot;:&quot;3Y&quot;,&quot;y&quot;:30.4,&quot;label&quot;:&quot;3-year average&quot;,&quot;formatted&quot;:30.4},{&quot;x&quot;:&quot;5Y&quot;,&quot;y&quot;:29.65,&quot;label&quot;:&quot;5-year average&quot;,&quot;formatted&quot;:29.65},{&quot;x&quot;:&quot;10Y&quot;,&quot;y&quot;:22.93,&quot;label&quot;:&quot;10-year average&quot;,&quot;formatted&quot;:22.93},{&quot;x&quot;:&quot;15Y&quot;,&quot;y&quot;:19.95,&quot;label&quot;:&quot;15-year average&quot;,&quot;formatted&quot;:19.95}],&quot;type&quot;:&quot;column&quot;}],&quot;options&quot;:{&quot;format&quot;:&quot;category&quot;,&quot;title&quot;:null,&quot;title_options&quot;:{},&quot;horizontal_lines&quot;:[{&quot;value&quot;:35.71,&quot;color&quot;:&quot;#ffb312&quot;,&quot;width&quot;:2,&quot;style&quot;:&quot;dash&quot;,&quot;label&quot;:null}],&quot;shared_tooltips&quot;:true,&quot;custom_datetime_ticks&quot;:false,&quot;show_data_in_ticks&quot;:false,&quot;logarithmic&quot;:true,&quot;logarithmic_beyond&quot;:300}}" type="column" chart-id="pe_vs_history" :lazy-load="true"></chart>
+
+    </div>
+</div>
+<div class="card mt-5">
+      <div class="card-body-full">
+      <remote-chart-switcher
+      title="PE vs historical average"
+      :chart-options="{&quot;periods&quot;:[{&quot;id&quot;:&quot;ttm&quot;,&quot;title&quot;:&quot;Quarterly (TTM)&quot;},{&quot;id&quot;:&quot;annual&quot;,&quot;title&quot;:&quot;Annual&quot;}],&quot;intervals&quot;:[{&quot;id&quot;:&quot;1Y&quot;,&quot;title&quot;:&quot;1Y&quot;},{&quot;id&quot;:&quot;3Y&quot;,&quot;title&quot;:&quot;3Y&quot;},{&quot;id&quot;:&quot;5Y&quot;,&quot;title&quot;:&quot;5Y&quot;},{&quot;id&quot;:&quot;10Y&quot;,&quot;title&quot;:&quot;10Y&quot;},{&quot;id&quot;:&quot;15Y&quot;,&quot;title&quot;:&quot;15Y&quot;},{&quot;id&quot;:&quot;20Y&quot;,&quot;title&quot;:&quot;20Y&quot;}],&quot;intervals_map&quot;:{&quot;annual&quot;:&quot;10Y&quot;,&quot;ttm&quot;:&quot;3Y&quot;,&quot;quarterly&quot;:&quot;3Y&quot;},&quot;attributes&quot;:[{&quot;id&quot;:&quot;metric_key&quot;,&quot;name&quot;:&quot;Metric&quot;,&quot;options&quot;:[{&quot;id&quot;:&quot;pe&quot;,&quot;title&quot;:&quot;Price to earnings (P/E)&quot;},{&quot;id&quot;:&quot;pb&quot;,&quot;title&quot;:&quot;Price to book (P/B)&quot;},{&quot;id&quot;:&quot;ps&quot;,&quot;title&quot;:&quot;Price to sales (P/S)&quot;},{&quot;id&quot;:&quot;ev_ebitda&quot;,&quot;title&quot;:&quot;EV/EBITDA&quot;},{&quot;id&quot;:&quot;ev_ebit&quot;,&quot;title&quot;:&quot;EV/EBIT&quot;},{&quot;id&quot;:&quot;ev_sales&quot;,&quot;title&quot;:&quot;EV/Sales&quot;}]},{&quot;id&quot;:&quot;avg_years&quot;,&quot;name&quot;:&quot;Average Years&quot;,&quot;options&quot;:[{&quot;id&quot;:1,&quot;title&quot;:&quot;1Y avg&quot;,&quot;selected&quot;:false},{&quot;id&quot;:3,&quot;title&quot;:&quot;3Y avg&quot;,&quot;selected&quot;:true},{&quot;id&quot;:5,&quot;title&quot;:&quot;5Y avg&quot;,&quot;selected&quot;:false},{&quot;id&quot;:10,&quot;title&quot;:&quot;10Y avg&quot;,&quot;selected&quot;:false}]}]}"
+      remote-path="/stocks/nasdaq-aapl/charts/pe_vs_avg">
+    </remote-chart-switcher>
+
+</div>
+
+</div>
+<div class="card mt-5">
+      <div class="card-body">
+      <h3 class="h5">PE comparison</h3>
+
+      <p>Apple&#39;s P/E of 35.41 is above the Technology sector and its peers average. Compared to its Technology sector average of 32.08, Apple&#39;s P/E is 10% higher.</p>
+
+</div>
+      <div class="card-body-full">
+      <remote-chart-switcher
+      :chart-options="{&quot;periods&quot;:[],&quot;attributes&quot;:[{&quot;id&quot;:&quot;metric_key&quot;,&quot;name&quot;:&quot;Metric&quot;,&quot;options&quot;:[{&quot;id&quot;:&quot;pe&quot;,&quot;title&quot;:&quot;Price to earnings (P/E)&quot;},{&quot;id&quot;:&quot;pb&quot;,&quot;title&quot;:&quot;Price to book (P/B)&quot;},{&quot;id&quot;:&quot;ps&quot;,&quot;title&quot;:&quot;Price to sales (P/S)&quot;},{&quot;id&quot;:&quot;ev_ebitda&quot;,&quot;title&quot;:&quot;EV/EBITDA&quot;},{&quot;id&quot;:&quot;ev_ebit&quot;,&quot;title&quot;:&quot;EV/EBIT&quot;},{&quot;id&quot;:&quot;ev_sales&quot;,&quot;title&quot;:&quot;EV/Sales&quot;}]}]}"
+      remote-path="/stocks/nasdaq-aapl/charts/pe_group_comparison">
+    </remote-chart-switcher>
+
+</div>
+
+</div>
+          <div id="peer-comparison">
+  <h2 class="title h4">AAPL PE vs peers</h2>
+    <div class="subtitle">What is AAPL&#39;s PE ratio compared to its peers</div>
+</div>
+  <div class="card mt-5" id="peer_comparison">
+    <div class="card-body">
+      
+      <p>Compared to its peers MSFT and NFLX, AAPL&#39;s PE ratio stands lower, however it is higher than AMZN&#39;s and HPQ&#39;s. Apple&#39;s PE ratio is trading above the peer group average of 32.74.</p>
+
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Stock name</th>
+          <th>PE ratio</th>
+          <th>Market cap</th>
+        </tr>
+      </thead>
+
+      <tbody>
+          <tr class="">
+            <td>
+                <a href="/stocks/nyse-hpq/pe-ratio"><span class="label label-secondary">HPQ</span> Hp Inc</a>
+            </td>
+            <td>10.02</td>
+            <td>$25.94B</td>
+</tr>          <tr class="">
+            <td>
+                <a href="/stocks/nasdaq-amzn/pe-ratio"><span class="label label-secondary">AMZN</span> Amazon Com Inc</a>
+            </td>
+            <td>34.57</td>
+            <td>$2.47T</td>
+</tr>          <tr class="active">
+            <td>
+                <span class="label label-secondary">AAPL</span> Apple Inc
+            </td>
+            <td>35.71</td>
+            <td>$3.5T</td>
+</tr>          <tr class="">
+            <td>
+                <a href="/stocks/nasdaq-msft/pe-ratio"><span class="label label-secondary">MSFT</span> Microsoft Corp</a>
+            </td>
+            <td>37.52</td>
+            <td>$3.82T</td>
+</tr>          <tr class="">
+            <td>
+                <a href="/stocks/nasdaq-nflx/pe-ratio"><span class="label label-secondary">NFLX</span> Netflix Inc</a>
+            </td>
+            <td>50.08</td>
+            <td>$510.77B</td>
+</tr>      </tbody>
+    </table>
+
+
+    </div>
+</div>
+  <div class="card mt-5">
+    <div class="card-body">
+      
+    <remote-bubble-chart :chart-options="{&quot;id&quot;:&quot;pe_vs_peers&quot;,&quot;metrics&quot;:[{&quot;key&quot;:&quot;market_cap&quot;,&quot;group&quot;:&quot;Market&quot;,&quot;name&quot;:&quot;Market cap&quot;},{&quot;key&quot;:&quot;enterprise_value&quot;,&quot;group&quot;:&quot;Market&quot;,&quot;name&quot;:&quot;Enterprise value&quot;},{&quot;key&quot;:&quot;shares_outstanding&quot;,&quot;group&quot;:&quot;Market&quot;,&quot;name&quot;:&quot;Shares outstanding&quot;},{&quot;key&quot;:&quot;price&quot;,&quot;group&quot;:&quot;Price&quot;,&quot;name&quot;:&quot;Price&quot;},{&quot;key&quot;:&quot;price_change_1d&quot;,&quot;group&quot;:&quot;Price&quot;,&quot;name&quot;:&quot;Price change 1d&quot;},{&quot;key&quot;:&quot;price_change_1w&quot;,&quot;group&quot;:&quot;Price&quot;,&quot;name&quot;:&quot;Price change 1w&quot;},{&quot;key&quot;:&quot;price_change_1m&quot;,&quot;group&quot;:&quot;Price&quot;,&quot;name&quot;:&quot;Price change 1m&quot;},{&quot;key&quot;:&quot;price_change_3m&quot;,&quot;group&quot;:&quot;Price&quot;,&quot;name&quot;:&quot;Price change 3m&quot;},{&quot;key&quot;:&quot;price_change_6m&quot;,&quot;group&quot;:&quot;Price&quot;,&quot;name&quot;:&quot;Price change 6m&quot;},{&quot;key&quot;:&quot;price_change_1y&quot;,&quot;group&quot;:&quot;Price&quot;,&quot;name&quot;:&quot;Price change 1y&quot;},{&quot;key&quot;:&quot;price_change_5y&quot;,&quot;group&quot;:&quot;Price&quot;,&quot;name&quot;:&quot;Price change 5-year&quot;},{&quot;key&quot;:&quot;price_change_ytd&quot;,&quot;group&quot;:&quot;Price&quot;,&quot;name&quot;:&quot;Price change ytd&quot;},{&quot;key&quot;:&quot;price_change_qtd&quot;,&quot;group&quot;:&quot;Price&quot;,&quot;name&quot;:&quot;Price change qtd&quot;},{&quot;key&quot;:&quot;price_range_52w_low&quot;,&quot;group&quot;:&quot;Price&quot;,&quot;name&quot;:&quot;52 week low&quot;},{&quot;key&quot;:&quot;price_range_52w_high&quot;,&quot;group&quot;:&quot;Price&quot;,&quot;name&quot;:&quot;52 week high&quot;},{&quot;key&quot;:&quot;pe&quot;,&quot;group&quot;:&quot;Valuation&quot;,&quot;name&quot;:&quot;Price to earnings (P/E)&quot;},{&quot;key&quot;:&quot;pb&quot;,&quot;group&quot;:&quot;Valuation&quot;,&quot;name&quot;:&quot;Price to book (P/B)&quot;},{&quot;key&quot;:&quot;ps&quot;,&quot;group&quot;:&quot;Valuation&quot;,&quot;name&quot;:&quot;Price to sales (P/S)&quot;},{&quot;key&quot;:&quot;ev_ebit&quot;,&quot;group&quot;:&quot;Valuation&quot;,&quot;name&quot;:&quot;EV/EBIT&quot;},{&quot;key&quot;:&quot;ev_ebitda&quot;,&quot;group&quot;:&quot;Valuation&quot;,&quot;name&quot;:&quot;EV/EBITDA&quot;},{&quot;key&quot;:&quot;ev_sales&quot;,&quot;group&quot;:&quot;Valuation&quot;,&quot;name&quot;:&quot;EV/Sales&quot;},{&quot;key&quot;:&quot;dividend_yield&quot;,&quot;group&quot;:&quot;Dividend&quot;,&quot;name&quot;:&quot;Dividend yield&quot;},{&quot;key&quot;:&quot;dps&quot;,&quot;group&quot;:&quot;Dividend&quot;,&quot;name&quot;:&quot;DPS&quot;},{&quot;key&quot;:&quot;dividend_payout_ratio&quot;,&quot;group&quot;:&quot;Dividend&quot;,&quot;name&quot;:&quot;Payout ratio&quot;},{&quot;key&quot;:&quot;revenue&quot;,&quot;group&quot;:&quot;Earnings&quot;,&quot;name&quot;:&quot;Revenue&quot;},{&quot;key&quot;:&quot;gross_profit&quot;,&quot;group&quot;:&quot;Earnings&quot;,&quot;name&quot;:&quot;Gross profit&quot;},{&quot;key&quot;:&quot;net_income&quot;,&quot;group&quot;:&quot;Earnings&quot;,&quot;name&quot;:&quot;Net income&quot;},{&quot;key&quot;:&quot;operating_income&quot;,&quot;group&quot;:&quot;Earnings&quot;,&quot;name&quot;:&quot;Operating income&quot;},{&quot;key&quot;:&quot;ebit&quot;,&quot;group&quot;:&quot;Earnings&quot;,&quot;name&quot;:&quot;EBIT&quot;},{&quot;key&quot;:&quot;ebitda&quot;,&quot;group&quot;:&quot;Earnings&quot;,&quot;name&quot;:&quot;EBITDA&quot;},{&quot;key&quot;:&quot;free_cash_flow&quot;,&quot;group&quot;:&quot;Earnings&quot;,&quot;name&quot;:&quot;Free cash flow&quot;},{&quot;key&quot;:&quot;eps&quot;,&quot;group&quot;:&quot;Per share&quot;,&quot;name&quot;:&quot;EPS&quot;},{&quot;key&quot;:&quot;eps_diluted&quot;,&quot;group&quot;:&quot;Per share&quot;,&quot;name&quot;:&quot;EPS diluted&quot;},{&quot;key&quot;:&quot;free_cash_flow_per_share&quot;,&quot;group&quot;:&quot;Per share&quot;,&quot;name&quot;:&quot;Free cash flow per share&quot;},{&quot;key&quot;:&quot;book_value_per_share&quot;,&quot;group&quot;:&quot;Per share&quot;,&quot;name&quot;:&quot;Book value per share&quot;},{&quot;key&quot;:&quot;revenue_per_share&quot;,&quot;group&quot;:&quot;Per share&quot;,&quot;name&quot;:&quot;Revenue per share&quot;},{&quot;key&quot;:&quot;tangible_book_value_per_share&quot;,&quot;group&quot;:&quot;Per share&quot;,&quot;name&quot;:&quot;TBVPS&quot;},{&quot;key&quot;:&quot;assets&quot;,&quot;group&quot;:&quot;Balance sheet&quot;,&quot;name&quot;:&quot;Total assets&quot;},{&quot;key&quot;:&quot;liabilities&quot;,&quot;group&quot;:&quot;Balance sheet&quot;,&quot;name&quot;:&quot;Total liabilities&quot;},{&quot;key&quot;:&quot;equity&quot;,&quot;group&quot;:&quot;Balance sheet&quot;,&quot;name&quot;:&quot;Equity&quot;},{&quot;key&quot;:&quot;debt&quot;,&quot;group&quot;:&quot;Balance sheet&quot;,&quot;name&quot;:&quot;Debt&quot;},{&quot;key&quot;:&quot;working_capital&quot;,&quot;group&quot;:&quot;Balance sheet&quot;,&quot;name&quot;:&quot;Working capital&quot;},{&quot;key&quot;:&quot;current_assets&quot;,&quot;group&quot;:&quot;Balance sheet&quot;,&quot;name&quot;:&quot;Current assets&quot;},{&quot;key&quot;:&quot;non_current_assets&quot;,&quot;group&quot;:&quot;Balance sheet&quot;,&quot;name&quot;:&quot;Non-current assets&quot;},{&quot;key&quot;:&quot;current_liabilities&quot;,&quot;group&quot;:&quot;Balance sheet&quot;,&quot;name&quot;:&quot;Current liabilities&quot;},{&quot;key&quot;:&quot;non_current_liabilities&quot;,&quot;group&quot;:&quot;Balance sheet&quot;,&quot;name&quot;:&quot;Non-current liabilities&quot;},{&quot;key&quot;:&quot;long_term_debt&quot;,&quot;group&quot;:&quot;Balance sheet&quot;,&quot;name&quot;:&quot;Long term debt&quot;},{&quot;key&quot;:&quot;short_term_debt&quot;,&quot;group&quot;:&quot;Balance sheet&quot;,&quot;name&quot;:&quot;Short term debt&quot;},{&quot;key&quot;:&quot;debt_equity&quot;,&quot;group&quot;:&quot;Liquidity&quot;,&quot;name&quot;:&quot;Debt to equity&quot;},{&quot;key&quot;:&quot;current_ratio&quot;,&quot;group&quot;:&quot;Liquidity&quot;,&quot;name&quot;:&quot;Current ratio&quot;},{&quot;key&quot;:&quot;quick_ratio&quot;,&quot;group&quot;:&quot;Liquidity&quot;,&quot;name&quot;:&quot;Quick ratio&quot;},{&quot;key&quot;:&quot;net_debt_ebitda&quot;,&quot;group&quot;:&quot;Liquidity&quot;,&quot;name&quot;:&quot;Net debt/EBITDA&quot;},{&quot;key&quot;:&quot;ebitda_margin&quot;,&quot;group&quot;:&quot;Margins&quot;,&quot;name&quot;:&quot;EBITDA margin&quot;},{&quot;key&quot;:&quot;gross_margin&quot;,&quot;group&quot;:&quot;Margins&quot;,&quot;name&quot;:&quot;Gross margin&quot;},{&quot;key&quot;:&quot;net_margin&quot;,&quot;group&quot;:&quot;Margins&quot;,&quot;name&quot;:&quot;Net margin&quot;},{&quot;key&quot;:&quot;operating_margin&quot;,&quot;group&quot;:&quot;Margins&quot;,&quot;name&quot;:&quot;Operating margin&quot;},{&quot;key&quot;:&quot;roa&quot;,&quot;group&quot;:&quot;Efficiency&quot;,&quot;name&quot;:&quot;Return on assets&quot;},{&quot;key&quot;:&quot;roe&quot;,&quot;group&quot;:&quot;Efficiency&quot;,&quot;name&quot;:&quot;Return on equity&quot;},{&quot;key&quot;:&quot;roic&quot;,&quot;group&quot;:&quot;Efficiency&quot;,&quot;name&quot;:&quot;Return on invested capital&quot;},{&quot;key&quot;:&quot;roce&quot;,&quot;group&quot;:&quot;Efficiency&quot;,&quot;name&quot;:&quot;Return on capital employed&quot;},{&quot;key&quot;:&quot;ros&quot;,&quot;group&quot;:&quot;Efficiency&quot;,&quot;name&quot;:&quot;Return on sales&quot;},{&quot;key&quot;:&quot;current_growth_ttm.revenue_1q&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Revenue growth QoQ (TTM)&quot;},{&quot;key&quot;:&quot;current_growth_quarterly.revenue_1q&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Revenue growth QoQ (quarterly)&quot;},{&quot;key&quot;:&quot;current_growth_quarterly.revenue_1y&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Revenue growth YoY (quarterly)&quot;},{&quot;key&quot;:&quot;current_growth_annual.revenue_1y&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Revenue growth YoY (annual)&quot;},{&quot;key&quot;:&quot;current_growth_annual.revenue_3y_avg&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Revenue growth 3Y avg (annual)&quot;},{&quot;key&quot;:&quot;current_growth_annual.revenue_5y_avg&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Revenue growth 5Y avg (annual)&quot;},{&quot;key&quot;:&quot;current_growth_annual.revenue_10y_avg&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Revenue growth 10Y avg (annual)&quot;},{&quot;key&quot;:&quot;current_growth_ttm.gross_profit_1q&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Gross profit growth QoQ (TTM)&quot;},{&quot;key&quot;:&quot;current_growth_quarterly.gross_profit_1q&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Gross profit growth QoQ (quarterly)&quot;},{&quot;key&quot;:&quot;current_growth_quarterly.gross_profit_1y&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Gross profit growth YoY (quarterly)&quot;},{&quot;key&quot;:&quot;current_growth_annual.gross_profit_1y&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Gross profit growth YoY (annual)&quot;},{&quot;key&quot;:&quot;current_growth_annual.gross_profit_3y_avg&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Gross profit growth 3Y avg (annual)&quot;},{&quot;key&quot;:&quot;current_growth_annual.gross_profit_5y_avg&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Gross profit growth 5Y avg (annual)&quot;},{&quot;key&quot;:&quot;current_growth_annual.gross_profit_10y_avg&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Gross profit growth 10Y avg (annual)&quot;},{&quot;key&quot;:&quot;current_growth_ttm.net_income_1q&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Net income growth QoQ (TTM)&quot;},{&quot;key&quot;:&quot;current_growth_quarterly.net_income_1q&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Net income growth QoQ (quarterly)&quot;},{&quot;key&quot;:&quot;current_growth_quarterly.net_income_1y&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Net income growth YoY (quarterly)&quot;},{&quot;key&quot;:&quot;current_growth_annual.net_income_1y&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Net income growth YoY (annual)&quot;},{&quot;key&quot;:&quot;current_growth_annual.net_income_3y_avg&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Net income growth 3Y avg (annual)&quot;},{&quot;key&quot;:&quot;current_growth_annual.net_income_5y_avg&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Net income growth 5Y avg (annual)&quot;},{&quot;key&quot;:&quot;current_growth_annual.net_income_10y_avg&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Net income growth 10Y avg (annual)&quot;},{&quot;key&quot;:&quot;current_growth_ttm.operating_income_1q&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Operating income growth QoQ (TTM)&quot;},{&quot;key&quot;:&quot;current_growth_quarterly.operating_income_1q&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Operating income growth QoQ (quarterly)&quot;},{&quot;key&quot;:&quot;current_growth_quarterly.operating_income_1y&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Operating income growth YoY (quarterly)&quot;},{&quot;key&quot;:&quot;current_growth_annual.operating_income_1y&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Operating income growth YoY (annual)&quot;},{&quot;key&quot;:&quot;current_growth_annual.operating_income_3y_avg&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Operating income growth 3Y avg (annual)&quot;},{&quot;key&quot;:&quot;current_growth_annual.operating_income_5y_avg&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Operating income growth 5Y avg (annual)&quot;},{&quot;key&quot;:&quot;current_growth_annual.operating_income_10y_avg&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;Operating income growth 10Y avg (annual)&quot;},{&quot;key&quot;:&quot;current_growth_ttm.eps_1q&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;EPS growth QoQ (TTM)&quot;},{&quot;key&quot;:&quot;current_growth_quarterly.eps_1q&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;EPS growth QoQ (quarterly)&quot;},{&quot;key&quot;:&quot;current_growth_quarterly.eps_1y&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;EPS growth YoY (quarterly)&quot;},{&quot;key&quot;:&quot;current_growth_annual.eps_1y&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;EPS growth YoY (annual)&quot;},{&quot;key&quot;:&quot;current_growth_annual.eps_3y_avg&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;EPS growth 3Y avg (annual)&quot;},{&quot;key&quot;:&quot;current_growth_annual.eps_5y_avg&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;EPS growth 5Y avg (annual)&quot;},{&quot;key&quot;:&quot;current_growth_annual.eps_10y_avg&quot;,&quot;group&quot;:&quot;Growth&quot;,&quot;name&quot;:&quot;EPS growth 10Y avg (annual)&quot;}]}"
+                         :init-options="{&quot;stocks&quot;:[{&quot;key&quot;:&quot;nasdaq-aapl&quot;,&quot;ticker&quot;:&quot;AAPL&quot;},{&quot;key&quot;:&quot;nasdaq-msft&quot;,&quot;ticker&quot;:&quot;MSFT&quot;},{&quot;key&quot;:&quot;nyse-hpq&quot;,&quot;ticker&quot;:&quot;HPQ&quot;},{&quot;key&quot;:&quot;nasdaq-amzn&quot;,&quot;ticker&quot;:&quot;AMZN&quot;},{&quot;key&quot;:&quot;nasdaq-nflx&quot;,&quot;ticker&quot;:&quot;NFLX&quot;}],&quot;keys&quot;:{&quot;x&quot;:&quot;current_growth_quarterly.eps_1y&quot;,&quot;y&quot;:&quot;pe&quot;,&quot;z&quot;:&quot;market_cap&quot;},&quot;focus_stock&quot;:{&quot;key&quot;:&quot;nasdaq-aapl&quot;,&quot;ticker&quot;:&quot;AAPL&quot;}}">
+    </remote-bubble-chart>
+
+    </div>
+</div>
+
+          <div id="faq">
+  <h2 class="title h4">Frequently asked questions</h2>
+</div>
+  <div>
+    <div class="columns faq" itemscope itemtype="https://schema.org/FAQPage">
+        <div class="column col-6 col-md-12">
+            <div class="card mt-5">
+    <div class="card-body">
+      
+              <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="faq-item">
+                <h3 class="h5" itemprop="name">
+                  What is Apple&#39;s PE ratio?
+                </h3>
+                <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                  <div itemprop="text">
+                    <p class="mb-0">
+                      AAPL stock has a price to earnings ratio of 35.41 as of Sep 12, 2025.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+    </div>
+</div>            <div class="card mt-5">
+    <div class="card-body">
+      
+              <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="faq-item">
+                <h3 class="h5" itemprop="name">
+                  What is the 3-year average PE ratio for Apple (AAPL)?
+                </h3>
+                <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                  <div itemprop="text">
+                    <p class="mb-0">
+                      Over the last 3 years, the average price to earnings ratio for AAPL stock is 30.4.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+    </div>
+</div>            <div class="card mt-5">
+    <div class="card-body">
+      
+              <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="faq-item">
+                <h3 class="h5" itemprop="name">
+                  What is the 5-year average PE ratio for Apple (AAPL)?
+                </h3>
+                <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                  <div itemprop="text">
+                    <p class="mb-0">
+                      Over the last 5 years, the average price to earnings ratio for AAPL stock is 29.65.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+    </div>
+</div></div>        <div class="column col-6 col-md-12">
+            <div class="card mt-5">
+    <div class="card-body">
+      
+              <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="faq-item">
+                <h3 class="h5" itemprop="name">
+                  What is the highest PE ratio for AAPL?
+                </h3>
+                <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                  <div itemprop="text">
+                    <p class="mb-0">
+                      In the last ten years, the Dec 2024 quarter recorded the highest quarterly PE ratio at 40.44.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+    </div>
+</div>            <div class="card mt-5">
+    <div class="card-body">
+      
+              <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="faq-item">
+                <h3 class="h5" itemprop="name">
+                  How does the current PE ratio for AAPL compare to its historical average?
+                </h3>
+                <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                  <div itemprop="text">
+                    <p class="mb-0">
+                      AAPL's current price to earnings ratio is 54% above its 10-year historical average.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+    </div>
+</div>            <div class="card mt-5">
+    <div class="card-body">
+      
+              <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="faq-item">
+                <h3 class="h5" itemprop="name">
+                  How is AAPL&#39;s PE ratio calculated (Apple PE ratio formula)?
+                </h3>
+                <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                  <div itemprop="text">
+                    <p class="mb-0">
+                      The PE ratio is calculated by taking the latest stock price and dividing it by the EPS for the last 12 months. As of today (Sep 12, 2025), Apple's stock price is $234.07. The earnings per share for the trailing twelve months (TTM) ending Jun 2025 is $6.61. Therefore, Apple's P/E ratio for today is 35.41. <span class="formula"><code>PE RATIO(35.41) = STOCK PRICE($234.07) / TTM EPS($6.61)</code></span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+    </div>
+</div></div>    </div>
+</div>
+
+
+
+        <p class="text-gray text-small mt-5">
+          All PE ratio stats are based on quarterly TTM periods, unless otherwise specified.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+      </div>
+
+      <footer class="flex-centered text-small">
+  <div class="footer container grid-xl">
+    <p class="text-gray text-small">
+      Data from <img class="intrinio-logo" src="https://fullratio.com/assets/intrinio-logo-61e11d9dffc0234a74dae1919a160fd58f67a6dea283f085447a7c28cb5d13e1.svg" /> and Sharadar.
+    </p>
+    <p class="text-gray text-small">The information provided on this website is for general informational purposes only and does not constitute investment advice, financial advice, trading advice, or any other form of advice. Fullratio.com is not a registered investment advisor, broker, or dealer. You should not rely solely on the information on this site when making investment decisions. Always consult with a qualified financial advisor before making any investment. No guarantees are made regarding the completeness, accuracy, or reliability of any information provided on fullratio.com. Past performance is not indicative of future results.</p>
+    <span class="mr-5">© Copyright FullRatio 2025</span>
+    <ul class="breadcrumb float-right">
+    <li class="breadcrumb-item"><a href="https://fullratio.com/terms-and-conditions">Terms and conditions</a></li>
+    <li class="breadcrumb-item"><a href="https://fullratio.com/privacy-policy">Privacy policy</a></li>
+    </ul>
+  </div>
+</footer>
+    </div>
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P89HSN4"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  </body>
+</html>

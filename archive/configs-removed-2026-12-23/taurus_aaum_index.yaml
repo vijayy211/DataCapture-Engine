@@ -1,0 +1,39 @@
+key: taurus_aaum_index
+name: "Taurus - Monthly AAUM disclosure index"
+kind: html
+owner: "Research Data Entry"
+notes: >
+  URL from Research_DataEntry_DE-Automation. An INDEX of monthly AAUM files,
+  not the figures themselves -- the numbers live in the linked .xls.
+
+  Three things make this a useful example:
+   * The page is JavaScript-built, so a plain fetch returns no rows at all.
+     render: true routes it through a real browser at Zyte.
+   * There is no <table> anywhere. The records are 153 div.views-row, which is
+     why row_selector names a div.
+   * The hrefs are RELATIVE, so parse.base_url makes them absolute. Without
+     that the stored URL looks fine and 404s on download.
+
+  Verified 2026-12-23: 153 monthly entries, newest "As on November 2026".
+
+fetch:
+  fetcher: zyte
+  render: true
+  url: "https://www.taurusmutualfund.com/monthly-disclosure-of-average-assets-under-management-aaum-schemewise"
+  geo: "IN"
+  timeout: 90
+
+parse:
+  row_selector: "div.views-row"
+  base_url: "https://www.taurusmutualfund.com/"
+
+fields:
+  - { target: "Period", source: "::text", required: true,
+      synonyms: ["li::text", "span::text"], pattern: "text" }
+  - { target: "File_Url", source: "a::attr(href)", required: true,
+      synonyms: ["a::attr(data-href)"], pattern: "href" }
+
+validation:
+  min_rows: 24
+  unique_key: ["File_Url"]
+  max_null_ratio: 0.05

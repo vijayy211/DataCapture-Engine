@@ -1,0 +1,32 @@
+# Shape 2, SINGLE FIGURES: the YAML names each data point. It may stand in a row
+# (Cash Reserve Ratio) or in the middle of a sentence (Policy Rate).
+key: sample_sentence
+name: "Sample page - figures in running text"
+kind: text
+fetch:
+  url: "http://127.0.0.1:{port}/"
+parse:
+  shape: single
+  sentences:
+    type: percent
+    # On which side of the name the value stands, and how many words away at most:
+    # 5 times the distance on the day this YAML was built.
+    find:
+      "Policy Rate": { occurrence: after, len: 20 }
+      "Bank Rate": { occurrence: after, len: 5 }
+    others: ["inflation", "growth"]
+match:
+  name: label
+  value: value
+  only: ["Policy Rate", "Bank Rate", "Cash Reserve Ratio"]
+  order: true       # a statement with a fixed layout: ours stays the 1st of 2
+  confidence: 85    # a form letter: a few words change, the rest stays
+  count_by: value   # a mention without a figure is not counted
+  seen: { "Policy Rate": "1 of 2", "Bank Rate": "1 of 1", "Cash Reserve Ratio": "1 of 1" }
+fields:
+  - { target: "Rate_Name", source: "label", required: true }
+  - { target: "Rate_Text", source: "value", required: true }
+  - { target: "Rate_Value", source: "value", type: decimal, required: true }
+validation:
+  min_rows: 3
+  unique_key: ["Rate_Name"]

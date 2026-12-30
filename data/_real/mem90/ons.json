@@ -1,0 +1,17 @@
+{
+ "Consumer Prices Index": {
+  "name": "Consumer Prices Index",
+  "value": "3.6%",
+  "kind": "percent",
+  "heading": "What's in the bulletin?",
+  "neighbours": [
+   "The Consumer Prices Index including owner occupiers’ housing costs (CPIH) rose by 3.6% in the 12 months to November 2026, down from 3.7% the previous month.",
+   "On a monthly basis, CPIH fell by 0.2% in November 2026, compared with a fall of 0.1% in November 2025.",
+   "Read this statistical bulletin",
+   "More publications"
+  ],
+  "position": 2,
+  "count": 2,
+  "sentence": "The Consumer Prices Index (CPI) rose by 3.6% in the 12 months to November 2026, unchanged from the previous month."
+ }
+}

@@ -1,0 +1,35 @@
+key: sundaram_scheme_mergers
+name: "Sundaram - Scheme merger history (text extraction)"
+kind: text
+owner: "Research Data Entry"
+notes: >
+  URL taken from Research_DataEntry_DE-Automation. TEXT extraction: the page is
+  a plain data table with no links worth keeping, which is exactly the shape
+  text handles well. Verified 2026-12-23: 16 data rows.
+
+fetch:
+  url: "https://www.sundarammutual.com/NAV-Dividend-History"
+  headers: { Accept: "text/html,application/xhtml+xml" }
+  timeout: 45
+
+parse:
+  to_markdown: true
+  # Requiring a DIGIT in the first cell drops the header row without needing
+  # to know how many header rows there are.
+  row_pattern: '^\|\s*(?P<sno>\d+)\s*\|\s*(?P<category>[^|]*?)\s*\|\s*(?P<transferor>[^|]*?)\s*\|\s*(?P<transferee>[^|]*?)\s*\|\s*(?P<surviving>[^|]*?)\s*\|'
+
+fields:
+  - { target: "Sr_No", source: "sno", type: integer, required: true }
+  - { target: "Category", source: "category", required: true,
+      synonyms: ["segment"], pattern: "^category$" }
+  - { target: "Transferor_Scheme", source: "transferor", required: true,
+      synonyms: ["from_scheme"], pattern: "^transferor$" }
+  - { target: "Transferee_Scheme", source: "transferee", required: true,
+      synonyms: ["to_scheme"], pattern: "^transferee$" }
+  - { target: "Surviving_Scheme", source: "surviving", required: true,
+      synonyms: ["final_scheme"], pattern: "^surviving$" }
+
+validation:
+  min_rows: 5
+  unique_key: ["Sr_No"]
+  max_null_ratio: 0.10

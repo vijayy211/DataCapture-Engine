@@ -1,0 +1,14 @@
+{
+ "house price growth": {
+  "name": "house price growth",
+  "value": "1.6%",
+  "kind": "percent",
+  "heading": "House price growth remained subdued in August",
+  "neighbours": [
+   "House prices were up 0.2% month on month"
+  ],
+  "position": 5,
+  "count": 7,
+  "sentence": "UK annual house price growth remained broadly stable in August at 1.6%"
+ }
+}

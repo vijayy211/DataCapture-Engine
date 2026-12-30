@@ -1,0 +1,15 @@
+{
+ "market cap": {
+  "name": "market cap",
+  "value": "5",
+  "kind": "number",
+  "heading": "Apple Market Cap",
+  "neighbours": [
+   "It is the most valuable company in the world and the biggest in the United States.",
+   "Its market cap has increased by 23.66% in one year."
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": "Apple has a market cap or net worth of $5 trillion as of December 28, 2026."
+ }
+}

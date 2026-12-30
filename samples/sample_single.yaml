@@ -1,0 +1,18 @@
+# Shape 2, SINGLE FIGURES: a name and its value, wherever they stand.
+key: sample_single
+name: "Sample page - single rates"
+kind: text
+fetch:
+  url: "http://127.0.0.1:{port}/"
+parse:
+  shape: single
+match:
+  name: label
+  value: value
+fields:
+  - { target: "Rate_Name", source: "label", required: true }
+  - { target: "Rate_Text", source: "value", required: true }
+  - { target: "Rate_Value", source: "value", type: decimal }
+validation:
+  min_rows: 5
+  unique_key: ["Rate_Name"]

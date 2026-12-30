@@ -1,0 +1,15 @@
+{
+ "house price growth": {
+  "name": "house price growth",
+  "value": "0.0%",
+  "kind": "percent",
+  "heading": "Annual house price growth stalls in November",
+  "neighbours": [
+   "• House prices were down 0.2% month on month",
+   "30 Oct 2026"
+  ],
+  "position": 1,
+  "count": 7,
+  "sentence": "• November saw a further slowing in UK annual house price growth to 0.0%"
+ }
+}

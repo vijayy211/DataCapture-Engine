@@ -1,0 +1,16 @@
+{
+ "home prices": {
+  "name": "home prices",
+  "value": "0.9%",
+  "kind": "percent",
+  "heading": "U.S. Housing Market Overview",
+  "neighbours": [
+   "What is the housing market like right now?",
+   "On average, the number of homes sold was down 13.1% year over year and there were 260,668 homes sold in November this year, down 300,056 homes sold in November last year.",
+   "The national average 30 year fixed rate mortgage rate is at 7.2% and up 1.0 points year over year.…"
+  ],
+  "position": 2,
+  "count": 2,
+  "sentence": "In November 2026, U.S. home prices were down 0.9% compared to last year, selling for a median price of$383,647."
+ }
+}

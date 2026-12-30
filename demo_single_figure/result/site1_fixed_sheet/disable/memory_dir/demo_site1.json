@@ -1,0 +1,39 @@
+{
+ "Repo Rate": {
+  "name": "Repo Rate",
+  "value": "6.00%",
+  "kind": "percent",
+  "heading": "Current Policy Rates",
+  "neighbours": [
+   "The Committee met on 24 December 2026.",
+   "All members voted for this decision."
+  ],
+  "position": 1,
+  "count": 2,
+  "sentence": "The repo rate for December 2026 is 6.00% with immediate effect."
+ },
+ "Bank Rate": {
+  "name": "Bank Rate",
+  "value": "6.25%",
+  "kind": "percent",
+  "heading": "Bank Lending",
+  "neighbours": [
+   "It applies to all banks."
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": "After the review 6.25% is the bank rate."
+ },
+ "Cash Reserve Ratio": {
+  "name": "Cash Reserve Ratio",
+  "value": "3.00%",
+  "kind": "percent",
+  "heading": "Reserve Ratios",
+  "neighbours": [
+   "Statutory Liquidity Ratio"
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": ""
+ }
+}

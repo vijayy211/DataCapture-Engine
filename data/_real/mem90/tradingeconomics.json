@@ -1,0 +1,17 @@
+{
+ "repo rate": {
+  "name": "repo rate",
+  "value": "6.0%",
+  "kind": "percent",
+  "heading": "India Interest Rate",
+  "neighbours": [
+   "Alerts",
+   "Download",
+   "Annual headline inflation accelerated for the eighth consecutive month to 6.1% in October, its highest level since October 2024, surpassing the RBI's upper target threshold for the first time since October 2024.",
+   "The decision came amid resilient economic growth, bringing the interest rate to its highest level since May 2025."
+  ],
+  "position": 1,
+  "count": 4,
+  "sentence": "The Reserve Bank of India (RBI) raised its key repo rate by 50 bps to 6.0% at its December meeting, exceeding expectations of a 25 bps hike, following a 25 bps increase in October, as inflation continued to accelerate and breached the RBI's upper target threshold of 6%."
+ }
+}

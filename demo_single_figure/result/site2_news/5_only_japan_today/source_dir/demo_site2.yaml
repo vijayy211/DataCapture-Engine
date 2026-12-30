@@ -1,0 +1,30 @@
+# Demo source. Used only by demo_single_figure/, not by the real engine runs.
+key: demo_site2
+name: "Money news"
+kind: text
+# Only read by Claude, and only when it is asked.
+data_requirement: "The current repo rate of India, set by the RBI. Not Japan's, not an old one, not a forecast. And the dollar rate in rupees."
+fetch:
+  url: "http://127.0.0.1:59164/"
+parse:
+  shape: single
+  sentences:
+    type: { "Repo Rate": percent, "Dollar Rate": number }
+    find:
+      "Repo Rate": { occurrence: after, len: 10 }
+      "Dollar Rate": { occurrence: after, len: 5 }
+    others: ["inflation"]
+match:
+  name: label
+  value: value
+  only: ["Repo Rate", "Dollar Rate"]
+  order: false                # stories move about, how many there are does not matter
+  confidence: 80              # daily news: headings stay, some words change
+  count_by: value
+  seen: { "Repo Rate": "1 of 1", "Dollar Rate": "1 of 1" }
+fields:
+  - { target: "Name", source: "label", required: true }
+  - { target: "Value", source: "value", required: true }
+validation:
+  min_rows: 2
+  unique_key: ["Name"]

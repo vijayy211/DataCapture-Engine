@@ -1,0 +1,40 @@
+key: amfi_sif_nav
+name: "AMFI - SIF NAV (text feed)"
+kind: delimited
+owner: "Data Entry - SIF"
+notes: >
+  Semicolon-delimited text, not CSV. The file interleaves scheme rows with bare
+  category headings; the parser drops any row with fewer columns than the
+  header rather than letting a heading become a scheme with null NAV.
+
+fetch:
+  fetcher: zyte
+  url: "https://portal.amfiindia.com/spages/SIF_NAVAll.txt"
+  timeout: 90
+
+parse:
+  delimiter: ";"
+  header_row: 0
+  encoding: "utf-8"
+
+fields:
+  - { target: "Scheme Code", source: "Scheme Code", required: true,
+      synonyms: ["SchemeCode"], pattern: "scheme.*code" }
+  - { target: "ISIN Growth", source: "ISIN Div Payout/ISIN Growth",
+      synonyms: ["ISIN Growth", "ISIN"], max_null_ratio: 0.50 }
+  # Most SIF schemes publish no reinvestment ISIN at all. Measured at 59.5%
+  # empty on the live feed, so this is the column's normal shape, not a fault.
+  - { target: "ISIN Reinvestment", source: "ISIN Div Reinvestment",
+      max_null_ratio: 0.90 }
+  - { target: "Scheme Name", source: "Scheme Name", required: true,
+      pattern: "scheme.*name" }
+  - { target: "NAV", source: "Net Asset Value", type: decimal, required: true,
+      synonyms: ["NAV"], pattern: "net asset value|^nav$" }
+  - { target: "Date", source: "Date", type: date,
+      date_formats: ["%d-%b-%Y"] }
+
+validation:
+  min_rows: 1
+  unique_key: ["Scheme Code"]
+  numeric_ranges:
+    NAV: [0, 1000000]

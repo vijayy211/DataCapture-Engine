@@ -1,0 +1,17 @@
+{
+ "P/E ratio": {
+  "name": "P/E ratio",
+  "value": "38.37",
+  "kind": "ratio",
+  "heading": "How is AAPL's PE ratio calculated (Apple PE ratio formula)?",
+  "neighbours": [
+   "As of today (Dec 25, 2026), Apple's stock price is $345.67.",
+   "The earnings per share for the trailing twelve months (TTM) ending Sep 2026 is $9.01.",
+   "PE RATIO(38.37) = STOCK PRICE($345.67) / TTM EPS($9.01)",
+   "All PE ratio stats are based on quarterly TTM periods, unless otherwise specified."
+  ],
+  "position": 3,
+  "count": 3,
+  "sentence": "Therefore, Apple's P/E ratio for today is 38.37."
+ }
+}

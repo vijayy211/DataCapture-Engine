@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Capture Engine: how it decides</title>
+<style>
+:root{--ink:#1d2733;--soft:#5a6776;--line:#c3ccd6;--navy:#1f3864;--ok:#1b6e3c;--okb:#e5f3ea;--ai:#8a5200;--aib:#fdf0db;--no:#a32020;--nob:#fbe7e6}
+*{box-sizing:border-box}
+body{font:16px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;max-width:940px;margin:0 auto;padding:36px 24px 60px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px;color:var(--navy)}
+h2{font-size:21px;margin:44px 0 6px;color:var(--navy)}
+p{margin:6px 0 12px;max-width:720px}
+.lead{font-size:18px}
+.key{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 4px;font-size:14px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.tree{margin:16px 0 0}
+.row{display:grid;grid-template-columns:minmax(0,400px) 84px minmax(0,1fr);align-items:center}
+.q{border:1.5px solid var(--navy);border-radius:8px;padding:10px 14px;background:#fff}
+.q b{display:block}
+.q small,.out small{color:inherit;opacity:.82;font-size:14px;display:block}
+.arm{position:relative;height:100%;min-height:40px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--soft)}
+.arm::before{content:"";position:absolute;left:0;right:7px;top:50%;border-top:1.5px solid var(--line)}
+.arm::after{content:"";position:absolute;right:0;top:calc(50% - 5px);border:5px solid transparent;border-left:7px solid var(--line);border-right:0}
+.arm i{font-style:normal;background:#fff;padding:0 5px;position:relative;z-index:1}
+.down{width:400px;max-width:100%;height:36px;position:relative;font-size:13px;font-weight:600;color:var(--soft)}
+.down::before{content:"";position:absolute;left:50%;top:0;bottom:6px;border-left:1.5px solid var(--line)}
+.down::after{content:"";position:absolute;left:calc(50% - 4.5px);bottom:0;border:5px solid transparent;border-top:7px solid var(--line);border-bottom:0}
+.down i{font-style:normal;position:absolute;left:calc(50% + 10px);top:6px}
+.out{border-radius:8px;padding:10px 14px;font-weight:600}
+.out small{font-weight:400}
+.ok{background:var(--okb);color:var(--ok)}.ai{background:var(--aib);color:var(--ai)}.no{background:var(--nob);color:var(--no)}
+.end{width:400px;max-width:100%}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.pick td{background:var(--okb)}.pick td:first-child{padding-left:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.two h3{font-size:17px;margin:12px 0 4px}
+ul,ol{margin:6px 0;padding-left:22px}li{margin:4px 0}
+@mediascreen and (max-width:720px){.row{grid-template-columns:1fr}.arm{height:34px;min-height:0}.arm::before{left:50%;right:auto;top:0;bottom:6px;border-top:0;border-left:1.5px solid var(--line)}.arm::after{right:auto;left:calc(50% - 4.5px);top:auto;bottom:0;border:5px solid transparent;border-top:7px solid var(--line);border-bottom:0}.two{grid-template-columns:1fr;gap:8px}.down,.end{width:100%}}
+@media print{body{padding:0;max-width:none;font-size:12.5px}h1{font-size:25px}.lead{font-size:15px}h2{margin-top:20px;font-size:18px}table{font-size:12.5px;margin:6px 0}th,td{padding:5px 10px 5px 0}.q small,.out small{font-size:11.5px}.row{grid-template-columns:320px 74px minmax(0,1fr)}.down,.end{width:320px}.q,.out{padding:7px 12px}.down{height:30px}.arm,.down,.key{font-size:11.5px}.tree,table,.two{break-inside:avoid}h2,h2+p{break-after:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<h1>Data Capture Engine: how it decides</h1>
+<p class="lead">It collects data from websites every day. When a website changes, it asks Claude (AI) for help. When nobody can be sure, it publishes nothing and raises an alert.</p>
+<p>Each website has one small settings file. The program itself does not change when a website is added or changes.</p>
+<div class="key"><span style="--c:#1b6e3c">Published</span><span style="--c:#d98a1c">Claude is asked</span><span style="--c:#a32020">Stopped, with an alert</span></div>
+
+<h2>1. A daily run</h2>
+<p>On a normal day the run goes straight down. No AI is used, so there is no AI cost.</p>
+<div class="tree">
+ <div class="row"><div class="q"><b>Did the page open?</b><small>If the site blocks us, a second way can be set up</small></div><div class="arm"><i>No</i></div><div class="out ai">Address changed: Claude looks for the new one<small>Site is down: alert, yesterday's file stays</small></div></div>
+ <div class="down"><i>Yes</i></div>
+ <div class="row"><div class="q"><b>Is our data found?</b><small>A table by its column names, a single figure by its name</small></div><div class="arm"><i>No</i></div><div class="out ai">Claude looks for the new name or place<small>Known other names are tried first, free</small></div></div>
+ <div class="down"><i>Yes</i></div>
+ <div class="row"><div class="q"><b>Is it really ours?</b><small>Compared with the last good run, see part 2</small></div><div class="arm"><i>Not sure</i></div><div class="out ai">Claude compares yesterday with today</div></div>
+ <div class="down"><i>Yes</i></div>
+ <div class="row"><div class="q"><b>Is it complete and valid?</b><small>Number of rows, type of value, empty cells</small></div><div class="arm"><i>No</i></div><div class="out no">Repair is tried. If it fails: nothing published</div></div>
+ <div class="down"><i>Yes</i></div>
+ <div class="out ok end">Published<small>Today's text is remembered for tomorrow</small></div>
+</div>
+
+<h2>2. Finding one figure, such as the repo rate</h2>
+<p>The same name can be on a page several times: India's rate, Japan's rate, last year's rate. The engine remembers the text around yesterday's right answer and compares it with today's page. The result is a score from 0 to 100.</p>
+<div class="tree">
+ <div class="row"><div class="q"><b>Find every place with the name and a value</b></div><div class="arm"><i>None</i></div><div class="out ai">Claude: does it have a new name?</div></div>
+ <div class="down"><i>One or more</i></div>
+ <div class="row"><div class="q"><b>Fixed page only: as many places as yesterday?</b><small>On a news page the number does not matter</small></div><div class="arm"><i>No</i></div><div class="out ai">Claude: which one is ours?</div></div>
+ <div class="down"><i>Yes</i></div>
+ <div class="q end"><b>Give a score</b><small>Fixed page: only our place, for example the 2nd<br>News page: every place, and the highest one counts</small></div>
+ <div class="down"></div>
+ <div class="row"><div class="q"><b>Does the score reach this website's limit?</b><small>Claude estimates the limit once, at set-up. Without one it is 80</small></div><div class="arm"><i>No</i></div><div class="out ai">Claude: is this still ours?</div></div>
+ <div class="down"><i>Yes</i></div>
+ <div class="row"><div class="q"><b>News page only: is it 20 points ahead of the next different value?</b></div><div class="arm"><i>No</i></div><div class="out ai">Claude: which of the two?</div></div>
+ <div class="down"><i>Yes</i></div>
+ <div class="out ok end">Taken, without AI</div>
+</div>
+
+<h2>3. An example from the demo</h2>
+<p>Yesterday's right answer: <b>6.00%</b>, under "Reserve Bank Decision", in "The repo rate is now 6.00% for all banks." Today the name is there three times, and the limit is 80.</p>
+<table>
+<tr><th>Today on the page</th><th>Value</th><th>Score</th><th>Why</th></tr>
+<tr class="pick"><td>Reserve Bank Decision</td><td class="n">5.75%</td><td class="n">87</td><td>Same heading, most words the same. Taken</td></tr>
+<tr><td>From Our Archive</td><td class="n">6.75%</td><td class="n">26</td><td>Other heading, other text</td></tr>
+<tr><td>World News: Japan</td><td class="n">1.00%</td><td class="n">22</td><td>Other heading, other text</td></tr>
+</table>
+<p>A new value does not lower the score, because numbers and dates in the text are not compared.</p>
+
+<h2>4. When Claude is asked</h2>
+<div class="tree">
+ <div class="q end"><b>Claude gets</b><small>Yesterday's right answer with its text, today's places, and what we want from this site in plain words</small></div>
+ <div class="down"></div>
+ <div class="row"><div class="q"><b>Is Claude at least 95% sure, and does its answer pass our checks?</b></div><div class="arm"><i>No</i></div><div class="out no">Nothing is published<small>Yesterday's file stays, an alert gives the reason</small></div></div>
+ <div class="down"><i>Yes</i></div>
+ <div class="out ok end">Published, and remembered<small>The next day usually needs no AI</small></div>
+</div>
+<ul>
+<li>Claude chooses from what is on the page. A figure that is not there is refused.</li>
+<li>Claude never writes files. The program checks the answer, changes the settings and keeps the old version.</li>
+<li>A website whose settings change more than 10 times in 30 days is switched off, with an alert.</li>
+</ul>
+
+<h2>5. Adding a website</h2>
+<ol>
+<li>A person fills in an Excel form: the link, the names, and what is wanted in plain words.</li>
+<li>Claude reads the site and writes the settings file. A second Claude check compares the data with the form.</li>
+<li>The program runs it twice without AI. Only then is the site added.</li>
+<li>A person compares the first output with the website.</li>
+</ol>
+
+<h2>6. Where the proof of concept stands</h2>
+<p>As of 27 December 2026.</p>
+<table>
+<tr><th>Source</th><th>Type</th><th>Last result</th></tr>
+<tr><td>RBI current rates</td><td>Web page</td><td>29 figures, test run on 27 December</td></tr>
+<tr><td>AMFI SIF expense ratios</td><td>API</td><td>1,013 rows, test run on 27 December</td></tr>
+<tr><td>Taurus monthly AAUM</td><td>Excel download</td><td>75 rows, test run on 27 December</td></tr>
+<tr><td>CAMS IDCW history</td><td>Page that needs clicks</td><td>6 rows, checked on 23 December</td></tr>
+</table>
+<p>We also changed a heading on a copy of the RBI page. Claude was called once, for about $0.06. All 29 figures were right, and the next run needed no AI.</p>
+<div class="two">
+<div><h3>What it cannot promise</h3><ul>
+<li>If the website itself prints a wrong figure, it is published.</li>
+<li>If our story is gone and one in almost the same words is left, that one can be taken.</li>
+<li>If the first day's answer is wrong, the engine follows it. That is why a person checks it.</li>
+</ul></div>
+<div><h3>Still to do before production</h3><ul>
+<li>Send alerts by email. Today they show on the screen.</li>
+<li>Decide the server and the daily schedule.</li>
+<li>Run it for some weeks on live sites, next to the current process.</li>
+</ul></div>
+</div>
+
+</body>
+</html>

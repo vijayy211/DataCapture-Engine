@@ -1,0 +1,15 @@
+{
+ "repo rate": {
+  "name": "repo rate",
+  "value": "6.00%",
+  "kind": "percent",
+  "heading": "What is the current repo rate?",
+  "neighbours": [
+   "The Reserve Bank of India (RBI) increased the benchmark repo rate by 50 basis points during its December 2026 monetary policy meeting.",
+   "This follows a 25-basis-point increase announced on 7 October 2026, when the repo rate rose from 5.25% to 5.50%."
+  ],
+  "position": 4,
+  "count": 21,
+  "sentence": "India's current repo rate is 6.00%, effective from 4th December 2026."
+ }
+}

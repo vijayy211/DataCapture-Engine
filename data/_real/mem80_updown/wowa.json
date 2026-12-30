@@ -1,0 +1,16 @@
+{
+ "policy rate": {
+  "name": "policy rate",
+  "value": "2.75%",
+  "kind": "percent",
+  "heading": "Bank of Canada Interest Rate Forecast as of December 24, 2026",
+  "neighbours": [
+   "15%",
+   "More likelyLess likely",
+   "CORRA forward pricing points to a gradual climb to roughly 3.25% by the end of 2027 and 3.25% through 2028."
+  ],
+  "position": 1,
+  "count": 12,
+  "sentence": "The Bank of Canada's policy rate sits at 2.75%."
+ }
+}

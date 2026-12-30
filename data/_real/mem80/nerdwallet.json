@@ -1,0 +1,16 @@
+{
+ "30-year fixed-rate mortgage": {
+  "name": "30-year fixed-rate mortgage",
+  "value": "7.23%",
+  "kind": "percent",
+  "heading": "Today's mortgage rates | Monday, December 28, 2026",
+  "neighbours": [
+   "Last updated 6:39 PM EST",
+   "The average rate on a 15-year fixed-rate mortgage held steady at 6.63% APR.",
+   "The average rate on a 5-year adjustable-rate mortgage held steady at 6.98% APR."
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": "On Monday evening, December 28, 2026, the average interest rate on a 30-year fixed-rate mortgage fell four basis points to 7.23% APR, compared to yesterday."
+ }
+}

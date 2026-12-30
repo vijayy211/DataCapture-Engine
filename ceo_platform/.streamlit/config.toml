@@ -1,0 +1,27 @@
+[theme]
+base = "light"
+primaryColor = "#0F7A63"
+backgroundColor = "#F6F8FA"
+secondaryBackgroundColor = "#EAF0F2"
+textColor = "#1B2A3B"
+borderColor = "#D9E1E7"
+font = "'Segoe UI', Inter, Arial, sans-serif"
+codeFont = "Consolas, 'Cascadia Mono', monospace"
+baseRadius = "8px"
+
+[theme.sidebar]
+backgroundColor = "#1B2A3B"
+secondaryBackgroundColor = "#26394E"
+textColor = "#E6EDF3"
+borderColor = "#31465C"
+primaryColor = "#F5C244"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+address = "localhost"
+maxUploadSize = 5

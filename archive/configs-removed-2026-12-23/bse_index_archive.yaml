@@ -1,0 +1,58 @@
+key: bse_index_archive
+name: "BSE - Index archive, daily"
+kind: json_api
+owner: "Research Data Entry"
+notes: >
+  Needs the zyte fetcher. Direct calls return 403 Access Denied -- a CDN
+  browser check, not a missing API key. Verified through Zyte on 2026-12-22:
+  HTTP 200 with real rows.
+
+  Field names below were READ FROM A LIVE RESPONSE, not from the C#. The old
+  guesses (Record_Date, Index_Name) do not exist; the real keys are `tdate`
+  and `I_name`. The I_* numeric keys were correct.
+
+  Target column names are kept identical to the C# DataTable in BSE_Data.cs so
+  the output drops into the existing pipeline unchanged.
+
+fetch:
+  fetcher: zyte
+  url: "https://api.bseindia.com/BseIndiaAPI/api/IndexArchDaily/w"
+  # The archive publishes with a lag. Asking for today before the market has
+  # closed returns {"Table":[]} with HTTP 200 -- indistinguishable from a
+  # broken config. Step back one business day and sweep a week, so a missed
+  # run catches up on its own. Duplicates are caught by unique_key.
+  date_offset_days: -1
+  window_days: 7
+  params:
+    fmdt: "{from_dd/mm/yyyy}"
+    todt: "{dd/mm/yyyy}"
+    index: "BSE100"
+    period: "D"
+  headers:
+    Accept: "application/json, text/plain, */*"
+    Referer: "https://www.bseindia.com/indices/IndexArchiveData.aspx"
+  geo: "IN"
+  timeout: 60
+
+parse:
+  root: "Table"
+
+fields:
+  - { target: "Rec_date", source: "tdate", type: date, required: true,
+      synonyms: ["Record_Date", "Date", "TradingDate"], pattern: "date$|^tdate$" }
+  - { target: "Index_Name", source: "I_name", required: true,
+      synonyms: ["Index_Name", "IndexName"], pattern: "name" }
+  - { target: "I_open",  source: "I_open",  type: decimal, synonyms: ["Open"] }
+  - { target: "I_high",  source: "I_high",  type: decimal, synonyms: ["High"] }
+  - { target: "I_low",   source: "I_low",   type: decimal, synonyms: ["Low"] }
+  - { target: "I_close", source: "I_close", type: decimal, synonyms: ["Close"] }
+  - { target: "I_pe",    source: "I_pe",    type: decimal, synonyms: ["PE"] }
+  - { target: "I_pb",    source: "I_pb",    type: decimal, synonyms: ["PB"] }
+  # Several BSE indices legitimately publish no yield at all.
+  - { target: "I_yl",    source: "I_yl",    type: decimal,
+      synonyms: ["Yield", "DivYield"], max_null_ratio: 0.60 }
+
+validation:
+  min_rows: 1
+  unique_key: ["Rec_date", "Index_Name"]
+  max_null_ratio: 0.25

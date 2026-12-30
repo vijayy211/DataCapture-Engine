@@ -1,0 +1,3 @@
+{"at": "2026-12-28T23:21:06+00:00", "source": "demo_site1", "event": "match_by_score", "notes": ["'Repo Rate' found in 2 places. Took number 1, as match.seen in the YAML says"]}
+{"at": "2026-12-28T23:21:06+00:00", "source": "demo_site1", "event": "match_by_score", "notes": ["'Repo Rate' found in 2 places, scores: 6.00% under 'Current Policy Rates' (place 1) = 100. Took 6.00%, still number 1. 80 is needed"]}
+{"at": "2026-12-28T23:21:06+00:00", "source": "demo_site1", "event": "held_for_ops", "issues": ["[MATCH_UNSURE] 'Bank Rate' is no longer on the page"]}

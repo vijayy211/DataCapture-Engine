@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Statistics Explained — temporary service unavailability notice.">
+  <title>Statistics Explained — Temporary unavailability</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --eu-blue: #003399;
+      --eu-dark-blue: #002776;
+      --text: #202124;
+      --muted: #5e6570;
+      --line: #d7dce2;
+      --surface: #f5f7fa;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--white); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--text);
+      background: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: var(--eu-blue); }
+    .eu-bar {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      background: #f1f2f3;
+      border-bottom: 1px solid #e1e3e5;
+    }
+    .eu-bar-inner, .site-header-inner, .content, .footer-inner {
+      width: min(1120px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+    .eu-bar-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #333;
+      font-size: 13px;
+    }
+    .eu-flag {
+      width: 30px;
+      height: 20px;
+      flex: 0 0 auto;
+      display: block;
+    }
+    .eu-bar a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .eu-bar a:hover { text-decoration: underline; }
+    .site-header {
+      background: var(--eu-blue);
+      color: var(--white);
+      border-bottom: 5px solid #ffcc00;
+    }
+    .site-header-inner { padding: 27px 0 30px; }
+    .site-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 13px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .015em;
+    }
+    .brand-mark {
+      width: 4px;
+      height: 25px;
+      background: #ffcc00;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(29px, 4vw, 40px);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -.025em;
+    }
+    .content {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: clamp(58px, 10vh, 112px);
+      padding-bottom: 76px;
+    }
+    .notice {
+      width: min(850px, 100%);
+      padding: 36px 40px 38px;
+      border: 1px solid #cbd5e1;
+      border-left: 6px solid var(--eu-blue);
+      background: var(--surface);
+    }
+    .notice-label {
+      margin: 0 0 12px;
+      color: var(--eu-blue);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .075em;
+      text-transform: uppercase;
+    }
+    .notice h2 {
+      margin: 0 0 16px;
+      color: #172b4d;
+      font-size: clamp(23px, 3vw, 30px);
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    .notice p {
+      max-width: 720px;
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+    .site-footer {
+      background: #f1f2f3;
+      border-top: 1px solid var(--line);
+    }
+    .footer-inner {
+      padding-top: 25px;
+      padding-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      color: #40464d;
+      font-size: 14px;
+    }
+    .footer-inner p { margin: 0 0 5px; }
+    .footer-title { font-weight: 700; color: #252a31; }
+    .footer-meta { color: var(--muted); white-space: nowrap; }
+    @media (max-width: 600px) {
+      .eu-bar-inner, .site-header-inner, .content, .footer-inner {
+        width: min(100% - 32px, 1120px);
+      }
+      .site-header-inner { padding: 22px 0 25px; }
+      .content { padding-top: 42px; padding-bottom: 48px; }
+      .notice { padding: 27px 23px 29px; }
+      .notice p { font-size: 16px; }
+      .footer-inner { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="eu-bar">
+    <div class="eu-bar-inner">
+      <svg class="eu-flag" viewBox="0 0 30 20" role="img" aria-label="European Union flag" xmlns="http://www.w3.org/2000/svg">
+        <rect width="30" height="20" fill="#003399"/>
+        <g fill="#ffcc00">
+          <circle cx="15" cy="3.7" r="1"/>
+          <circle cx="18.65" cy="4.68" r="1"/>
+          <circle cx="21.32" cy="7.35" r="1"/>
+          <circle cx="22.3" cy="10" r="1"/>
+          <circle cx="21.32" cy="12.65" r="1"/>
+          <circle cx="18.65" cy="15.32" r="1"/>
+          <circle cx="15" cy="16.3" r="1"/>
+          <circle cx="11.35" cy="15.32" r="1"/>
+          <circle cx="8.68" cy="12.65" r="1"/>
+          <circle cx="7.7" cy="10" r="1"/>
+          <circle cx="8.68" cy="7.35" r="1"/>
+          <circle cx="11.35" cy="4.68" r="1"/>
+        </g>
+      </svg>
+      <a href="https://european-union.europa.eu/">European Union</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="site-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Eurostat · European statistics</span>
+      </div>
+      <h1>Statistics Explained</h1>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="notice" aria-labelledby="notice-title" role="status">
+      <p class="notice-label">Service announcement</p>
+      <h2 id="notice-title">Temporary service unavailability</h2>
+      <p>This service will be temporarily unavailable from 23 December until 4 January. We apologise for the inconvenience and thank you for your patience.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-title">This site is managed by:</p>
+        <p>Directorate-General Eurostat, the statistical office of the European Union</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

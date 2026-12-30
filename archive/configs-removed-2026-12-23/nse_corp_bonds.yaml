@@ -1,0 +1,51 @@
+key: nse_corp_bonds
+name: "NSE - Corporate bond OTC trades (listed)"
+kind: json_api
+owner: "Research Data Entry"
+notes: >
+  Added 2026-12-22 as the worked example of adding a source. Works on the
+  direct fetcher, so it costs nothing -- only pin `fetcher: zyte` once a
+  direct run actually fails.
+
+fetch:
+  url: "https://www.nseindia.com/api/liveCorp-bonds"
+  warm_up_url: "https://www.nseindia.com/market-data/corporate-bond-market"
+  params:
+    index: "otctrades_listed"
+    marketType: "CBM"
+  headers:
+    Accept: "application/json, text/plain, */*"
+    Referer: "https://www.nseindia.com/market-data/corporate-bond-market"
+  timeout: 45
+
+parse:
+  root: "data"
+
+fields:
+  - { target: "ISIN", source: "isin", required: true,
+      synonyms: ["ISIN", "isinCode"], pattern: "isin" }
+  - { target: "Security", source: "descriptor", required: true,
+      synonyms: ["security", "securityName"], pattern: "descriptor|security|name" }
+  - { target: "LTP", source: "ltp", type: decimal,
+      synonyms: ["lastPrice", "lastTradedPrice"], pattern: "^ltp$|last.*price" }
+  - { target: "Last_Yield", source: "lty", type: decimal,
+      synonyms: ["lastYield"], pattern: "^lty$|last.*yield" }
+  - { target: "No_Of_Trades", source: "noOfTrades", type: integer,
+      synonyms: ["trades", "numberOfTrades"] }
+  - { target: "Trade_Value", source: "tradeValue", type: decimal,
+      synonyms: ["value", "turnover"] }
+  - { target: "WAP", source: "wap", type: decimal, synonyms: ["weightedAvgPrice"] }
+  - { target: "Weighted_Yield", source: "way", type: decimal,
+      synonyms: ["weightedAvgYield"] }
+
+validation:
+  # Set from a real dry run: 149 rows on 2026-12-22. A floor well under that
+  # catches "the feed came back empty" without crying wolf on a quiet day.
+  min_rows: 25
+  unique_key: ["ISIN"]
+  max_null_ratio: 0.10
+  numeric_ranges:
+    # Sanity bounds, not business rules -- wide enough to never fire on real
+    # data, tight enough to catch a decimal shift or a percent/fraction mix-up.
+    Last_Yield: [0, 40]
+    LTP: [0, 100000]

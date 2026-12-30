@@ -1,0 +1,80 @@
+key: rbi_current_rates
+name: "RBI - Current rates (policy, exchange, lending)"
+kind: text
+owner: "Research Data Entry"
+notes: >
+  Policy rates, FX reference rates, lending/deposit rates, G-Sec yields,
+  T-bills, Sensex and Nifty. 29 rows. No browser needed.
+
+  Extracted as TEXT, not by CSS locator, switched 2026-12-23 after measuring
+  both against the same page deliberately mangled four ways:
+
+      change on the page                  selector   text
+      -------------------------------------------------------
+      nothing                             29 rows    29 rows
+      the anchor div is renamed           0 rows     29 rows
+      <th> restyled to <td>               5 rows     29 rows
+      tables rebuilt as <div>             0 rows     0 rows
+
+  Nothing on this page carries a class, so the selector version had to address
+  cells by position -- and position is exactly what a redesign moves. The text
+  version survives the two changes that actually happen.
+
+  WATCH THE OTHER FAILURE MODE. A selector breaks when the MARKUP moves; a
+  regex breaks when the DATA looks unexpected. An earlier row_pattern required
+  the label to start with a letter and silently lost all 8 G-Sec and T-bill
+  rows, whose labels begin with a digit ("91 day T-bills", "6.20% GS 2029").
+  Hence min_rows: 25 below -- a drop is the symptom to alert on.
+
+  A plain text dump does NOT work: lxml puts the label, the colon and the
+  value on three separate lines. to_markdown flattens each table row to
+  "| Policy Repo Rate | : 6.00% |" first, which is what makes the pair
+  matchable at all.
+
+fetch:
+  url: "https://www.rbi.org.in/"
+  headers:
+    Accept: "text/html,application/xhtml+xml"
+  timeout: 45
+
+parse:
+  shape: single          # figures found by their NAME, there is no header: docs/ARCHITECTURE.md, 4
+  to_markdown: true
+  # Named groups ARE the locators, so synonyms, repair and validation behave
+  # exactly as they do for a JSON feed. The label must CONTAIN a letter, not
+  # start with one -- see the note above.
+  row_pattern: '^\|\s*(?P<label>[^|]*[A-Za-z][^|]*?)\s*\|\s*:?\s*(?P<value>[^|]*?)\s*\|$'
+
+# When a name is on the page more than once, which row is ours? The engine
+# compares heading and neighbouring rows with the last run and asks Claude only
+# if that does not settle it. Every rule: docs/ARCHITECTURE.md, 6
+match:
+  name: label
+  value: value
+  order: true             # ours keeps its place, and the name is there as often as before
+  count_by: value         # a place without a figure is not counted
+  # Without `only` every name on the page is taken (29 rows). To take just some, name
+  # them and lower min_rows below to that number:
+  # only: ["Policy Repo Rate", "Bank Rate", "CRR", "SLR"]
+  # under:   { "Policy Repo Rate": "Policy Rates" }     force a heading by hand
+  # aliases: { "New name on site": "Policy Repo Rate" } filled in by the engine
+
+fields:
+  - { target: "Rate_Name", source: "label", required: true,
+      synonyms: ["name", "rate"], pattern: "^label$|^name$" }
+  # NOTE: the leading ": " separator is consumed by row_pattern, so this is
+  # now "6.25%" where the selector version gave ": 6.25%". Values unchanged.
+  - { target: "Rate_Text", source: "value", required: true,
+      synonyms: ["amount"], pattern: "^value$" }
+  # Convenience numeric. For a range ("8.40% - 10.00%") this is the LOWER
+  # bound -- use Rate_Text when the distinction matters.
+  - { target: "Rate_Value", source: "value", type: decimal }
+
+validation:
+  min_rows: 25
+  unique_key: ["Rate_Name"]
+  max_null_ratio: 0.10
+
+# What we want from this site, in words. Claude reads it when it has to decide
+# something; a normal run does not. Edit it when the wish changes.
+data_requirement: "All current rates in the 'Current Rates' box of the RBI home page: policy rates, reserve ratios, exchange rates, lending and deposit rates, G-Sec and T-bill yields, Sensex and Nifty. The current official figures of India only: no previous figures, no forecasts, no other country."

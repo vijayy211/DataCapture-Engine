@@ -1,0 +1,15 @@
+{
+ "cash rate": {
+  "name": "cash rate",
+  "value": "4.85%",
+  "kind": "percent",
+  "heading": "Key takeaways",
+  "neighbours": [
+   "The Reserve Bank held the cash rate at its 8 December meeting.",
+   "97% of Finder's experts predicted the RBA's decision."
+  ],
+  "position": 2,
+  "count": 8,
+  "sentence": "The official cash rate is 4.85%."
+ }
+}

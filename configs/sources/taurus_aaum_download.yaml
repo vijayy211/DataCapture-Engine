@@ -1,0 +1,74 @@
+key: taurus_aaum_download
+name: "Taurus - Monthly AAUM workbook (selector finds the link, engine downloads it)"
+kind: excel
+enabled: true
+owner: "Research Data Entry"
+
+notes: >
+  THE DOWNLOAD SHAPE. The other sources end at the page. This one treats the
+  page as an INDEX: a selector finds this month's file link, the engine
+  downloads the .xls and parses the workbook.
+
+  WHY A SELECTOR HERE, AND ONLY HERE. A link is an href, and an href is an
+  ATTRIBUTE -- a text/Markdown dump has already thrown it away, so the
+  text+regex approach used by rbi_current_rates and cams_idcw genuinely
+  cannot do this job. Note it is still ONE selector, to find a link, not one
+  per field: the fields come from the workbook's own header row.
+
+  The link changes every month (..._Nov_2026.xls, ..._Oct_2026.xls), which is
+  the whole point -- hard-coding it means editing the config twelve times a
+  year, and silently reading a stale file whenever someone forgets.
+
+  TWO TRAPS:
+   * MEASURED 2026-12-23, not assumed: direct, zyte and zyte+render all
+     return the SAME 152 .xls links from this page -- 1.0s, 6.4s and 10.7s
+     respectively. So it is NOT JavaScript-built and needs no browser.
+     (An earlier version of this file claimed it was. That came from testing
+     the wrong URL, which 404'd, and reading "no links" as "JS-built". If a
+     page looks JS-built, confirm the URL first.)
+   * A download that returns a login page or a soft 404 arrives as HTTP 200
+     with an HTML body, and the Excel parser then blames itself. The fetcher
+     checks the first bytes and fails with a clear reason instead.
+
+  Verified 2026-12-23: picks Nov 2026, downloads 72,704 bytes, parses 75 rows.
+
+fetch:
+  fetcher: download
+  url: "https://www.taurusmutualfund.com/monthly-disclosure-of-average-assets-under-management-aaum-schemewise"
+  timeout: 90
+  download:
+    via: direct                    # measured: a browser adds 10s and no links
+    via_fallback: [zyte]           # ...but if direct is blocked, use one
+    link_selector: "div.views-row a"
+    match: "\\.xlsx?$"             # ignore any non-file anchor on the page
+    pick: first                    # the newest month is listed first
+    base_url: "https://www.taurusmutualfund.com/"
+
+parse:
+  sheet: 0                         # Annexure I; Annexure II is the B30/T30 split
+  # Row 4 is the real header. Rows 0-3 are a merged title block, so a reader
+  # that assumes "header is row 0" gets four rows of banner text as columns.
+  header_row: 4
+
+fields:
+  - { target: "Sr_No",           source: "column_1" }
+  - { target: "Scheme_Category", source: "column_2", required: true,
+      synonyms: ["category", "scheme"], pattern: "column_2|category" }
+  - { target: "Retail",          source: "Retail Investor", type: decimal,
+      synonyms: ["retail"], pattern: "retail" }
+  - { target: "Corporates",      source: "Corporates", type: decimal,
+      synonyms: ["corporate"], pattern: "corporate" }
+  - { target: "Banks_FIs",       source: "Banks/FIs", type: decimal,
+      synonyms: ["banks"], pattern: "bank" }
+  - { target: "HNI",             source: "High Networth Individuals", type: decimal,
+      synonyms: ["hni", "high networth"], pattern: "networth|hni" }
+
+validation:
+  min_rows: 20
+  max_null_ratio: 0.60             # whole blocks are legitimately blank for a
+                                   # small AMC; the category name is what must
+                                   # always be present, and it is required above
+
+# What we want from this site, in words. Claude reads it when it has to decide
+# something; a normal run does not. Edit it when the wish changes.
+data_requirement: "The newest monthly AAUM workbook of Taurus Mutual Fund, first sheet (Annexure I): average assets under management per scheme category, by type of investor. Not an older month, not Annexure II (the B30/T30 split)."

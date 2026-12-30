@@ -1,0 +1,19 @@
+{
+ "header": [
+  "ISIN",
+  "Name of the Instrument",
+  "Quantity",
+  "Market Value (Rs. Lakhs)",
+  "% to Net Assets"
+ ],
+ "heading": "",
+ "around": [],
+ "kinds": {
+  "ISIN": "text",
+  "Instrument": "text",
+  "Quantity": "number",
+  "Market_Value": "number",
+  "Weight": "number"
+ },
+ "rows": 8
+}

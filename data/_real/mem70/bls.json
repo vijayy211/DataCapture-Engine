@@ -1,0 +1,17 @@
+{
+ "all items index": {
+  "name": "all items index",
+  "value": "3.7%",
+  "kind": "percent",
+  "heading": "Consumer Price Index Summary",
+  "neighbours": [
+   "(ET) Thursday, December 10, 2026 USDL-26-1764 Technical information: (202) 691-7000 * cpi_info@bls.gov * www.bls.gov/cpi Media contact: (202) 691-5902 * PressOffice@bls.gov CONSUMER PRICE INDEX - NOVEMBER 2026 The Consumer Price Index for All Urban Consumers (CPI-U) decreased 0.1 percent on a season",
+   "Bureau of Labor Statistics reported today.",
+   "The energy index declined 4.6 percent over the month following a 0.7-percent increase in October.",
+   "The index for gasoline fell 8.6 percent in November and was the largest contributor to the monthly all items decrease, more than offsetting increases in other major indexes."
+  ],
+  "position": 1,
+  "count": 2,
+  "sentence": "Over the last 12 months, the all items index increased 3.7 percent before seasonal adjustment."
+ }
+}

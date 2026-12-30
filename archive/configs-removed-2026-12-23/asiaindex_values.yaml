@@ -1,0 +1,36 @@
+key: asiaindex_values
+name: "Asia Index - index performance export (Excel)"
+kind: excel
+enabled: false
+owner: "Research Data Entry"
+notes: >
+  DISABLED pending verification. The legacy app calls this endpoint 151 times,
+  once per indexId, and asiaindex.co.in has since been restructured -- enabling
+  it before someone confirms a live indexId would schedule a daily failure.
+  Kept as the worked example of the Excel source kind, and of a feed where one
+  config serves many instances via {index_id}.
+  Note the parser sniffs magic bytes: these ".xls" downloads are frequently an
+  HTML table, which is handled rather than reported as a corrupt workbook.
+
+fetch:
+  url: "http://www.asiaindex.co.in/idsexport/file.xls"
+  params:
+    selectedModule: "PerformanceGraphView"
+    selectedSubModule: "Graph"
+    yearFlag: "monthToDateFlag"
+    indexId: "1852726"
+  timeout: 90
+
+parse:
+  sheet: 0
+  header_row: 0
+
+fields:
+  - { target: "Effective Date", source: "Effective date", type: date, required: true,
+      synonyms: ["Date", "EffectiveDate"], pattern: "date" }
+  - { target: "Index Value", source: "Index Value", type: decimal, required: true,
+      synonyms: ["Close", "Value"], pattern: "index.*value|close" }
+
+validation:
+  min_rows: 1
+  unique_key: ["Effective Date"]

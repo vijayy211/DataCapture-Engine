@@ -1,0 +1,15 @@
+{
+ "prime rate": {
+  "name": "prime rate",
+  "value": "4.95%",
+  "kind": "percent",
+  "heading": "Today’s Prime Rate in Canada",
+  "neighbours": [
+   "The Canadian prime rate influences everything from variable mortgage rates to personal loans and lines of credit.",
+   "The prime rate is a floating rate, so it moves in step with the Bank of Canada’s target for the overnight policy rate, which the Bank uses to manage inflation and economic growth."
+  ],
+  "position": 1,
+  "count": 9,
+  "sentence": "The prime rate in Canada today is 4.95%, a key benchmark for borrowing costs nationwide."
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "prime rate": {
+  "name": "prime rate",
+  "value": "4.95%",
+  "kind": "percent",
+  "heading": "Key Takeaways",
+  "neighbours": [
+   "When the Bank of Canada changes its overnight rate, most Canada’s major lenders typically adjust their prime rates by the same amount.",
+   "The prime rate directly affects variable-rate mortgages, HELOCs, personal lines of credit, and other variable borrowing products."
+  ],
+  "position": 1,
+  "count": 18,
+  "sentence": "Canada's prime rate as of today is currently at 4.95%."
+ }
+}

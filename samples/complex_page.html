@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Test page for docs/ARCHITECTURE.md. All names and numbers are invented.
+     It holds BOTH shapes, plus what usually confuses an extractor.
+     run.bat demo-ceo serves it; tests/page_cases.py breaks it in different ways. -->
+<head>
+<meta charset="utf-8"><title>Sample Fund House - daily disclosure</title>
+<style>
+ body{font-family:Segoe UI,Arial,sans-serif;margin:24px;max-width:1050px}
+ table{border-collapse:collapse;margin:8px 0 24px} td,th{border:1px solid #999;padding:4px 10px}
+ th{background:#e8eef5} .layout>tbody>tr>td{border:0;vertical-align:top}
+</style>
+</head>
+<body>
+<h1>Sample Fund House</h1>
+<p>Policy Repo Rate can be 7% after one month, say analysts.</p>
+
+<!-- The page layout is itself a table. -->
+<table class="layout"><tr><td>
+<!--HIGHLIGHTS-->
+<h3>Policy Rates</h3>
+<table>
+ <tr><th>Policy Repo Rate</th><td>: 6.00%</td></tr>
+ <tr><th>Standing Deposit Facility Rate</th><td>: 5.75%</td></tr>
+ <tr><th>Bank Rate</th><td>: 6.25%</td></tr>
+ <tr><th>Fixed Reverse Repo Rate</th><td>: 3.35%</td></tr>
+</table>
+</td><td>
+<h3>Market</h3>
+<table>
+ <tr><th>91 day T-bills</th><td>: 5.42%</td></tr>
+ <tr><th>INR / 1 USD</th><td>: 92.83</td></tr>
+ <tr><th>Base Rate</th><td>: 8.40% - 10.00%</td></tr>
+</table>
+</td></tr></table>
+
+<!--PREVIOUS-->
+<h2>Daily NAV and Expense Ratio</h2>
+<!--MAIN-->
+<table>
+ <thead>
+ <tr><th rowspan="2">AMC</th><th rowspan="2">Scheme Name</th><th rowspan="2">Scheme Code</th>
+     <th rowspan="2">NAV (Rs.)</th><th colspan="2">Expense Ratio (%)</th><th rowspan="2">NAV Date</th></tr>
+ <tr><th>Regular</th><th>Direct</th></tr>
+ </thead>
+ <tbody>
+ <tr><td colspan="7"><b>Equity Schemes</b></td></tr>
+ <tr><td rowspan="3">Alpha AMC</td><td>Alpha Large Cap Fund</td><td>A101</td><td>1,234.5678</td><td>1.85</td><td>0.92</td><td>24-Dec-2026</td></tr>
+ <tr><td>Alpha Mid Cap Fund</td><td>A102</td><td>88.4100</td><td>1.95</td><td>0.88</td><td>24-Dec-2026</td></tr>
+ <tr><td>Total Return Opportunities Fund</td><td>A103</td><td>45.1000</td><td>2.05</td><td>-</td><td>24-Dec-2026</td></tr>
+ <tr style="display:none"><td>TEMPLATE</td><td>Hidden row</td><td>X000</td><td>0.00</td><td>0.00</td><td>0.00</td><td>01-Jan-2000</td></tr>
+ <tr><td rowspan="2">Beta AMC</td><td>Beta Flexi Cap Fund</td><td>B201</td><td>310.7700</td><td>1.70</td><td>0.65</td><td>24-Dec-2026</td></tr>
+ <tr><td>Beta Focused Fund</td><td>B202</td><td>Suspended (note 1)</td><td>1.72</td><td>0.70</td><td>24-Dec-2026</td></tr>
+ <tr><td colspan="3">Sub Total</td><td>1,678.8478</td><td></td><td></td><td></td></tr>
+ <tr><td colspan="7">&nbsp;</td></tr>
+ <!-- The site prints the header again, as if for a new sheet of paper. -->
+ <tr><th rowspan="2">AMC</th><th rowspan="2">Scheme Name</th><th rowspan="2">Scheme Code</th>
+     <th rowspan="2">NAV (Rs.)</th><th colspan="2">Expense Ratio (%)</th><th rowspan="2">NAV Date</th></tr>
+ <tr><th>Regular</th><th>Direct</th></tr>
+ <tr><td>Beta AMC</td><td>Beta Liquid Fund</td><td>B301</td><td>2,901.0050</td><td>0.25</td><td>0.10</td><td>24-Dec-2026</td></tr>
+ <tr><td>Gamma AMC</td><td>Gamma Gilt Fund</td><td>G401</td><td>61.3300</td><td>0.98</td><td>0.45</td><td>24-Dec-2026</td></tr>
+ <tr><td>Gamma AMC</td><td>Gamma Short Term Fund</td><td>G402</td><td>27.9100</td><td>0.80</td><td>0.30</td><td>24-Dec-2026</td></tr>
+ <tr><td colspan="7">* NAV is declared by 11 pm. Note 1: redemption suspended on 20-Dec-2026.</td></tr>
+ <!-- Another table glued to the bottom: same column count, other data. -->
+ <tr><td>Office</td><td>City</td><td>Pin Code</td><td>Phone</td><td>Opens</td><td>Closes</td><td>Head</td></tr>
+ <tr><td>Main</td><td>Mumbai</td><td>400001</td><td>2222000</td><td>9</td><td>5</td><td>Manager</td></tr>
+ </tbody>
+</table>
+<!--/MAIN-->
+
+<h2>Performance</h2>
+<table>
+ <tr><th>Scheme Name</th><th>Scheme Code</th><th>1 Year (%)</th><th>3 Year (%)</th></tr>
+ <tr><td>Alpha Large Cap Fund</td><td>A101</td><td>12.10</td><td>14.40</td></tr>
+ <tr><td>Beta Flexi Cap Fund</td><td>B201</td><td>10.90</td><td>13.70</td></tr>
+</table>
+</body>
+</html>

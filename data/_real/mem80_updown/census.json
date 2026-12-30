@@ -1,0 +1,17 @@
+{
+ "retail and food services sales": {
+  "name": "retail and food services sales",
+  "value": "748.7",
+  "kind": "number",
+  "heading": "Advance Monthly Sales for Retail and Food Services",
+  "neighbours": [
+   "Advance Estimates of U.S.",
+   "Retail and Food Services",
+   "Total sales for the September 2026 through November 2026 period were up 6.6 percent (±0.5 percent) from the same period a year ago.",
+   "The September 2026 to October 2026 percent change was revised from up 0.2 percent (±0.4 percent)* to up 0.3 percent (±0.2 percent)."
+  ],
+  "position": 1,
+  "count": 1,
+  "sentence": "Advance estimates of U.S. retail and food services sales for November 2026, adjusted for seasonal variation and holiday and trading-day differences, but not for price changes, were $748.7 billion, virtually unchanged (±0.4 percent)* from the previous month, but up 6.2 percent (±0.7 percent) from Nov"
+ }
+}

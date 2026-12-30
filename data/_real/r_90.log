@@ -1,0 +1,184 @@
+## tradingeconomics
+   20260819 BASE got 5.25% truth 5.25% | 
+   20261017 CLAUDE got None truth 5.50% | found in 3 places, scores: 5.50% under 'India Interest Rate' (place 1) = 85, 5.25% under 'The benchmark interest rate in India was last recorded at 5.50 percent. Interest Rate in India is expected to be 5.75 percent by the end of this quarter, according to Trading Economics global macro models and analysts expectations. In the long-term, the India Interest Rate is projected to trend around 5.75 percent in 2027 and 5.
+   20261106 TAKEN got 5.50% truth 5.50% | The Reserve Bank of India (RBI) raised its key repo rate by 25 bps to 5.50%, marking the first hike since February 2023, at its October meeting amid a weakening rupee and
+   20261207 CLAUDE got None truth 6.0% | found in 4 places, scores: 6.0% under 'India Interest Rate' (place 1) = 77, 5.50% under 'The benchmark interest rate in India was last recorded at 6 percent. Interest Rate in India is expected to be 6.00 percent by the end of this quarter, according to Trading Economics global macro models and analysts expectations. In the long-term, the India Interest Rate is projected to trend around 6.00 percent in 2027 and 5.50 p
+   20261209 TAKEN got 6.0% truth 6.0% | The Reserve Bank of India (RBI) raised its key repo rate by 50 bps to 6.0% at its December meeting, exceeding expectations of a 25 bps hike, following a 25 bps increase i
+   20261229 TAKEN got 6.0% truth 6.0% | The Reserve Bank of India (RBI) raised its key repo rate by 50 bps to 6.0% at its December meeting, exceeding expectations of a 25 bps hike, following a 25 bps increase i
+## bankofengland
+   20261021 BASE got 3.75% truth 3.75% | 
+   20261102 TAKEN got 3.75% truth 3.75% | Current Bank Rate 3.75%
+   20261201 TAKEN got 4% truth 4% | Current Bank Rate 4%
+   20261215 TAKEN got 4% truth 4% | Current Bank Rate 4%
+   20261221 TAKEN got 4% truth 4% | Current Bank Rate 4%
+   20261229 TAKEN got 4% truth 4% | Current Bank Rate 4%
+## freddiemac
+   20260902 BASE got 6.66% truth 6.66% | 
+   20261016 CLAUDE got None truth 7.40% | only one place has a value, and it does not read like ours: 7.40% under 'Mortgage Rates Average 7.40%' (place 1) = 49, 90 is needed
+   20261101 CLAUDE got None truth 7.24% | only one place has a value, and it does not read like ours: 7.24% under 'Mortgage Rates Decline Further to 7.24%' (place 1) = 56, 90 is needed
+   20261202 CLAUDE got None truth 7.21% | only one place has a value, and it does not read like ours: 7.21% under 'Mortgage Rates Dip 7.21%' (place 1) = 52, 90 is needed
+   20261216 CLAUDE got None truth 7.23% | only one place has a value, and it does not read like ours: 7.23% under 'Mortgage Rates Remain in Narrow Range at 7.23%' (place 1) = 51, 90 is needed
+   20261223 CLAUDE got None truth 7.15% | only one place has a value, and it does not read like ours: 7.15% under 'Mortgage Rates Fall to 7.15%' (place 1) = 49, 90 is needed
+   20261229 CLAUDE got None truth 7.21% | only one place has a value, and it does not read like ours: 7.21% under 'Mortgage Rates Average 7.21%' (place 1) = 55, 90 is needed
+## bls
+   20260902 BASE got 3.4% truth 3.4% | 
+   20261016 CLAUDE got None truth 3.7% | found in 2 places, scores: 3.7% under 'Consumer Price Index Summary' (place 1) = 88, 3.7% under 'Consumer Price Index Summary' (place 2) = 67; place 1 no longer reads like last time, 90 is needed
+   20261101 TAKEN got 3.7% truth 3.7% | Over the last 12 months, the all items index increased 3.7 percent before seasonal adjustment.
+   20261202 HELD got None truth None | 
+   20261215 CLAUDE got None truth 3.7% | found in 2 places, scores: 3.7% under 'Consumer Price Index Summary' (place 1) = 87, 3.7% under 'Consumer Price Index Summary' (place 2) = 66; place 1 no longer reads like last time, 90 is needed
+   20261223 TAKEN got 3.7% truth 3.7% | Over the last 12 months, the all items index increased 3.7 percent before seasonal adjustment.
+   20261229 TAKEN got 3.7% truth 3.7% | Over the last 12 months, the all items index increased 3.7 percent before seasonal adjustment.
+## bankbazaar
+   20261229 BASE got 5.50% truth 5.50% | 
+## nerdwallet
+   20260901 BASE got 6.72% truth 6.72% | 
+   20261018 TAKEN got 7.23% truth 7.23% | On Sunday morning, October 18, 2026, the average interest rate on a 30-year fixed-rate mortgage fell one basis point to 7.23% APR, compared to yesterday.
+   20261105 CLAUDE got None truth 7.04% | only one place has a value, and it does not read like ours: 7.04% under 'Today's mortgage rates | Wednesday, November 4, 2026' (place 1) = 83, 90 is needed
+   20261207 CLAUDE got None truth 7.18% | only one place has a value, and it does not read like ours: 7.18% under 'Today's mortgage rates | Monday, December 7, 2026' (place 1) = 85, 90 is needed
+   20261210 CLAUDE got None truth 7.17% | only one place has a value, and it does not read like ours: 7.17% under 'Today's mortgage rates | Thursday, December 10, 2026' (place 1) = 84, 90 is needed
+   20261229 CLAUDE got None truth 7.23% | only one place has a value, and it does not read like ours: 7.23% under 'Today's mortgage rates | Monday, December 28, 2026' (place 1) = 90, 90 is needed
+## usinflationcalculator
+   20260904 BASE got 3.4% truth 3.4% | 
+   20261012 TAKEN got 3.4% truth 3.4% | The annual inflation rate in the United States was 3.4% for the 12 months ending August, the same as in July, according to U.S.
+   20261030 CLAUDE got None truth 3.7% | found in 6 places, scores: 3.7% under 'Current U.S. Inflation Rates (2000-2026)' (place 1) = 94, 3.4% under 'Current U.S. Inflation Rates (2000-2026)' (place 2) = 94, 3.7% under 'Current U.S. Inflation Rates (2000-2026)' (place 6) = 69, 2.7% under 'Current U.S. Inflation Rates (2000-2026)' (place 3) = 67, 2.5% under 'Current U.S. Inflation Rates (2000-2026)' (place 5) = 66, 2.6% under 'Current U.S. Inflation Rates (2
+   20261123 CLAUDE got None truth 3.7% | found in 5 places, scores: 3.7% under 'Current U.S. Inflation Rates (2000-2026)' (place 1) = 82, 3.4% under 'Current U.S. Inflation Rates (2000-2026)' (place 2) = 82, 2.7% under 'Current U.S. Inflation Rates (2000-2026)' (place 3) = 67, 2.5% under 'Current U.S. Inflation Rates (2000-2026)' (place 5) = 61, 2.6% under 'Current U.S. Inflation Rates (2000-2026)' (place 4) = 59; place 1 no longer reads like last time, 90 
+   20261215 CLAUDE got None truth 3.7% | found in 5 places, scores: 3.7% under 'Current U.S. Inflation Rates (2000-2026)' (place 1) = 77, 3.7% under 'Current U.S. Inflation Rates (2000-2026)' (place 5) = 65, 2.7% under 'Current U.S. Inflation Rates (2000-2026)' (place 2) = 65, 2.5% under 'Current U.S. Inflation Rates (2000-2026)' (place 4) = 59, 2.6% under 'Current U.S. Inflation Rates (2000-2026)' (place 3) = 58; place 1 no longer reads like last time, 90 
+   20261222 CLAUDE got None truth 3.7% | found in 2 places, scores: 3.7% under 'Current U.S. Inflation Rates (2000-2026)' (place 1) = 71, 3.7% under 'Data Sources and Updates' (place 2) = 25; place 1 no longer reads like last time, 90 is needed
+   20261229 TAKEN got 3.7% truth 3.7% | The U.S. inflation rate was 3.7% for the 12 months ending in November 2026, unchanged from September 2026.
+## rateinflation
+   20261008 BASE got 3.397% truth 3.397% | 
+   20261229 TAKEN got 3.677% truth 3.677% | The inflation rate year over year is 3.677% (compared to N/A* for the previous month).
+## companiesmarketcap
+   20260905 BASE got 4.669 truth 4.669 | 
+   20261018 TAKEN got 5.012 truth 5.012 | As of October 2026 Apple has a market cap of $5.012 Trillion USD.
+   20261101 TAKEN got 5.029 truth 5.029 | As of November 2026 Apple has a market cap of $5.029 Trillion USD.
+   20261202 TAKEN got 5.103 truth 5.103 | As of December 2026 Apple has a market cap of $5.103 Trillion USD.
+   20261210 TAKEN got 5.119 truth 5.119 | As of December 2026 Apple has a market cap of $5.119 Trillion USD.
+   20261229 TAKEN got 4.995 truth 4.995 | As of December 2026 Apple has a market cap of $4.995 Trillion USD.
+## bea
+   20260901 BASE got 1.5% truth 1.5% | 
+   20261015 TAKEN got 2.2% truth 2.2% | Real gross domestic product (GDP) increased at an annual rate of 2.2 percent in the second quarter of 2026 (April, May, and June), according to the third estimate release
+   20261102 TAKEN got 3.4% truth 3.4% | Real gross domestic product (GDP) increased at an annual rate of 3.4 percent in the third quarter of 2026 (July, August, and September), according to the advance estimate
+   20261202 TAKEN got 4.3% truth 4.3% | Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to the second estimate 
+   20261215 TAKEN got 4.3% truth 4.3% | Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to the second estimate 
+   20261223 TAKEN got 4.3% truth 4.3% | Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to the second estimate 
+   20261229 TAKEN got 4.3% truth 4.3% | Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to the third estimate r
+## ons
+   20260902 NO-BASE got None truth None | 
+   20261014 BASE got 3.1% truth 3.1% | 
+   20261025 CLAUDE got None truth 3.5% | found in 3 places, scores: 3.5% under 'What's in the bulletin?' (place 2) = 100, 3.1% under 'What's in the bulletin?' (place 3) = 100, 3.6% under 'What's in the bulletin?' (place 1) = 92; two places read almost alike
+   20261201 HELD got None truth None | 
+   20261215 HELD got None truth None | 
+   20261219 TAKEN got 3.6% truth 3.6% | The Consumer Prices Index (CPI) rose by 3.6% in the 12 months to November 2026, unchanged from the previous month.
+   20261229 TAKEN got 3.6% truth 3.6% | The Consumer Prices Index (CPI) rose by 3.6% in the 12 months to November 2026, unchanged from the previous month.
+## bajajfinserv
+   20260818 BASE got 6.50% truth 6.50% | 
+   20261229 CLAUDE got None truth 6.00% | found in 21 places, scores: 6.00% under 'What is the current repo rate?' (place 4) = 48, 5.25% under 'What is the current repo rate?' (place 5) = 46, 5.50% under 'What is the current repo rate?' (place 6) = 46, 6.00% under 'What is the bank rate and how does it differ from the repo rate?' (place 21) = 46, 6.00% under 'What is the repo rate today?' (place 13) = 44, 6.00% under 'RBI Current Repo Rate in 2026' (place 1)
+## stockanalysis
+   20260820 BASE got 4.54 truth 4.54 | 
+   20261023 CLAUDE got None truth 5.08 | only one place has a value, and it does not read like ours: 5.08 under 'Apple Market Cap' (place 1) = 84, 90 is needed
+   20261109 TAKEN got 5.08 truth 5.08 | Apple has a market cap or net worth of $5.08 trillion as of November 9, 2026.
+   20261202 TAKEN got 5.1 truth 5.1 | Apple has a market cap or net worth of $5.1 trillion as of December 2, 2026.
+   20261216 TAKEN got 4.76 truth 4.76 | Apple has a market cap or net worth of $4.76 trillion as of December 15, 2026.
+   20261221 TAKEN got 4.93 truth 4.93 | Apple has a market cap or net worth of $4.93 trillion as of December 21, 2026.
+   20261229 TAKEN got 5 truth 5 | Apple has a market cap or net worth of $5 trillion as of December 28, 2026.
+## ratehub
+   20260830 BASE got 4.45% truth 4.45% | 
+   20261005 TAKEN got 4.45% truth 4.45% | Canada's prime rate as of today is currently at 4.45%.
+   20261229 TAKEN got 4.95% truth 4.95% | Canada's prime rate as of today is currently at 4.95%.
+## finder
+   20261229 BASE got 4.85% truth 4.85% | 
+## wowa
+   20260906 BASE got 2.25% truth 2.25% | 
+   20261229 CLAUDE got None truth 2.75% | found in 12 places, scores: 2.75% under 'Bank of Canada Interest Rate Forecast as of December 24, 2026' (place 1) = 69, 2.75% under 'National Bank of Canada (NBC)' (place 12) = 42, 2.75% under 'Royal Bank of Canada (RBC)' (place 7) = 40, 3.25% under 'Why Markets Now Expect Fewer Bank of Canada Rate Hikes' (place 3) = 39, 2.75% under 'Why Markets Now Expect Fewer Bank of Canada Rate Hikes' (place 2) = 38, 5.20% under 
+## nesto
+   20261229 BASE got 4.95% truth 4.95% | 
+## goodreturns
+   20260915 BASE got 15,317 truth 15,317 | 
+   20261018 TAKEN got 14,766 truth 14,766 | Today's gold price in India stands at ₹14,766 per gram for 24 karat gold (99.9&percnt; purity), ₹13,535 per gram for 22 karat gold (91.6&percnt; purity), and ₹11,074 per 
+   20261105 TAKEN got 14,602 truth 14,602 | Today's gold price in India stands at ₹14,602 per gram for 24 karat gold (99.9&percnt; purity), ₹13,385 per gram for 22 karat gold (91.6&percnt; purity), and ₹10,952 per 
+   20261202 TAKEN got 12,535 truth 12,535 | Today's gold price in India stands at ₹12,535 per gram for 24 karat gold (99.9&percnt; purity), ₹11,490 per gram for 22 karat gold (91.6&percnt; purity), and ₹9,401 per g
+   20261205 TAKEN got 13,200 truth 13,200 | Today's gold price in India stands at ₹13,200 per gram for 24 karat gold (99.9&percnt; purity), ₹12,100 per gram for 22 karat gold (91.6&percnt; purity), and ₹9,900 per g
+   20261229 TAKEN got 12,594 truth 12,594 | Today's gold price in India stands at ₹12,594 per gram for 24 karat gold (99.9&percnt; purity), ₹11,544 per gram for 22 karat gold (91.6&percnt; purity), and ₹9,445 per g
+## worlddata
+   20261029 BASE got 4.96% truth 4.96% | 
+   20261229 TAKEN got 6.09% truth 6.09% | For October 2026, the year-over-year inflation rate was 6.09%.
+## countryeconomy
+   20260208 BASE got 5.25% truth 5.25% | 
+   20261229 CLAUDE got None truth 6% | only one place has a value, and it does not read like ours: 6% under 'Interest rates goes up in India' (place 1) = 58, 90 is needed
+## census
+   20260901 BASE got 763.6 truth 763.6 | 
+   20261015 TAKEN got 745.0 truth 745.0 | Advance estimates of U.S. retail and food services sales for September 2026, adjusted for seasonal variation and holiday and trading-day differences, but not for price ch
+   20261102 TAKEN got 745.0 truth 745.0 | Advance estimates of U.S. retail and food services sales for September 2026, adjusted for seasonal variation and holiday and trading-day differences, but not for price ch
+   20261202 TAKEN got 748.2 truth 748.2 | Advance estimates of U.S. retail and food services sales for October 2026, adjusted for seasonal variation and holiday and trading-day differences, but not for price chan
+   20261217 TAKEN got 748.7 truth 748.7 | Advance estimates of U.S. retail and food services sales for November 2026, adjusted for seasonal variation and holiday and trading-day differences, but not for price cha
+   20261223 TAKEN got 748.7 truth 748.7 | Advance estimates of U.S. retail and food services sales for November 2026, adjusted for seasonal variation and holiday and trading-day differences, but not for price cha
+   20261229 TAKEN got 748.7 truth 748.7 | Advance estimates of U.S. retail and food services sales for November 2026, adjusted for seasonal variation and holiday and trading-day differences, but not for price cha
+## newyorkfed
+   20260901 BASE got 3.6% truth 3.6% | 
+   20261014 CLAUDE got None truth 3.9% | found in 2 places, scores: 3.9% under 'Center for Microeconomic Data' (place 1) = 76, 3.3% under 'Center for Microeconomic Data' (place 2) = 76; place 1 no longer reads like last time, 90 is needed; two places read almost alike
+   20261103 CLAUDE got None truth 3.9% | found in 2 places, scores: 3.9% under 'Center for Microeconomic Data' (place 1) = 100, 3.3% under 'Center for Microeconomic Data' (place 2) = 100; two places read almost alike
+   20261203 CLAUDE got None truth 3.9% | found in 3 places, scores: 3.9% under 'Center for Microeconomic Data' (place 1) = 79, 3.3% under 'Center for Microeconomic Data' (place 2) = 79, 3.0% under 'Center for Microeconomic Data' (place 3) = 79; place 1 no longer reads like last time, 90 is needed; two places read almost alike
+   20261216 CLAUDE got None truth 3.5% | found in 2 places, scores: 3.5% under 'Center for Microeconomic Data' (place 1) = 84, 3.2% under 'Center for Microeconomic Data' (place 2) = 84; place 1 no longer reads like last time, 90 is needed; two places read almost alike
+   20261224 CLAUDE got None truth 3.5% | found in 2 places, scores: 3.5% under 'Center for Microeconomic Data' (place 1) = 100, 3.2% under 'Center for Microeconomic Data' (place 2) = 100; two places read almost alike
+   20261229 CLAUDE got None truth 3.5% | found in 2 places, scores: 3.5% under 'Center for Microeconomic Data' (place 1) = 100, 3.2% under 'Center for Microeconomic Data' (place 2) = 100; two places read almost alike
+## conferenceboard
+   20260902 BASE got 89.4 truth 89.4 | 
+   20261015 CLAUDE got None truth 81.9 | found in 5 places, scores: 6.7 under 'Latest Press Release' (place 1) = 85, 81.9 under 'Latest Press Release' (place 2) = 85, 100 under 'Latest Press Release' (place 3) = 85, 88.6 under 'Latest Press Release' (place 4) = 85, 10 under 'Latest Press Release' (place 5) = 63; place 1 no longer reads like last time, 90 is needed; two places read almost alike
+   20261103 CLAUDE got None truth 91.7 | found in 5 places, scores: 7.5 under 'Latest Press Release' (place 1) = 75, 91.7 under 'Latest Press Release' (place 2) = 75, 100 under 'Latest Press Release' (place 3) = 75, 84.2 under 'Latest Press Release' (place 4) = 75, 10 under 'Latest Press Release' (place 5) = 63; place 1 no longer reads like last time, 90 is needed; two places read almost alike
+   20261201 CLAUDE got None truth 103.3 | found in 5 places, scores: 11.4 under 'Latest Press Release' (place 1) = 75, 103.3 under 'Latest Press Release' (place 2) = 75, 100 under 'Latest Press Release' (place 3) = 75, 91.9 under 'Latest Press Release' (place 4) = 75, 10 under 'Latest Press Release' (place 5) = 62; place 1 no longer reads like last time, 90 is needed; two places read almost alike
+   20261216 CLAUDE got None truth 103.3 | found in 5 places, scores: 11.4 under 'Latest Press Release' (place 1) = 100, 103.3 under 'Latest Press Release' (place 2) = 100, 100 under 'Latest Press Release' (place 3) = 100, 91.9 under 'Latest Press Release' (place 4) = 100, 10 under 'Latest Press Release' (place 5) = 63; two places read almost alike
+   20261223 CLAUDE got None truth 92.2 | found in 5 places, scores: 10.2 under 'Latest Press Release' (place 1) = 81, 92.2 under 'Latest Press Release' (place 2) = 81, 100 under 'Latest Press Release' (place 3) = 81, 102.4 under 'Latest Press Release' (place 4) = 81, 10 under 'Latest Press Release' (place 5) = 63; place 1 no longer reads like last time, 90 is needed; two places read almost alike
+   20261229 CLAUDE got None truth 92.2 | found in 5 places, scores: 10.2 under 'Latest Press Release' (place 1) = 100, 92.2 under 'Latest Press Release' (place 2) = 100, 100 under 'Latest Press Release' (place 3) = 100, 102.4 under 'Latest Press Release' (place 4) = 100, 10 under 'Latest Press Release' (place 5) = 63; two places read almost alike
+## halifax
+   20260823 BASE got 0.1% truth 0.1% | 
+   20261108 CLAUDE got None truth 1.2% | found in 2 places, scores: 1.2% under 'Lloyds House Price Index' (place 1) = 86, -0.6% under '-1.2%' (place 2) = 27; place 1 no longer reads like last time, 90 is needed; it was 0.1% last time, a big jump
+   20261220 TAKEN got 0.7% truth 0.7% | House prices in November 2026 were 0.7% lower compared to the same month a year earlier.
+   20261229 TAKEN got 0.7% truth 0.7% | House prices in November 2026 were 0.7% lower compared to the same month a year earlier.
+## nationwide
+   20260731 BASE got 1.8% truth 1.8% | 
+   20261229 CLAUDE got None truth 0.0% | found in 7 places, scores: 1.6% under 'House price growth remained subdued in August' (place 5) = 75, 0.8% under 'Annual house price growth halves in September' (place 3) = 49, 1.6% under 'Annual house price growth halves in September' (place 4) = 49, 0.0% under 'Annual house price growth stalls in November' (place 1) = 46, 0.0% under 'Annual house price growth stalls in November' (place 6) = 45, 0.5% under 'Annual h
+## redfin
+   20260908 BASE got 3.2% truth 3.2% | 
+   20261017 CLAUDE got None truth 1.3% | found in 2 places, scores: 1.3% under 'U.S. Housing Market Overview' (place 2) = 94, 1.3% under 'United States Housing Market' (place 1) = 36; it was 3.2% last time, a big jump
+   20261030 TAKEN got 1.3% truth 1.3% | In September 2026, U.S. home prices were up 1.3% compared to last year, selling for a median price of$393,895.
+   20261204 TAKEN got 0.35% truth 0.35% | In October 2026, U.S. home prices were down 0.35% compared to last year, selling for a median price of$388,634.
+   20261216 TAKEN got 0.9% truth 0.9% | In November 2026, U.S. home prices were down 0.9% compared to last year, selling for a median price of$383,647.
+   20261220 TAKEN got 0.9% truth 0.9% | In November 2026, U.S. home prices were down 0.9% compared to last year, selling for a median price of$383,647.
+   20261229 TAKEN got 0.9% truth 0.9% | In November 2026, U.S. home prices were down 0.9% compared to last year, selling for a median price of$383,647.
+## gurufocus
+   20260430 BASE got 34.51 truth 34.51 | 
+   20261229 CLAUDE got None truth 38.34 | found in 35 places, scores: 38.34 under 'What is Apple PE Ratio (Price-to-Earnings (P/E) Ratio)?' (place 9) = 70, 38.34 under 'What is Apple PE Ratio (Price-to-Earnings (P/E) Ratio)?' (place 4) = 64, 42.11 under 'What is Apple PE Ratio (Price-to-Earnings (P/E) Ratio)?' (place 10) = 62, 38.5 under 'What is Apple PE Ratio (Price-to-Earnings (P/E) Ratio)?' (place 5) = 58, 42.11 under 'What is Apple PE Ratio (Price-to-Ea
+## fullratio
+   20250915 BASE got 35.41 truth 35.41 | 
+   20261229 TAKEN got 38.37 truth 38.37 | Therefore, Apple's P/E ratio for today is 38.37.
+STAT ['90'] sites 25 n 97 {'right': 49, 'claude': 39, 'gone': 3, 'wrong': 0, 'sign': 6} | value changed: 62 {'right': 27, 'claude': 29, 'gone': 3, 'wrong': 0, 'sign': 3}
+SITE tradingeconomics {'right': 3, 'claude': 2, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE bankofengland {'right': 5, 'claude': 0, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE freddiemac {'right': 0, 'claude': 6, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE bls {'right': 3, 'claude': 2, 'gone': 1, 'wrong': 0, 'sign': 0}
+SITE bankbazaar {'right': 0, 'claude': 0, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE nerdwallet {'right': 1, 'claude': 4, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE usinflationcalculator {'right': 2, 'claude': 4, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE rateinflation {'right': 1, 'claude': 0, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE companiesmarketcap {'right': 5, 'claude': 0, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE bea {'right': 6, 'claude': 0, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE ons {'right': 2, 'claude': 1, 'gone': 2, 'wrong': 0, 'sign': 0}
+SITE bajajfinserv {'right': 0, 'claude': 1, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE stockanalysis {'right': 5, 'claude': 1, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE ratehub {'right': 2, 'claude': 0, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE finder {'right': 0, 'claude': 0, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE wowa {'right': 0, 'claude': 1, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE nesto {'right': 0, 'claude': 0, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE goodreturns {'right': 5, 'claude': 0, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE worlddata {'right': 1, 'claude': 0, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE countryeconomy {'right': 0, 'claude': 1, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE census {'right': 6, 'claude': 0, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE newyorkfed {'right': 0, 'claude': 6, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE conferenceboard {'right': 0, 'claude': 6, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE halifax {'right': 0, 'claude': 1, 'gone': 0, 'wrong': 0, 'sign': 2}
+SITE nationwide {'right': 0, 'claude': 1, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE redfin {'right': 1, 'claude': 1, 'gone': 0, 'wrong': 0, 'sign': 4}
+SITE gurufocus {'right': 0, 'claude': 1, 'gone': 0, 'wrong': 0, 'sign': 0}
+SITE fullratio {'right': 1, 'claude': 0, 'gone': 0, 'wrong': 0, 'sign': 0}
+WHY topic 0 swap 0 score 31 alike 19 jump 2

@@ -1,0 +1,14 @@
+{
+ "house prices": {
+  "name": "house prices",
+  "value": "0.7%",
+  "kind": "percent",
+  "heading": "Lloyds House Price Index",
+  "neighbours": [
+   "07 December: Lloyds House Price Index - November 2026 (PDF, 1.3MB)"
+  ],
+  "position": 1,
+  "count": 2,
+  "sentence": "House prices in November 2026 were 0.7% lower compared to the same month a year earlier."
+ }
+}

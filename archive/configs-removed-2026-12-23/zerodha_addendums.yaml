@@ -1,0 +1,36 @@
+key: zerodha_addendums
+name: "Zerodha AMC - Addendums and notices"
+kind: html
+owner: "Addendum tracking"
+notes: >
+  URL from Addendam-DE-Automation. SELECTOR extraction, deliberately, even
+  though the page flattens to text cleanly: the useful field here is the PDF
+  HREF, and text extraction throws attributes away. A document index is the
+  clearest case for keeping selectors.
+
+  This page also has real class names (td.p7nUZa_file-name), so the selectors
+  are not positional and the repairer has names to match on.
+
+  Verified 2026-12-23: 77 addendums.
+
+fetch:
+  url: "https://www.zerodhafundhouse.com/resources/addendums-and-notices/"
+  headers: { Accept: "text/html,application/xhtml+xml" }
+  timeout: 45
+
+parse:
+  # tbody, not table: the page has six tables and "table tr" swept in all six
+  # HEADER rows, which then failed as required-but-null. 83 -> 77 rows.
+  row_selector: "table tbody tr"
+
+fields:
+  - { target: "Document_Name", source: "td.p7nUZa_file-name::text", required: true,
+      synonyms: ["td:nth-child(1)::text", ".file-name::text"],
+      pattern: "file.*name|^td:nth-child\\(1\\)$" }
+  - { target: "Document_Url", source: "a::attr(href)", required: true,
+      synonyms: ["a::attr(data-href)"], pattern: "href" }
+
+validation:
+  min_rows: 20
+  unique_key: ["Document_Url"]
+  max_null_ratio: 0.05

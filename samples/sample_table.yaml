@@ -1,0 +1,24 @@
+# Shape 1, TABULAR: rows and columns under a header.
+key: sample_table
+name: "Sample page - scheme table"
+kind: text
+fetch:
+  url: "http://127.0.0.1:{port}/"
+parse:
+  shape: table
+  heading: "Daily NAV"        # words of the heading above the right table
+fields:                       # source = the column name exactly as on the page
+  - { target: "AMC", source: "AMC", required: true }
+  - { target: "Scheme", source: "Scheme Name", required: true }
+  - { target: "Code", source: "Scheme Code", required: true }
+  - { target: "NAV", source: "NAV (Rs.)", type: decimal, synonyms: ["Net Asset Value"],
+      description: "Net asset value per unit of the scheme, in rupees" }
+  - { target: "TER_Regular", source: "Expense Ratio (%) Regular", type: decimal,
+      description: "Yearly expense ratio of the regular plan, percent" }
+  - { target: "TER_Direct", source: "Expense Ratio (%) Direct", type: decimal,
+      description: "Yearly expense ratio of the direct plan, percent" }
+  - { target: "NAV_Date", source: "NAV Date", type: date, required: true }
+validation:
+  min_rows: 6
+  unique_key: ["Code"]
+  max_null_ratio: 0.20
