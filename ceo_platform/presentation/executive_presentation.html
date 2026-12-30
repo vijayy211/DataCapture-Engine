@@ -60,12 +60,12 @@ footer{padding:26px 0;border-top:1px solid var(--line);color:var(--soft);font-si
 <section id="solution"><div class="wrap"><h2>Proposed solution</h2>
 <p class="lead">One engine for all sources. Each source is a short settings file, not a program. A repair changes one line in that file.</p>
 <div class="arch"><div><h3>Sources</h3><div class="box">APIs</div><div class="box">Web pages</div><div class="box">Browser with clicks</div><div class="box n">More AMCs, NSE, BSE, SEBI<small>Proposed</small></div></div><div class="go">→</div>
-<div class="core"><h3>Data Capture Engine</h3><div class="two"><div class="box">Fetch<small>Open the website or API</small></div><div class="box">Read and map<small>Their columns to our columns</small></div><div class="box">Check<small>Rules, and the last good run</small></div><div class="box">Repair<small>Rules first, then AI, always tested</small></div></div><div class="box">Settings file and log per source<small>What changed, why, how sure, who approved</small></div><div class="box n">Approval screen and alerts<small>Proposed. The demo shows how it could look</small></div></div><div class="go">→</div>
+<div class="core"><h3>Data Capture Engine</h3><div class="two"><div class="box">Fetch<small>Open the website or API</small></div><div class="box">Read and map<small>Their columns to our columns</small></div><div class="box">Check<small>Rules, and the last good run</small></div><div class="box">Repair<small>Rules first, then AI, always tested</small></div></div><div class="box">Settings file and log per source<small>What changed, why, how sure, who approved</small></div><div class="box n">Approval screen and alerts<small>Approval works in the Control Panel. Alerts are proposed</small></div></div><div class="go">→</div>
 <div><h3>Our systems</h3><div class="box">Checked records<small>As CSV today</small></div><div class="box n">SQL Server<small>Proposed</small></div><div class="box n">Azure Blob Storage<small>Proposed</small></div><div class="box n">Databricks<small>Proposed</small></div><div class="box n">Scheduler<small>Proposed</small></div></div></div>
 <p class="note">Solid boxes work today. Dashed boxes are proposed. Learning across sources is an idea for later.</p>
 <h4>The role of AI</h4><p style="max-width:780px;margin:0">On a normal day no AI is used. When a page has changed, the AI proposes a repair. The engine tests the proposal on today's data and compares it with the last good run. The AI never publishes anything by itself.</p></div></section>
 
-<section id="cap" class="alt"><div class="wrap"><h2>Capabilities</h2><p class="lead">Each one can be tried in the demo platform.</p><div class="g g3">
+<section id="cap" class="alt"><div class="wrap"><h2>Capabilities</h2><p class="lead">What the engine does by itself, and where a person decides.</p><div class="g g3">
 <div class="card"><h3>URL auto-fix</h3><p>Finds the new address of a page or an API and proves that the content is right.</p></div>
 <div class="card"><h3>Header auto-fix</h3><p>Maps renamed columns and API fields by meaning and by their values.</p></div>
 <div class="card"><h3>New website registration</h3><p>From address to approved source in six steps, without code.</p></div>
@@ -81,31 +81,26 @@ footer{padding:26px 0;border-top:1px solid var(--line);color:var(--soft);font-si
 <h4>With a person: one column became two</h4><div class="flow"><div><b>Detect</b>"NAV Value" is gone</div><div><b>Search</b>Regular Plan and Direct Plan both fit</div><div class="stop"><b>Hold</b>60% sure is not enough</div><div><b>Decide</b>Person sees each option tested</div><div class="ok"><b>Run again</b>Publish and log the name</div></div>
 <h4>New source</h4><div class="flow"><div><b>Details</b>Name, address, category</div><div><b>Structure</b>Page or API, table, columns</div><div><b>Mapping and rules</b>Proposed, then edited</div><div><b>Two test runs</b>Both must pass</div><div class="ok"><b>Approval</b>Registered</div></div></div></section>
 
-<section id="demo" class="alt"><div class="wrap"><h2>Demo guide</h2><p class="lead">Two demos read real websites live: SBI and AMFI. There, only the outdated setting is ours. The other websites and figures are made up, so that every kind of change can be shown. The engine that works on them is the real one. The AI is replaced by fixed rules, so the result is the same every time.</p>
-<div class="tw"><table><tr><th>Use case</th><th>Scenario</th><th>You do</th><th>The system</th><th>Result</th></tr>
-<tr><td>URL auto-fix, live</td><td>SBI: outdated page address</td><td>Run full demo</td><td>Finds the right page on the real SBI website and compares the rates</td><td><span class="tag d">Automatic</span></td></tr>
-<tr><td>URL auto-fix, live</td><td>AMFI: outdated API address</td><td>Run full demo</td><td>Finds the API that AMFI's own page uses</td><td><span class="tag d">Automatic</span></td></tr>
-<tr><td>URL auto-fix</td><td>The page moved to a new address</td><td>Run full demo</td><td>Finds two pages, opens both, compares the records</td><td><span class="tag d">Automatic</span></td></tr>
-<tr><td>URL auto-fix</td><td>Two new pages, both possible</td><td>Run, choose part 1, approve</td><td>Stops the wrong choice and puts the settings back</td><td><span class="tag p">Person</span></td></tr>
-<tr><td>Header auto-fix</td><td>One column became two</td><td>Run, compare both options</td><td>Shows that Direct Plan is 6.1% away from the last values</td><td><span class="tag p">Person</span></td></tr>
-<tr><td>Registration</td><td>API with nested records</td><td>Go through six steps</td><td>Finds the records in the answer, proposes the mapping, runs two tests</td><td><span class="tag p">Approval</span></td></tr>
-<tr><td>Change detection</td><td>Same table, but it is a forecast</td><td>Run full demo</td><td>Refuses the table because of its heading</td><td><span class="tag r">Held</span></td></tr>
-<tr><td>API change</td><td>The records moved deeper</td><td>Run full demo</td><td>Finds the new place and tests it on the real answer</td><td><span class="tag d">Automatic</span></td></tr>
-<tr><td>API change</td><td>Only the first page of records</td><td>Run, approve</td><td>Stops 4 of 12 records, then reads all pages</td><td><span class="tag p">Person</span></td></tr>
-<tr><td>Right figure</td><td>The same name three times</td><td>Run full demo</td><td>Scores every place: 100 against 26 and 26</td><td><span class="tag d">Automatic</span></td></tr>
-<tr><td>Data quality</td><td>Empty mandatory values</td><td>Choose faults, validate</td><td>Marks the cells and names the rule</td><td><span class="tag r">Held</span></td></tr>
-<tr><td>Exceptions</td><td>Six open cases</td><td>Load samples, decide</td><td>Tests the choice, runs again, writes the trail</td><td><span class="tag p">Person</span></td></tr></table></div>
-<p class="note">Short on time? Show the first, fifth and tenth row.</p></div></section>
+<section id="demo" class="alt"><div class="wrap"><h2>Demo guide</h2><p class="lead">The Control Panel works on the real sources with the real engine: AMFI, CAMS, RBI and Taurus.</p>
+<div class="tw"><table><tr><th>Show</th><th>You do in the Control Panel</th><th>The engine</th><th>Result</th></tr>
+<tr><td>A normal run</td><td>Choose AMFI, Run the engine</td><td>Reads the API, checks the records, writes the output file</td><td><span class="tag d">Automatic</span></td></tr>
+<tr><td>A new field</td><td>Add a field, Save and run the engine</td><td>Writes it into the settings file and delivers the new column</td><td><span class="tag d">Automatic</span></td></tr>
+<tr><td>A changed column name</td><td>Change a field: type a wrong name, Save and run</td><td>Finds the right name, tests it, corrects the settings file</td><td><span class="tag d">Automatic</span></td></tr>
+<tr><td>A changed address</td><td>Website and rules: make the address wrong, Save and run</td><td>Asks Claude for the right address and tests it before use</td><td><span class="tag d">Automatic if sure</span></td></tr>
+<tr><td>A person decides</td><td>Switch off "Write a tested repair into the settings", repeat the changed name</td><td>Publishes the data, and the new setting waits for Approve or Reject</td><td><span class="tag p">Person</span></td></tr>
+<tr><td>Going back</td><td>Earlier versions, Go back to this version</td><td>Checks the old settings file and puts it back</td><td><span class="tag p">Person</span></td></tr>
+</table></div>
+<p class="note">Short on time? Show the first three rows. Afterwards remove the added field.</p></div></section>
 
 <section id="value"><div class="wrap"><h2>Business value</h2><p class="lead">We have no measured savings yet, so this proposal does not claim any. The pilot will measure them.</p>
 <div class="g g3"><div class="card"><h3>Fewer wrong values</h3><p>Doubtful data is held back before it reaches a client.</p></div><div class="card"><h3>Data on time</h3><p>Many changes are repaired in the same run.</p></div><div class="card"><h3>Faster new sources</h3><p>A settings file, tests and an approval replace a new program.</p></div></div>
 <h4>What we have measured</h4><div class="tw"><table><tr><th>Measurement</th><th>Result</th></tr>
 <tr><td>Single figures on 25 real finance pages, 97 checks, without AI</td><td>57 right, 31 handed on to the AI, 3 not found or held. None was taken from the wrong place. In 6 cases a minus sign was lost ("down 0.9%"). This fault is known and still open.</td></tr>
 <tr><td>Cost of the AI</td><td>Normal day: none. One repair: about $0.01 to $0.10. New source: about $0.20, measured once.</td></tr></table></div>
-<p class="note">The demo platform has a calculator for hours saved. Its inputs are assumptions and can be changed.</p></div></section>
+</div></section>
 
 <section id="road" class="alt"><div class="wrap"><h2>Roadmap</h2><p class="lead">Each phase starts only after an approval.</p><div class="g g4">
-<div class="card"><span class="tag d">Done</span><h3>1. Proof of concept</h3><ul><li>3 live sources</li><li>Repair, checks, log</li><li>Demo platform</li></ul></div>
+<div class="card"><span class="tag d">Done</span><h3>1. Proof of concept</h3><ul><li>4 sources</li><li>Repair, checks, log</li><li>Control panel</li></ul></div>
 <div class="card"><span class="tag p">For approval</span><h3>2. Pilot</h3><ul><li>10 to 15 sources</li><li>SQL Server, scheduler, alerts</li><li>Runs next to the present process</li></ul></div>
 <div class="card"><span class="tag f">After the pilot</span><h3>3. Controlled rollout</h3><ul><li>Source by source</li><li>Approval screen with roles</li><li>Old job kept as backup</li></ul></div>
 <div class="card"><span class="tag f">Later</span><h3>4. Expansion</h3><ul><li>More categories</li><li>More websites and APIs</li><li>Azure, Databricks</li></ul></div></div>
@@ -126,5 +121,5 @@ footer{padding:26px 0;border-top:1px solid var(--line);color:var(--soft);font-si
 <ol><li>Approve a pilot with 10 to 15 sources.</li><li>Name a business owner who chooses the sources and decides open cases.</li><li>Provide a server, a SQL Server login and an AI budget with a limit.</li><li>Ask Legal to check the terms of use of the chosen websites.</li></ol></div>
 <h4>First steps after approval</h4><div class="flow"><div><b>Choose</b>Sources and success measures</div><div><b>Connect</b>SQL Server, scheduler, alerts</div><div><b>Run in parallel</b>Compare with the present process</div><div class="ok"><b>Report</b>Measured results, decision on rollout</div></div>
 <p class="note">Link to the SIF scheme code proposal: the engine could deliver the scheme details (AMC, fund, sub-category, plan, option) from which the proposed code is built. This is proposed, not built.</p></div></section>
-<footer><div class="wrap">ICRA Analytics, IAL Engineering Team. Demo figures of SBI and AMFI are read live, all others are made up.</div></footer>
+<footer><div class="wrap">ICRA Analytics, IAL Engineering Team.</div></footer>
 </body></html>

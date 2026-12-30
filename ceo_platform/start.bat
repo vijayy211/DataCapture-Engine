@@ -1,5 +1,5 @@
 @echo off
-rem Opens the demo platform in the browser. First start: sets it up.
+rem Opens the control panel in the browser. First start: sets it up.
 cd /d "%~dp0"
 if not exist ".venv\Scripts\python.exe" (
     python -m venv .venv || goto :failed
