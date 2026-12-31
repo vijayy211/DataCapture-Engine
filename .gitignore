@@ -9,3 +9,14 @@ models/
 data/test_tmp/
 logs/*.log
 .pytest_cache/
+
+# Written by every run: new each time, so not a change to the project
+data/capture/
+data/config_history/
+data/drafts/
+data/figure_test/
+data/fix_log.jsonl
+data/last_good/
+data/memory/
+data/quarantine/
+demo_single_figure/result/
