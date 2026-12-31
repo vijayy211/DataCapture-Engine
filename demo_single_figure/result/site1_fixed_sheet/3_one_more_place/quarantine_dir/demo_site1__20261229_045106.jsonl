@@ -1,3 +1,0 @@
-{"_reason": "[MATCH_UNSURE] 'Repo Rate': found 3 time(s) on the page, 2 time(s) before. Options: Repo Rate = 6.00% under 'Current Policy Rates' (place 1); Repo Rate = 6.50% under 'Looking Back' (place 2); Repo Rate = 1.00% under 'Other Countries' (place 3). Not decided: LLM is off: set LLM_ENABLED=true and ANTHROPIC_API_KEY in .env. To decide yourself, put in the YAML match.under: { \"Repo Rate\": \"<heading>\" }", "_source": "demo_site1"}
-{"Name": "Bank Rate", "Value": "6.25%"}
-{"Name": "Cash Reserve Ratio", "Value": "3.00%"}

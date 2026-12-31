@@ -1,3 +1,0 @@
-{"_reason": "[MATCH_UNSURE] 'Cash Reserve Ratio': this name is gone; these new names look like it. Options: CRR = 3.00% under 'Reserve Ratios' (place 1). Not decided: LLM is off: set LLM_ENABLED=true and ANTHROPIC_API_KEY in .env. To decide yourself, put in the YAML match.aliases: { \"<new name>\": \"Cash Reserve Ratio\" }", "_source": "demo_site1"}
-{"Name": "Repo Rate", "Value": "6.00%"}
-{"Name": "Bank Rate", "Value": "6.25%"}

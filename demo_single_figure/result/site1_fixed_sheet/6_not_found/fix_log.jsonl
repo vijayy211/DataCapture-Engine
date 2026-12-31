@@ -1,2 +1,0 @@
-{"at": "2026-12-28T23:21:06+00:00", "source": "demo_site1", "event": "match_by_score", "notes": ["'Repo Rate' found in 2 places. Took number 1, as match.seen in the YAML says"]}
-{"at": "2026-12-28T23:21:06+00:00", "source": "demo_site1", "event": "held_for_ops", "issues": ["[MATCH_UNSURE] 'Repo Rate': found 1 time(s) on the page, 2 time(s) before. Options: Repo Rate = 6.50% under 'Looking Back' (place 1). Not decided: LLM is off: set LLM_ENABLED=true and ANTHROPIC_API_KEY in .env. To decide yourself, put in the YAML match.under: { \"Repo Rate\": \"<heading>\" }"]}
