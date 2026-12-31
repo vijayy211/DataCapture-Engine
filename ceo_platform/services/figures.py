@@ -16,6 +16,9 @@ from datacapture.parsers.sentence_parser import MAX_SENTENCE, mentions
 
 SCRIPT = Path(__file__).with_name("figure_test.py")
 LIMITS = {"meaning": MIN_TOPIC, "words": MAX_WORDS, "share": MAX_TURNED, "lead": MIN_LEAD}
+# match.period: what the page calls it -> the keyword
+DATES = {"Off: the order decides": "", "The latest": "latest", "The oldest": "oldest",
+         "The next one, in the future": "next"}
 AROUND = 4                      # lines shown above and below a place
 
 # Real pages, tried on 31 December 2026: (address, name, names that are not ours)

@@ -127,6 +127,8 @@ with st.expander("Rules of this website", icon=":material/tune:"):
     topic = b.number_input("Meaning needed", 30, 90, figures.LIMITS["meaning"], help="match.topic")
     read = c.number_input("Words around the figure", 20, 180, figures.LIMITS["words"],
                           help="match.words: so many are read for the meaning, the same number on both sides.")
+    date = st.selectbox("Several figures with a date each: which one is ours?", list(figures.DATES),
+                        help="match.period in the YAML, for text such as '6.27% in November, 6.09% in October'.")
     typed = st.text_area("Words of this website for the dictionary, for example  was: stood", key="fig_own",
                          max_chars=2000, height=90, help="match.turn_words. One line per meaning: a name from the "
                          "dictionary, or a new one, then the words with commas.")
@@ -147,9 +149,10 @@ if go:
     with st.spinner("The engine reads day 1, then day 2"):
         S.fig_result = figures.test({**form, "day1": lines, "day2": day2, "place": ours, "order": order,
                                      "confidence": int(limit), "claude": claude, "topic": int(topic),
-                                     "words": int(read), "turn_words": own})
+                                     "words": int(read), "turn_words": own,
+                                     "period": figures.DATES[date]})
         S.fig_runs = S.get("fig_runs", 0) + 1
-        S.fig_result |= {"asked": (day2, ours, rules, limit, order), "rules": rules, "order": order, "with_claude": claude}
+        S.fig_result |= {"asked": (day2, ours, rules, limit, order, date), "rules": rules, "order": order, "with_claude": claude}
 
 # ----------------------------------------------------------------- 4. the result
 r = S.get("fig_result")
@@ -160,7 +163,7 @@ if r is None:
 if "error" in r:
     ui.banner("bad", "The test did not run", r["error"])
     st.stop()
-if r["asked"] != (day2, ours, rules, limit, order):
+if r["asked"] != (day2, ours, rules, limit, order, date):
     st.caption("You changed something after this result. Run again.")
 
 second = r["second"]

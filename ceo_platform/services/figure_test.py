@@ -71,18 +71,22 @@ def open_page(form: dict) -> dict:
         "error": "The page has no text. Try 'Open with a browser'."}
 
 
-def measure(source, last, spot, around) -> dict:
+def measure(source, last, spot, around, right: dict, at: int) -> dict:
     """The same checks as mapping/places.py, with their numbers. A table row has no
     sentence: there only the score is used."""
     order = source.match.order_matters(spot.name)
     topic = source.match.topic_for(spot.name), source.match.words_for(spot.name)
-    out = {**asdict(spot), "text": bool(last.sentence and spot.sentence), "meaning": None,
+    wish = source.match.period_for(spot.name)
+    out = {**asdict(spot), "wish": wish, "dated": right.get(at) is not None, "chosen": right.get(at) == at,
+           "date_wrong": places.wrong_date(last, spot, wish, at in right and right[at] is None),
+           "text": bool(last.sentence and spot.sentence), "meaning": None,
            "score": places.score(last, spot, around, order),
            "parts": places._parts(last, spot, around, order),
            "same_kind": places._same_kind(last, spot),
            "jump": last.kind in places.STEADY and places.near(last.value, spot.value) is False,
            "topic_ok": not places.off_topic(last, spot, *topic),
-           "swap_ok": not places.swapped(last, spot, source.match)}
+           "our_turn": places.same_turn(last, spot), "traded": places.traded(last, spot) and right.get(at) is None,
+           "swap_ok": not places.swapped(last, spot, source.match, right.get(at) is not None)}
     if out["text"]:
         then, now = (places.topic_text(s, topic[1]) for s in (last, spot))
         if semantic.available():
@@ -120,7 +124,12 @@ def both_days(form: dict) -> dict:
         return {"error": "The engine did not accept day 1: " + "; ".join(first["issues"])}
     source = load_source(path)
     last = next(iter(places.load(KEY).values()))
-    today = [measure(source, last, s, around) for s, around in page_text.spots(form, form["day2"])]
+    found = page_text.spots(form, form["day2"])
+    right = places.by_date([s for s, _ in found], source.match.period_for(form["name"]))
+    if source.match.order_matters(form["name"]) and form["place"] <= len(found) and (
+            j := right.get(form["place"] - 1)) is not None:         # as in places.resolve
+        found[j] = places.replace(found[j][0], position=form["place"]), found[j][1]
+    today = [measure(source, last, s, around, right, i) for i, (s, around) in enumerate(found)]
     return {"first": first, "last": asdict(last), "today": today,
             "second": run(path, Page(form["day2"])),
             "limits": {"meaning": source.match.topic_for(form["name"]),

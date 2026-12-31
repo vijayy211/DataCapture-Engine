@@ -18,6 +18,7 @@ from ..mapping.alike import wrong_words
 from ..models import (CompareSpec, FetchSpec, FieldSpec, FieldType, FindSpec, HealSpec, MatchSpec,
                       NavStep, OutputSpec, ParseSpec, SentenceSpec, Source, SourceKind,
                       ValidationSpec)
+from ..parsers import periods
 from ..parsers.page_values import outside_row
 from ..parsers.sentence_parser import KINDS, MAX_LEN
 
@@ -157,6 +158,7 @@ def _match(raw: Any, kind: SourceKind, parse: ParseSpec,
                      order=_decision(raw, "order", where),
                      count=_decision(raw, "count", where) if "count" in raw else None,
                      count_by=count_by, turn_words=_turn_words(raw, where),
+                     period=_period(raw, where),
                      **{k: _percent(raw, k, *between, where) for k, between in _LIMITS.items()},
                      **maps)
     if wrong := wrong_words(spec.turn_words, [*spec.only, *spec.aliases]):
@@ -171,6 +173,27 @@ def _match(raw: Any, kind: SourceKind, parse: ParseSpec,
                     + (f" for '{one}'" if one else "") + ". With order: true the count must "
                     "stay the same, with order: false it does not matter. Leave count out")
     return spec
+
+
+def _period(raw: dict, where: str) -> dict[str, str]:
+    """{ enabled: true, keyword: latest }, or that for each name. Only what is enabled."""
+    given = raw.get("period") or {}
+    each = given if isinstance(given, dict) else {"": given}
+    if {"enabled", "keyword"} & set(each):
+        each = {"": each}
+    out = {}
+    for name, one in each.items():
+        if (not isinstance(one, dict) or not set(one) <= {"enabled", "keyword"}
+                or not isinstance(one.get("enabled"), bool)):
+            raise ConfigError(f"{where}: match.period must look like "
+                              "{ enabled: true, keyword: latest }, or that for each name")
+        keyword = str(one.get("keyword") or "latest").strip()
+        keyword = keyword.lower() if keyword.lower() in periods.KEYWORDS else keyword
+        if keyword not in periods.KEYWORDS and periods.parse(keyword) is None:
+            raise ConfigError(f"{where}: match.period.keyword must be {', '.join(periods.KEYWORDS)} "
+                              f"or a period with its year, 'November 2026', not '{keyword}'")
+        out[str(name)] = keyword if one["enabled"] else ""
+    return out
 
 
 # Above 180 words the meaning model would drop the end of the text.

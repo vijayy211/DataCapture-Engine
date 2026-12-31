@@ -57,6 +57,8 @@ match:
   # them and lower min_rows below to that number:
   # only: ["Policy Repo Rate", "Bank Rate", "CRR", "SLR"]
   # under:   { "Policy Repo Rate": "Policy Rates" }     force a heading by hand
+  # period:  { enabled: true, keyword: latest }         figures in sentences, each with a date:
+  #          latest | oldest | next | "November 2026". This page is a table, so it is not used
   # aliases: { "New name on site": "Policy Repo Rate" } filled in by the engine
 
 fields:

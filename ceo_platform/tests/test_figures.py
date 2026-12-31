@@ -115,6 +115,19 @@ def test_the_rules_of_a_website(lines):
     assert len(items[2]["lab"]["groups"]) == len(labs.words(None, None)["groups"]) + 1
 
 
+@pytest.mark.parametrize("order", [True, False])
+def test_the_date_of_a_figure(order):
+    day1 = ["# Prices", "The repo rate was 6.27% in November 2025, 6.09% in October 2025."]
+    day2 = ["# Prices", "The repo rate was 6.27% in November 2025, 6.40% in December 2025."]
+    given = form(day1=day1, day2=day2, place=1, claude=False, order=order)
+    assert figures.test(given)["second"]["values"] == ["6.27%"]          # nobody looked at the date
+    r = figures.test({**given, "period": "latest"})
+    assert r["second"]["values"] == ["6.40%"]
+    items = flow.stages(r, order=order)
+    assert [s["state"] for s in items if s["title"] != "AI agent"] == ["good"] * 6
+    assert "2025-12-01" in items[4]["html"]
+
+
 def test_the_examples_show_every_outcome():
     cases = {c["label"]: c for c in labs.words(None, None)["cases"]}
     seen = [(c["m"], c["n"], len(c["synonyms"]), c["swapped"]) for c in cases.values()]

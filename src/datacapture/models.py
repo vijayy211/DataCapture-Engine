@@ -227,6 +227,14 @@ class MatchSpec:
     # word for `was`; a name that is not there starts a meaning of its own.
     turn_words: dict[str, tuple[str, ...]] = field(default_factory=dict)
 
+    # Several figures with a date each, '6.27% in November, 6.09% in October': which one is
+    # ours. name -> latest | oldest | next | a period such as 'FY 2025-26'; '' = every
+    # name. Empty: switched off. See parsers/periods.py.
+    period: dict[str, str] = field(default_factory=dict)
+
+    def period_for(self, name: str) -> str:
+        return self.period.get(name, self.period.get("", ""))
+
     def order_matters(self, name: str) -> bool:
         return self.order if isinstance(self.order, bool) else self.order.get(name, True)
 

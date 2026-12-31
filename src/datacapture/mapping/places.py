@@ -13,11 +13,17 @@ Nothing is broken, so no repair would ever run. This decides, in this order:
         ours was the 2nd: today's 2nd is compared with it, and with nothing else
     match.order: false   places move about, the count does not matter
         what is remembered of ours is compared with every place of today, and the
-        highest score is ours, if no other place comes close
+        highest score is ours, if no other place comes close. Two figures in one
+        sentence read alike: there the order inside the sentence decides, ours was
+        the 1st of 2, so today's 1st of 2 is compared
     running text, with the meaning model: the text around it is about another topic
                                     -> ask Claude, whatever the words score
     running text: a word that carries the meaning was swapped for another
                                     -> ask Claude ('is 6%' became 'was 6%')
+    match.period: of several figures with a date the latest (oldest, next) is ours. The
+        dates do not say it, or ours is older than last time -> ask Claude
+    running text: ours has the word of the other figure in front of it now
+                                    -> ask Claude ('to 6% from 5%', 'from 5% to 6%')
     the score is below match.confidence, or it is not clear -> ask Claude. Always,
         for a single place too: it may be another one than last time
     name is gone                    -> ask Claude (repair/pick_row.py)
@@ -37,6 +43,7 @@ from typing import Any, Callable
 
 from .. import settings
 from ..models import MatchSpec, Source
+from ..parsers import periods
 from ..parsers.base import RawRow, normalise_key
 from . import semantic
 from .alike import MAX_TURNED, SKIP_WORDS, Turned, alike, numbers, overlap, steady, turned, words
@@ -66,6 +73,11 @@ class Spot:
     sentence: str = ""              # in running text; `neighbours` are then the
                                     # sentences before and after it
     before: int = -1                # how many of them stand before it; -1 = not known
+    nth: int = 0                    # 1st, 2nd... figure of this name in its sentence,
+    among: int = 0                  # of so many; 0 = no sentence, or not known
+    lead: str = ""                  # the word before the figure, see parsers/base.Place
+    leads: list[str] = field(default_factory=list)
+    period: str = ""                # the date of the figure, see parsers/periods.py
 
 
 @dataclass
@@ -219,8 +231,20 @@ def compare_words(last: Spot, spot: Spot, match: MatchSpec) -> Turned:
                   numbers(match.turn_words))
 
 
-def swapped(last: Spot | None, spot: Spot, match: MatchSpec) -> str:
-    """One small word hardly moves the score, and 'was' is not 'is'. Empty: no such
+def same_turn(last: Spot, spot: Spot) -> bool:
+    """Ours was the 1st of 2 figures in its sentence: in a sentence with 2 only the 1st can
+    be ours. With another number of figures nothing is known, all of them stay."""
+    return not last.nth or spot.among != last.among or spot.nth == last.nth
+
+
+def traded(last: Spot, spot: Spot) -> bool:
+    """'to 6% from 5%' became 'from 5% to 6%': the same words, and the 1st is now the old one."""
+    return bool(last.lead) and spot.lead != last.lead and spot.lead in last.leads
+
+
+def swapped(last: Spot | None, spot: Spot, match: MatchSpec, dated: bool = False) -> str:
+    """`dated`: match.period has chosen this figure, so its place in the sentence is free.
+    One small word hardly moves the score, and 'was' is not 'is'. Empty: no such
     swap, or no sentence to compare. The rule is in alike.turned."""
     if last is None or not last.sentence or not spot.sentence:
         return ""
@@ -230,8 +254,46 @@ def swapped(last: Spot | None, spot: Spot, match: MatchSpec) -> str:
         return (f"words that carry the meaning were swapped at place {spot.position}: "
                 f"{', '.join(lost)} -> {', '.join(came)} ({found.share:.2f}, at most "
                 f"{MAX_TURNED} is allowed)")
-    return (f"words that can change the meaning were added at place {spot.position}: "
-            f"{', '.join(found.added)}" if found.added else "")
+    if found.added:
+        return (f"words that can change the meaning were added at place {spot.position}: "
+                f"{', '.join(found.added)}")
+    return (f"the figures of the sentence changed places at place {spot.position}: ours stood "
+            f"behind '{last.lead}', this one stands behind '{spot.lead}'"
+            if not dated and traded(last, spot) else "")
+
+
+def by_date(spots: list[Spot], keyword: str) -> dict[int, int | None]:
+    """For figures that differ only in number and date: which of them has the right date.
+    The figures of one sentence; then of sentences with the same words under one heading, if
+    their dates say it. When they do not, the text around them decides, as without a date.
+    index -> index of the right one, None = the dates do not say. Single ones are left out."""
+    one: dict[tuple[str, str], list[int]] = defaultdict(list)
+    many: dict[tuple[str, str], list[int]] = defaultdict(list)
+    for i, spot in enumerate(spots):
+        if keyword and spot.sentence and spot.kind not in ("none", "blank"):
+            one[spot.heading, spot.sentence].append(i)
+            many[normalise_key(spot.heading), steady(spot.sentence)].append(i)
+    out: dict[int, int | None] = {}
+    for wide, ids in [*((False, x) for x in one.values()), *((True, x) for x in many.values())]:
+        given = {(spots[i].value, spots[i].period): i for i in reversed(ids)}   # printed twice
+        if len(given) < 2:
+            continue
+        ids_ = sorted(given.values())
+        found = periods.choose([periods.read(spots[i].period) for i in ids_], keyword)
+        if found is not None or not wide:
+            out |= dict.fromkeys(ids, None if found is None else ids_[found])
+    return out
+
+
+def wrong_date(last: Spot | None, spot: Spot, keyword: str, unclear: bool = False) -> str:
+    """match.period says no to this figure. Empty: fine, or switched off."""
+    if not keyword or not spot.sentence:
+        return ""
+    then = periods.read(last.period) if last else None
+    if unclear and (then or keyword not in periods.KEYWORDS):
+        return f"the dates in the text do not say which figure is ours ({keyword})"
+    why = periods.wrong(periods.read(spot.period), then, keyword)
+    return f"match.period is '{keyword}': {why}" if why else ""
 
 
 # --- memory -----------------------------------------------------------------
@@ -269,6 +331,7 @@ def _spots(source: Source, rows: list[RawRow]) -> list[Seen]:
     for i, row in enumerate(rows):
         tables[row.place.table].append(i)
     count: dict[str, int] = defaultdict(int)
+    inside: dict[tuple[str, int], list[Spot]] = defaultdict(list)       # one sentence
     out = []
     kinds = [kind_of(n, str(r.get(spec.value) or "")) for n, r in zip(names, rows)]
     figures = {normalise_key(n) for n, k in zip(names, kinds) if k not in ("blank", "text")}
@@ -286,13 +349,20 @@ def _spots(source: Source, rows: list[RawRow]) -> list[Seen]:
         count[normalise_key(names[i])] += 1
         value = str(row.get(spec.value) or "").strip()
         if row.place.sentence:
-            out.append((Spot(names[i], value, kind_of(names[i], value), row.place.heading,
+            told = inside[normalise_key(names[i]), row.place.table]
+            told.append(Spot(names[i], value, kind_of(names[i], value), row.place.heading,
                              list(row.place.around), count[normalise_key(names[i])],
-                             sentence=row.place.sentence, before=row.place.before), set()))
+                             sentence=row.place.sentence, before=row.place.before,
+                             nth=len(told) + 1, lead=row.place.lead,
+                             leads=list(row.place.leads), period=row.place.period))
+            out.append((told[-1], set()))
             continue
         out.append((Spot(names[i], value, kind_of(names[i], value), row.place.heading,
                          [names[j] for j in closest], count[normalise_key(names[i])]),
                     {normalise_key(names[j]) for j in others}))
+    for told in inside.values():
+        for spot in told:
+            spot.among = len(told)
     for spot, _ in out:
         spot.count = count[normalise_key(spot.name)]
     return out
@@ -367,6 +437,18 @@ def resolve(source: Source, rows: list[RawRow],
                                       f"{count} time(s) before")
             continue
 
+        # Figures with a date each: the right one stands for all of its sentence, also
+        # for the place number.
+        wish = source.match.period_for(name)
+        right = {ids[a]: b if b is None else ids[b] for a, b in
+                 by_date([spots[i][0] for i in ids], wish).items()} if not pinned else {}
+        unclear = {i for i, j in right.items() if j is None}
+        settled = {i: j for i, j in right.items() if j is not None}
+        if order and place and place <= len(ids) and (j := settled.get(ids[place - 1])) is not None:
+            spots[j] = replace(spots[j][0], position=place), spots[j][1]
+            if last:
+                points[j] = score(last, *spots[j], order)
+
         valued = [i for i in ids if spots[i][0].kind != "blank"] or ids
         if len(valued) == 1:
             ids = valued
@@ -381,6 +463,9 @@ def resolve(source: Source, rows: list[RawRow],
                       f"like ours: {_where(spot)} = {points[ids[0]]:.0f}, {limit} is needed")
                 continue
             if not pinned and (other := swapped(last, spot, source.match)):
+                doubt(name, last, ids, f"only one place has a value: {_where(spot)}; {other}")
+                continue
+            if not pinned and (other := wrong_date(last, spot, wish)):
                 doubt(name, last, ids, f"only one place has a value: {_where(spot)}; {other}")
                 continue
             if order and place and not changed and spot.count > 1 and not pinned and (
@@ -407,8 +492,10 @@ def resolve(source: Source, rows: list[RawRow],
             continue
 
         # New here, but the YAML says which one.
-        if place and last is None and not changed and ids[place - 1] in valued:
-            keep[ids[place - 1]] = name
+        if place and last is None and not changed and ids[place - 1] in valued and not (
+                wrong_date(None, spots[settled.get(ids[place - 1], ids[place - 1])][0], wish,
+                           ids[place - 1] in unclear)):
+            keep[settled.get(ids[place - 1], ids[place - 1])] = name
             out.notes.append(f"'{name}' found in {len(ids)} places. Took number {place}, "
                              "as match.seen in the YAML says")
             continue
@@ -416,17 +503,22 @@ def resolve(source: Source, rows: list[RawRow],
             doubt(name, last, ids, f"found in {len(ids)} places and there is no "
                                    "earlier place to compare with")
             continue
-        ranked = [i for i in ranked if i in valued]
+        ranked = every = [i for i in ranked if i in valued]
         why: list[str] = []
         if order:
             # Ours was the 2nd, so today's 2nd is the only one that is looked at.
             ours = ids[place - 1] if place <= len(ids) else None
+            ours = settled.get(ours, ours)
             if ours not in valued:
                 doubt(name, last, ranked, f"there is no value at place {place} any more")
                 continue
             table = f"{_where(spots[ours][0])} = {points[ours]:.0f}"
         else:
-            # What is remembered of ours, against every place of today.
+            # What is remembered of ours, against every place of today. Of several
+            # figures in one sentence only the one with the right date, or else the one in
+            # our turn, is looked at.
+            ranked = [i for i in ranked if (settled[i] == i if i in settled else
+                                            same_turn(last, spots[i][0]))] or ranked
             ours = ranked[0]
             table = ", ".join(f"{_where(spots[i][0])} = {points[i]:.0f}" for i in ranked)
             rival = next((i for i in ranked
@@ -436,7 +528,9 @@ def resolve(source: Source, rows: list[RawRow],
         winner = spots[ours][0]
         if other := off_topic(last, winner, *topic):
             why.append(other)
-        if other := swapped(last, winner, source.match):
+        if other := swapped(last, winner, source.match, ours in settled):
+            why.append(other)
+        if other := wrong_date(last, winner, wish, ours in unclear):
             why.append(other)
         if points[ours] < limit:
             why.insert(0, f"place {winner.position} no longer reads like last time, "
@@ -446,13 +540,15 @@ def resolve(source: Source, rows: list[RawRow],
         if last.kind in STEADY and near(last.value, winner.value) is False:
             why.append(f"it was {last.value} last time, a big jump")
         if why:
-            doubt(name, last, ranked, f"found in {len(ids)} places, scores: {table}; "
+            # Claude sees every place, also those the order or the date left out.
+            doubt(name, last, every, f"found in {len(ids)} places, scores: {table}; "
                   + "; ".join(why))
         else:
             keep[ours] = name
             out.notes.append(f"'{name}' found in {len(ids)} places, scores: {table}. "
                              f"Took {winner.value}, "
-                             + (f"still number {place}" if order else
+                             + (f"the {wish} one by its date, {winner.period}" if ours in settled else
+                                f"still number {place}" if order else
                                 f"number {winner.position}; the order does not matter here")
                              + f". {limit} is needed")
 

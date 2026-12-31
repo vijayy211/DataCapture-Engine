@@ -49,6 +49,9 @@ class Place:
     loose: bool = False         # and whether the value may belong to something else
     side: str = ""              # after | before: where the value stands to the name,
     words: int = 0              # with so many words between
+    lead: str = ""              # the word before the value: 'to' in 'from 6% to 5%',
+    leads: tuple[str, ...] = ()     # and before the other figures of the sentence
+    period: str = ""            # the date of the value, see periods.py
 
 
 class DictRow:

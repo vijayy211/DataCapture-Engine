@@ -42,6 +42,8 @@ def build_prompt(source: Source, doubts: list[Doubt]) -> str:
         "question": n, "name": d.name, "problem": d.why,
         "is_it_a_rename": d.renamed,
         "order_matters": bool(source.match and source.match.order_matters(d.name)),
+        **({"wanted_date": source.match.period_for(d.name)}
+           if source.match and source.match.period_for(d.name) else {}),
         "last_time": asdict(d.last) if d.last else "never published before",
         "options": [{"option": i, **asdict(o)} for i, o in enumerate(d.options, 1)],
     } for n, d in enumerate(doubts, 1)]
@@ -63,6 +65,9 @@ def build_prompt(source: Source, doubts: list[Doubt]) -> str:
         "something else the sentence also mentions.\n"
         "- A forecast, an example, a previous or a historical figure is never "
         "the right one.\n"
+        "- `wanted_date` is there when the source says which date is ours: the latest, "
+        "the oldest, the next, or a period. It counts more than the rule above. `period` is "
+        "the date the engine read for a figure, check it in the sentence.\n"
         "- A rename must mean exactly the same thing. Fixed and variable, repo "
         "and reverse repo, 91 day and 182 day are different items.\n"
         "- When `order_matters` is false the places move about on this page: ignore "

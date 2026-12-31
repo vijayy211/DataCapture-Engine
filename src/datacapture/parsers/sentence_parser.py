@@ -24,6 +24,7 @@ from lxml import etree
 from lxml import html as LH
 
 from ..models import ParseSpec, SentenceSpec
+from . import periods
 from .base import DictRow, Place, normalise_key
 
 ROOM = 5                        # `len` is so many times the distance at build time, unless
@@ -56,6 +57,7 @@ KINDS = {
 }
 _PATTERNS = {kind: re.compile(pattern, re.I) for kind, pattern in KINDS.items()}
 _YEAR = re.compile(r"(19|20)\d\d")
+_MONEY = {"rs", "inr", "rupees", "usd", "us"}
 _AFTER_MONTH = re.compile(_MONTH + r"\s*$", re.I)
 
 
@@ -170,7 +172,7 @@ def mentions(names: Iterable[str]) -> re.Pattern:
 def _values(text: str, kind: str, start: int, stop: int) -> list[re.Match]:
     found = [m for m in _PATTERNS[kind].finditer(text, start) if m.start() < stop]
     if kind == "number":            # '24' in 'Dec 24', '2026'
-        found = [m for m in found if not _YEAR.fullmatch(m.group())
+        found = [m for m in found if not _YEAR.fullmatch(m.group().rstrip(","))
                  and not _AFTER_MONTH.search(text[:m.start()])]
     return found
 
@@ -188,7 +190,13 @@ def distance(words: int, room: int = ROOM) -> int:
     return min(MAX_LEN, max(1, words) * room)
 
 
-Found = tuple[str, str, int]            # the figure, its side, the words between
+def _lead(text: str, start: int) -> str:
+    """The word before a figure, without a currency: 'to' for 'to Rs 3,075'."""
+    before = [w for w in re.findall(r"[^\W\d_]+", text[:start].lower()) if w not in _MONEY]
+    return before[-1] if before else ""
+
+
+Found = tuple[str, str, int, int]       # the figure, its side, the words between, where it is
 
 
 def _read(text: str, found: list[re.Match], n: int, target: str,
@@ -198,7 +206,7 @@ def _read(text: str, found: list[re.Match], n: int, target: str,
     stop = found[n + 1].start() if n + 1 < len(found) else len(text)
     if find is None or find.occurrence == "after":
         limit = stop if find else min(stop, name.end() + spec.after)
-        after = [(_figure(v), "after", _words(text[name.end():v.start()]))
+        after = [(_figure(v), "after", _words(text[name.end():v.start()]), v.start())
                  for v in _values(text, kind, name.end(), limit)]
         after = [v for v in after if not find or v[2] <= find.len]
         if after or find:
@@ -210,7 +218,8 @@ def _read(text: str, found: list[re.Match], n: int, target: str,
     ahead = [v for v in _values(text, kind, start, name.start())
              if v.end() <= name.start() and not _CLAUSE.search(text[v.end():name.start()])]
     # '20% is the policy rate', but also 'with inflation at 7% policy rate stayed'.
-    near = [(_figure(v), "before", _words(text[v.end():name.start()])) for v in ahead[-1:]]
+    near = [(_figure(v), "before", _words(text[v.end():name.start()]), v.start())
+            for v in ahead[-1:]]
     return [v for v in near if not find or v[2] <= find.len], True
 
 
@@ -236,10 +245,18 @@ def parse(content: bytes, spec: ParseSpec, name_group: str, value_group: str) ->
                           sentence=line.text[:MAX_SENTENCE], around=(*above, *below),
                           before=len(above), loose=loose)
             if wanted.mentions:
-                values = values or [("", "", 0)]
+                values = values or [("", "", 0, -1)]
+            spans = [v.span() for v in _values(line.text, wanted.kind_of(target), 0,
+                                               len(line.text))] if values else []
+            figures = [start for start, _ in spans]
+            dated = {start: str(p) for start, p in zip(figures, periods.of_figures(
+                line.text, spans)) if p} if wanted.kind_of(target) != "date" else {}
             rows += [DictRow({name_group: target, value_group: v},
-                             replace(place, side=side, words=words))
-                     for v, side, words in values]
+                             replace(place, side=side, words=words,
+                                     lead=_lead(line.text, start) if v else "",
+                                     period=dated.get(start, ""),
+                                     leads=tuple(_lead(line.text, f) for f in figures if f != start)))
+                     for v, side, words, start in values]
     return rows
 
 

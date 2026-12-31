@@ -233,10 +233,11 @@ def _what_if(source: Source, picked: places.Picked, rows: list[Any]) -> str:
     limit is chosen from numbers."""
     out = []
     for name, spot in picked.memory.items():
+        order = source.match.order_matters(name)
         others = [(o, near) for o, near in places._spots(source, rows)
                   if places.normalise_key(o.name) == places.normalise_key(name)
-                  and o.kind != "none" and o.position != spot.position]
-        order = source.match.order_matters(name)
+                  and o.kind != "none" and o.position != spot.position
+                  and (order or places.same_turn(spot, o))]
         around = {places.normalise_key(n) for n in spot.neighbours}
         text = " ".join([spot.sentence, *spot.neighbours]) if spot.sentence else ""
 
@@ -276,6 +277,12 @@ def _about_the_text(source: Source, picked: places.Picked, rows: list[Any]) -> l
             text += (". Meaning of the other places with a figure, compared with ours: "
                      + ", ".join(f"{o.value} = {100 * c:.0f}" for o, c in zip(others, close)))
         out.append(text)
+        own = [o for o, _ in places._spots(source, rows) if o.sentence == spot.sentence
+               and o.name == spot.name and o.period]
+        if not source.match.period_for(name) and len({o.period for o in own}) > 1:
+            out.append(f"'{name}': the figures of this sentence have a date each: "
+                       + ", ".join(f"{o.value} = {o.period}" for o in own)
+                       + ". match.period can say which one is ours, see the guide")
         plain = [w for w in dict.fromkeys(places.steady(places._prose(spot)).split())
                  if w not in dictionary and w not in SKIP_WORDS][:60]
         out.append(f"'{name}': words of this text that are not in the dictionary of "

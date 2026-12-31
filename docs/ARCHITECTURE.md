@@ -200,13 +200,15 @@ B.    order: must the place be the same?
       │
       ├─ true ──▶ is the number of places the same as last time?
       │           ├─ no ──▶ row picker agent
-      │           └─ yes ─▶ compare today's 2nd with last time's 2nd, nothing else
+      │           └─ yes ─▶ take today's 2nd, and let it pass every check: topic, swapped
+      │                     words, and the score against last time's 2nd
       │                     Is the score at or above confidence?
       │                     ├─ yes ─▶ TAKE IT
       │                     └─ no ──▶ row picker agent
       │
-      └─ false ─▶ the number does not matter
-                  compare last time's right answer with EVERY place of today
+      └─ false ─▶ the number on the page does not matter, the one in the sentence does
+                  compare last time's right answer with EVERY place of today; where a
+                  sentence has as many figures as ours had, only with the one in our turn
                   Is the highest score at or above confidence, and 20 ahead of
                   the next different value?
                   ├─ yes ─▶ TAKE IT
@@ -221,6 +223,46 @@ when there is nothing to compare with, and a heading that a person forced with `
 
 The value must also be of the same kind as before (percent, number, date). With several places a
 rate must not have jumped by more than a quarter (at least 1). Otherwise the AI is asked.
+
+### Two figures in one sentence
+
+"Inflation increased **to** 6.27% in November **from** 6.09% in October": both read alike, for they have the same words
+around them. So the engine remembers that ours was the 1st of 2 in its sentence. With `order: false` it looks for the
+sentence first, wherever it stands, takes the 1st of 2 in it, and then does every check. When the sentence has
+another number of figures than before, all of them compete, and that normally ends with Claude.
+
+The order alone can be wrong: "increased **from** 6.09% **to** 6.27%" has the same words, and the 1st is now the old figure.
+So the word directly before each figure is remembered too (currencies are left out). If ours now stands behind the word
+that stood before another figure last time, Claude is asked, also with `order: true`.
+Figures that change places without such a word ("6.27% in November, 6.09% in October") are not noticed by this.
+For them there is `match.period`:
+
+```
+match.period: { enabled: true, keyword: latest }        latest | oldest | next | "November 2026"
+
+1. every date in the sentence becomes a stretch of days          November -> 1 to 30 Nov 2026
+2. each figure gets its date: behind it or before it; commas, `from`, `and` show whose it is
+3. figures in one sentence, or in sentences that differ only in number and date: the wanted date is ours
+4. a figure has no date, two dates overlap, ours is older than last time, or in the future ──▶ row picker agent
+```
+
+It is off without the key. The place (`order`) still finds the sentence, and every other check comes after it. The code is
+`parsers/periods.py`, plain rules without AI. A month without a year takes the one that brings it within 3 months of
+another date in the sentence; without any year it is the last such month that has begun.
+
+Measured with `latest` on the same 22 pages: right and wrong sentences were taken exactly as often as without it. On the two
+pages with two months in one sentence (inflation, unemployment), "to Y in October, X in November" gave the old figure 2 of 2 times
+without it and the right one 2 of 2 times with it. The script is `data/_india/dated.py`.
+
+| Measured on 31 December 2026, 22 live Indian pages, without Claude | `order: true` | `order: false` before | `order: false` now |
+|---|---|---|---|
+| Right sentence, changed in harmless ways: taken (198) | 162 | 87 | 141 |
+| Another report added above or below: taken (44) | 4 | 24 | 38 |
+| Wrong sentence taken (196, without `in Nepal`) | 2 | 2 | 2 |
+| `to X from Y` became `from Y to X`: old figure taken (3) | 3, now 0 | 0 | 0 |
+
+Real older versions, `order: false`: on 25 websites (97 days) Claude was asked 25 times instead of 31, on the Indian
+pages (14 days) 3 times instead of 9. No wrong figure in both. The script is `data/_india/order.py`.
 
 ### The topic, first of all
 
@@ -286,8 +328,7 @@ number": otherwise `is` against `was ... ago` (1 and 2) would pass.
 Measured on 31 December 2026 on 22 live pages about Indian finance (GST, PPF, EPF, FD, toll, gold, silver, petrol,
 inflation, GDP, SENSEX, rupee, CRR), our sentence changed in up to 20 ways, without Claude. Of 196 wrong sentences 55
 were taken before the rule for added words and 2 after it; of 198 right ones 87 before and after. `in Nepal`
-is not in these numbers: 12 of 22 were taken. On 10 pages today's and last month's figure stand in one sentence, there Claude is
-always asked. The scripts are in `data/_india`.
+is not in these numbers. On 10 pages Claude was always asked then, mostly for two figures in one sentence; see above. The scripts are in `data/_india`.
 
 Before the dictionary had numbers: measured on 62 sentences written for the test, 28 right and 34 wrong, with two wordings of last time's sentence. The
 word score alone took 29 of the wrong ones, with this rule 11 to 21. Of the right ones 20 to 21 were taken without Claude.
@@ -325,6 +366,7 @@ under "Reserve Bank Decision":
 | `match.topic` | 30 to 90, or one per name; sentences only | 40 | the builder agent, for each site |
 | `match.words` | 20 to 180, or one per name; sentences only | 140 | the builder agent, for each site |
 | `match.turn_words` | words this site adds to the dictionary, `{ "was": ["stood"] }` | none | the builder agent, or a person |
+| `match.period` | `{ enabled: true, keyword: latest }`, or one per name; keyword latest, oldest, next or a period; sentences only | off | the builder agent, or a person |
 | `match.seen` | `"2 of 3"`: found 3 times, ours is the 2nd | `"1 of 1"` | the engine keeps it up to date |
 | `match.count_by` | `value` (only places with a figure count) or `keyword` | value | the builder agent |
 | `match.aliases` | new name on the site: our name | | the engine or a person |
@@ -574,7 +616,8 @@ Tests: `run.bat test`, no network needed. The names say what they guard, for exa
 - **A wrong number on the website itself**, in the right place, is published.
 - **Ours is gone and a look-alike stays.** With `order: false` a story in almost the same words can
   reach `confidence`. A higher value is safer.
-- **Two swapped places that read alike.** With `order: true` only our place is compared.
+- **Two swapped places that read alike.** With `order: true` only our place is compared. In one sentence it is
+  noticed by the word before the figure, `to` and `from`.
 - **Logins, captchas, PDF files and figures in pictures** are not supported.
 - **Data drawn as `<div>` boxes** is not a table to the engine; name the box in `parse.row_container`.
   In sentence mode, rows of 3 cells and values in separate `<div>`s are not found.

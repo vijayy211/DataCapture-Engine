@@ -255,3 +255,148 @@ def test_a_word_that_was_only_added(today, added):
     from datacapture.mapping.alike import turned
     found = turned("The rate is 6% for banks", today)
     assert not found.swapped and [w for w in found.added if w != "was"] == added
+
+
+def two_days(tmp_path, monkeypatch, day1, day2, order, period="", ask=None, right=0):
+    """(day 1, where a person says which option is right, day 2 without Claude)."""
+    from datetime import date
+
+    from datacapture.config.loader import parse_source
+    from datacapture.mapping import places
+    from datacapture.parsers import periods, sentence_parser
+    monkeypatch.setattr(settings, "MEMORY_DIR", tmp_path)
+    monkeypatch.setattr(places.semantic, "available", lambda: False)
+    monkeypatch.setattr(periods, "today", lambda: date(2026, 12, 31))
+    source = parse_source(f"""
+key: rise
+name: x
+kind: text
+fetch: {{ url: "https://a.test/" }}
+parse: {{ shape: single, sentences: {{ type: percent, find: {{ Inflation: {{ occurrence: after, len: 60 }} }} }} }}
+match: {{ name: label, value: value, only: [Inflation], order: {str(order).lower()}, confidence: 80
+          {", period: " + period if period else ""} }}
+fields:
+  - {{ target: Name, source: label, required: true }}
+  - {{ target: Value, source: value, required: true }}
+""", tmp_path / "rise.yaml")
+
+    def rows(lines):
+        page = "<html><body><h1>News</h1>" + "".join(f"<p>{x}</p>" for x in lines) + "</body></html>"
+        return sentence_parser.parse(page.encode(), source.parse, "label", "value")
+    first = places.resolve(source, rows(day1), lambda *_: [places.Answer(right)])
+    places.save("rise", first.memory)
+    return first, places.resolve(source, rows(day2), ask)
+
+
+PERU = "<h1>World</h1><p>Inflation was 4.1% in Peru.</p><h1>News</h1>"
+RISE = "Inflation in India increased to 6.27% in November from 6.09% in October."
+
+
+@pytest.mark.parametrize("order, today, taken", [
+    # the 1st of the two, wherever the sentence stands on the page
+    (False, ["Inflation in India increased to 6.40% in December from 6.27% in November."], "6.40%"),
+    (False, [PERU,
+             "Inflation in India increased to 6.40% in December from 6.27% in November."], "6.40%"),
+    (True, ["Inflation in India increased to 6.40% in December from 6.27% in November."], "6.40%"),
+    # with order: true the page must have as many places as before
+    (True, [PERU,
+            "Inflation in India increased to 6.40% in December from 6.27% in November."], None),
+    # the same words, but the 1st is the old one now
+    (False, ["Inflation in India increased from 6.27% in November to 6.40% in December."], None),
+    (True, ["Inflation in India increased from 6.27% in November to 6.40% in December."], None),
+    # every other check still comes after the order
+    (False, ["Inflation in India is not increased to 6.40% in December from 6.27% in November."], None),
+    # a third figure: nobody knows which one is ours
+    (False, ["Inflation in India increased to 6.40% in December from 6.27% in November and 6.1% in May."],
+     None)])
+def test_two_figures_in_one_sentence(tmp_path, monkeypatch, order, today, taken):
+    first, found = two_days(tmp_path, monkeypatch, [RISE], today, order)
+    assert (first.memory["Inflation"].nth, first.memory["Inflation"].among) == (1, 2)
+    assert [r.get("value") for r in found.rows] == ([taken] if taken else [])
+
+
+def test_a_memory_from_before_knows_no_turn():
+    from datacapture.mapping.places import Spot, same_turn, traded
+    old, new = Spot("a", "1%", "percent"), Spot("a", "2%", "percent", nth=2, among=2, lead="from")
+    assert same_turn(old, new) and not traded(old, new)
+
+
+LIST = "Inflation in India was 6.27% in November, 6.09% in October."
+LATEST = "{ enabled: true, keyword: latest }"
+
+
+@pytest.mark.parametrize("order", [True, False])
+@pytest.mark.parametrize("period, today, taken", [
+    ("", "Inflation in India was 6.27% in November, 6.40% in December.", "6.27%"),      # nobody notices
+    ("{ enabled: false, keyword: latest }",
+     "Inflation in India was 6.27% in November, 6.40% in December.", "6.27%"),
+    (LATEST, "Inflation in India was 6.40% in December, 6.27% in November.", "6.40%"),
+    (LATEST, "Inflation in India was 6.27% in November, 6.40% in December.", "6.40%"),
+    (LATEST, "Inflation in India was 6.27% in November, 6.40% in December, 6.09% in October.", "6.40%"),
+    ("{ Inflation: { enabled: true, keyword: latest } }",
+     "Inflation in India was 6.27% in November, 6.40% in December.", "6.40%"),
+    (LATEST, "Inflation in India was 6.40% in December, 6.5% in January 2027.", "6.40%"),   # a forecast
+    (LATEST, "Inflation in India was 6.40% in December, 6.27%.", None),             # one has no date
+    (LATEST, "Inflation in India was 5.9% in September, 6.09% in October.", None),  # older than last time
+    ("{ enabled: true, keyword: November 2026 }",
+     "Inflation in India was 6.40% in December, 6.27% in November.", "6.27%"),
+    ("{ enabled: true, keyword: November 2026 }",
+     "Inflation in India was 6.40% in December, 6.5% in January 2027.", None)])
+def test_the_date_says_which_figure_is_ours(tmp_path, monkeypatch, order, period, today, taken):
+    if order and today.count("%") == 3:
+        taken = None                            # a figure more: the place is not certain
+    first, found = two_days(tmp_path, monkeypatch, [LIST], [today], order, period)
+    assert first.rows[0].get("value") == "6.27%"
+    assert [r.get("value") for r in found.rows] == ([taken] if taken else [])
+    assert not taken or not order or found.seen == {"Inflation": "1 of 2"}      # the place in the YAML does not move with the date
+
+
+def test_the_oldest_and_a_page_with_a_sentence_per_month(tmp_path, monkeypatch):
+    say = "Inflation in India was {} in {}.".format
+    _, found = two_days(tmp_path, monkeypatch, [say("6.27%", "November")],
+                        [say("6.27%", "November"), say("6.40%", "December")], False, LATEST)
+    assert [r.get("value") for r in found.rows] == ["6.40%"]
+    _, found = two_days(tmp_path, monkeypatch, [LIST],
+                        ["Inflation in India was 6.09% in October, 6.27% in November."], False,
+                        "{ enabled: true, keyword: oldest }", right=1)
+    assert [r.get("value") for r in found.rows] == ["6.09%"]
+
+
+def test_claude_sees_every_figure_of_the_sentence(tmp_path, monkeypatch):
+    seen = []
+    two_days(tmp_path, monkeypatch, [RISE],
+             ["Inflation in India increased from 6.27% in November to 6.40% in December."], False,
+             ask=lambda _, doubts: seen.extend(doubts) or ["no"])
+    assert [o.value for o in seen[0].options] == ["6.27%", "6.40%"]
+
+
+@pytest.mark.parametrize("text, dates", [
+    ("6.27% in November, 6.09% in October", ["2026-11", "2026-10"]),
+    ("in October 6.09%, in November 6.27%", ["2026-10", "2026-11"]),
+    ("6.27% (Nov-26) vs 6.09% (Oct 2026)", ["2026-11", "2026-10"]),
+    ("In 2026 it rose to 6.27% in November from 6.09% in October", ["2026-11", "2026-10"]),
+    ("8.25% for FY 2024-25 and 8.15% for FY24", ["2024-04", "2023-04"]),
+    ("8% in Q3 FY27, 7.8% in Q2 2026", ["2026-10", "2026-04"]),
+    ("7.9% in the third quarter of 2026, 7.1% for July 2025 to September 2025", ["2026-07", "2025-07"]),
+    ("5.5% on 05/12/2026, 5.75% on August 6, 2026", ["2026-12", "2026-08"]),
+    ("5% in December 2024 from 4.8% in November", ["2024-12", "2024-11"]),
+    ("6.27% in November, up from 6.09% a year ago", ["2026-11", "earlier"]),
+    ("prices may rise 6% and march on by 5%", [None, None]),
+    ("6.27% and 6.09% in October", [None, "2026-10"])])
+def test_the_date_of_a_figure(monkeypatch, text, dates):
+    import re
+    from datetime import date
+
+    from datacapture.parsers import periods
+    monkeypatch.setattr(periods, "today", lambda: date(2026, 12, 31))
+    found = periods.of_figures(text, [m.span() for m in re.finditer(r"\d[\d.]*%", text)])
+    assert [str(p)[:7] if p else None for p in found] == dates
+    assert all(p is None or periods.read(str(p)) == p for p in found)
+
+
+@pytest.mark.parametrize("period", ["latest", "{ enabled: true, keyword: newest }", "{ keyword: latest }",
+                                    "{ enabled: true, keyword: November }", "{ on: true }"])
+def test_a_period_that_cannot_be_used(tmp_path, monkeypatch, period):
+    from datacapture.config.loader import ConfigError
+    with pytest.raises(ConfigError, match="match.period"):
+        two_days(tmp_path, monkeypatch, [LIST], [LIST], False, period)

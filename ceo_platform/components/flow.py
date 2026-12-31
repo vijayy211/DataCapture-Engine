@@ -33,11 +33,17 @@ def _formula(text: str) -> str:
     return f"<div class='formula'>{e(text)}</div>"
 
 
+def _ours(r: dict[str, Any]) -> list[dict[str, Any]]:
+    return [p for p in r["today"] if (p["chosen"] if p["dated"] else p["our_turn"])] or r["today"]
+
+
 def _winner(r: dict[str, Any], order: bool) -> dict[str, Any] | None:
-    """The place the engine looks at: the same number as before, or the best score."""
+    """The place the engine looks at: the same number as before, or the best score. Of several
+    figures in one sentence only the one with our number."""
     if order:
-        return next((p for p in r["today"] if p["position"] == r["last"]["position"]), None)
-    return max(r["today"], key=lambda p: p["score"], default=None)
+        there = [p for p in r["today"] if p["position"] == r["last"]["position"]]
+        return next((p for p in there if p["chosen"]), there[0] if there else None)
+    return max(_ours(r), key=lambda p: p["score"], default=None)
 
 
 def _last_rules(r: dict, best: dict, order: bool, lead: int) -> list[tuple[bool, str]]:
@@ -47,13 +53,20 @@ def _last_rules(r: dict, best: dict, order: bool, lead: int) -> list[tuple[bool,
         same = len(r["today"]) == r["last"]["count"]
         out.append((same, f"The name is on the page as often as before: {r['last']['count']} on day 1, "
                           f"{len(r['today'])} on day 2"))
-    elif rival := max((p for p in r["today"] if p["value"] != best["value"]),
+    elif rival := max((p for p in _ours(r) if p["value"] != best["value"]),
                       key=lambda p: p["score"], default=None):
         ahead = best["score"] - rival["score"]
         out.append((ahead >= lead, f"{ahead:.0f} points ahead of the next different figure "
                                    f"({rival['value']} with {rival['score']:.0f}); {lead} are needed"))
     else:
         out.append((True, "No other figure competes with it"))
+    if best["date_wrong"]:
+        out.append((False, "The date: " + best["date_wrong"]))
+    elif best["dated"]:
+        out.append((True, f"Several figures have a date. Wanted: {best['wish']}. This one is of {best['period']}"))
+    elif not order and best["among"] > 1 and best["among"] == r["last"]["among"]:
+        out.append((True, f"The sentence has {best['among']} figures. Ours was number {r['last']['nth']} in it, "
+                          f"so number {best['nth']} is taken"))
     out.append((best["same_kind"], f"Still the same kind of value ({r['last']['kind']})"))
     if many:
         out.append((not best["jump"], f"No big jump: {r['last']['value']} before, {best['value']} now"))
@@ -110,7 +123,8 @@ def stages(r: dict[str, Any] | None = None, order: bool = False, limit: int = 80
     # 3. turned words
     text = _p("One small word can turn a sentence round and hardly change a score. Both sentences become sets of "
               "words. The words that differ are looked up in a dictionary, where words of the same meaning share a "
-              "number. If a word is gone and another meaning came in its place, or a new one was added, the figure is in doubt.")
+              "number. If a word is gone and another meaning came in its place, or a new one was added, the figure is in doubt. So it is when two figures of a "
+              "sentence change places: 'to 6% from 5%', 'from 5% to 6%'.")
     state, chip = "skip", "No place to check"
     if best and not best["text"]:
         chip = "Table row"
@@ -120,7 +134,10 @@ def stages(r: dict[str, Any] | None = None, order: bool = False, limit: int = 80
         state = verdict(best["swap_ok"])
         lost, came = labs.counted(found)
         chip = ("None" if best["swap_ok"] else f"{lost[0]} → {came[0]}" if found["swapped"]
-                else f"+ {found['added'][0]}")
+                else f"+ {found['added'][0]}" if found["added"] else f"{r['last']['lead']} → {best['lead']}")
+        if best["traded"]:
+            text += _p(f"The figures changed places: ours stood behind '{r['last']['lead']}', this one stands "
+                       f"behind '{best['lead']}'.")
     add("swap", "Turned words?", "is → was", state, chip, text, labs.words(r, best, own))
 
     # 4. word match
@@ -147,6 +164,8 @@ def stages(r: dict[str, Any] | None = None, order: bool = False, limit: int = 80
         text += ("<ul class='rules'>" + "".join(f"<li>{e(t)}</li>" for t in (
             f"{need['lead']} points ahead of the next different figure, or, when the layout is fixed, the same "
             "place and the same number of places as before",
+            "several figures with a date each, '6.27% in November, 6.09% in October': the latest one, when "
+            "match.period says so",
             "still the same kind of value: a percentage stays a percentage",
             "no big jump when several places have a figure")) + "</ul>")
     fine = all(ok for ok, _ in rules)

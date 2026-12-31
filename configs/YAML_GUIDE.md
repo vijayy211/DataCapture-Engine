@@ -166,6 +166,7 @@ match:
   topic: 40                       # sentences only: how close in meaning the text must stay, 30 to 90
   words: 140                      # sentences only: words around the figure that are read for it, 20 to 180
   turn_words: { "was": ["stood"] }    # sentences only: words of this site for the dictionary
+  # period: { enabled: true, keyword: latest }   sentences with a date per figure, see below
   count_by: value                 # value: count only places with a figure (default)
                                   # keyword: count every place where the name stands
   # under: { "Policy Repo Rate": "Policy Rates" }   forces a heading; for people only
@@ -186,7 +187,8 @@ changes, Claude is asked instead of taking the wrong row.
 | Claude is asked when | the count differs, or the score is below `confidence` | the score is below `confidence`, or two places fit almost equally well |
 
 With `false` the surroundings are the only guide, so use it only when ours has a heading or
-a sentence of its own. Without the key it is `true`. Leave out `count`: it follows `order`.
+a sentence of its own. Several figures in that one sentence are fine, "to 6.27% from 6.09%": the engine remembers that ours
+was the 1st of 2 in it. But when ANOTHER sentence of the page says almost the same, choose `true`. Without the key it is `true`. Leave out `count`: it follows `order`.
 
 **`confidence`: estimate it for this page, for the same names.** The score, 0 to 100, says how
 much a place reads like last time: heading, the text or rows around it, the name. Numbers, dates
@@ -258,13 +260,36 @@ planned, denied or not exact, and add the words that are missing:
 | `opening` | opening |
 | `closing` | closing |
 
+**`period`: only when a sentence gives several figures with a date each.** "6.27% in November, 6.09% in
+October": without it ours is the 1st of 2, and nobody notices when the two change places. With it the date decides.
+
+```yaml
+  period: { enabled: true, keyword: latest }
+  period: { "Inflation": { enabled: true, keyword: latest } }     # or one per name
+  # period: { enabled: true, keyword: latest }                    # not needed now: leave it as a comment
+```
+
+| `keyword` | Ours is |
+|---|---|
+| `latest` | the newest date that is not in the future; also never older than last time |
+| `oldest` | the first one, such as the start of a series |
+| `next` | the first date in the future: "7.1% from 1 April 2027" |
+| `"November 2026"`, `"FY 2025-26"`, `"Q3 2026"`, `"2026"` | the figure of that period, and no other. It never moves on by itself |
+
+- Dates it reads: November, Nov-26, November 2026, 5 December 2026, December 5, 05/12/2026 (day first), 2026-12-05, 2026,
+  Q3 2026, Q3 FY27, FY 2025-26, FY26 (April to March), last month, a year ago.
+- A month without a year gets it from the other dates of the sentence, else it is the last such month.
+- When the dates do not say it (one figure without a date, "2026" beside "November 2026") Claude is asked.
+- `order` still finds the sentence. Every other check stays. Not for tables.
+- Not needed? Leave the line in the file as a comment, so that the next person knows it is there.
+
 **`count_by`: leave it at `value`.** "The repo rate is important" gives no figure and is not
 counted. `keyword` counts it too; use it only when the form asks for it.
 
 **`llm_dependency: high`**, at the top level, only when the form says so. Claude then reads the
 5 lines above and below each name on every run. It needs `shape: single` and `match.only`; put
 other wordings into `match.aliases` as `{ "CRR": "Cash Reserve Ratio" }`. Leave out `sentences`,
-`row_pattern`, `order`, `confidence`, `topic`, `words`, `turn_words` and `seen`: none of them is used. The default is `low`.
+`row_pattern`, `order`, `confidence`, `topic`, `words`, `turn_words`, `period` and `seen`: none of them is used. The default is `low`.
 
 ## 6. fields: our columns
 
