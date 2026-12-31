@@ -14,6 +14,7 @@ from typing import Any
 import yaml
 
 from .. import settings
+from ..mapping.alike import wrong_words
 from ..models import (CompareSpec, FetchSpec, FieldSpec, FieldType, FindSpec, HealSpec, MatchSpec,
                       NavStep, OutputSpec, ParseSpec, SentenceSpec, Source, SourceKind,
                       ValidationSpec)
@@ -155,7 +156,11 @@ def _match(raw: Any, kind: SourceKind, parse: ParseSpec,
     spec = MatchSpec(name=name, value=value, only=_as_tuple(raw.get("only")),
                      order=_decision(raw, "order", where),
                      count=_decision(raw, "count", where) if "count" in raw else None,
-                     confidence=_confidence(raw, where), count_by=count_by, **maps)
+                     count_by=count_by, turn_words=_turn_words(raw, where),
+                     **{k: _percent(raw, k, *between, where) for k, between in _LIMITS.items()},
+                     **maps)
+    if wrong := wrong_words(spec.turn_words, [*spec.only, *spec.aliases]):
+        raise ConfigError(f"{where}: match.turn_words: {'; '.join(wrong)}")
     if spec.count is not None:
         given = [d for d in (spec.order, spec.count) if isinstance(d, dict)]
         for one in {*spec.only, *(n for d in given for n in d)} or {""}:
@@ -168,13 +173,25 @@ def _match(raw: Any, kind: SourceKind, parse: ParseSpec,
     return spec
 
 
-def _confidence(raw: dict, where: str) -> int | dict[str, int]:
-    """A whole number from 50 to 100, or one per name."""
-    given = raw.get("confidence", MatchSpec.confidence)
+# Above 180 words the meaning model would drop the end of the text.
+_LIMITS = {"confidence": (50, 100), "topic": (30, 90), "words": (20, 180)}
+
+
+def _turn_words(raw: dict, where: str) -> dict[str, tuple[str, ...]]:
+    given = raw.get("turn_words") or {}
+    if not isinstance(given, dict) or not all(isinstance(v, list) for v in given.values()):
+        raise ConfigError(f"{where}: match.turn_words must look like "
+                          '{ "was": ["stood", "hovered"] }')
+    return {str(k): tuple(str(w) for w in v) for k, v in given.items()}
+
+
+def _percent(raw: dict, key: str, low: int, high: int, where: str) -> int | dict[str, int]:
+    """A whole number between the two, or one per name."""
+    given = raw.get(key, getattr(MatchSpec, key))
     for one in given.values() if isinstance(given, dict) else [given]:
-        if isinstance(one, bool) or not isinstance(one, int) or not 50 <= one <= 100:
-            raise ConfigError(f"{where}: match.confidence must be a whole number from 50 to "
-                              f"100, or that for each name, not '{one}'")
+        if isinstance(one, bool) or not isinstance(one, int) or not low <= one <= high:
+            raise ConfigError(f"{where}: match.{key} must be a whole number from {low} to "
+                              f"{high}, or that for each name, not '{one}'")
     return {str(k): v for k, v in given.items()} if isinstance(given, dict) else given
 
 

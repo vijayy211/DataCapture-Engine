@@ -1,0 +1,112 @@
+R|pb_gst|right|only the figure|0%|0%|
+R|pb_gst|right|according to|0%|0%|
+R|pb_gst|right|effective from|0%|0%|
+R|pb_gst|right|highest|0%|0%|
+R|pb_gst|right|customers|0%|0%|
+R|pb_gst|right|today|None|None|place 2 no longer reads like last time, 80 is needed. Options: GST = 0% under \'GST on Health Insurance: FAQs\' (place 2); GST = 0% under \'GST on Hea
+R|pb_gst|right|after a review|0%|0%|
+R|pb_gst|right|unchanged from previous|None|None|place 2 no longerwords that can change the meaning were added at place 2: previous. Options: GST = 0% under \'GST on Health Insurance: FAQs\' (place 2
+R|pb_gst|right|currently|0%|0%|
+R|pb_gst|wrong|one year ago|0%|None|words that can change the meaning were added at place 2: ago. Options: GST = 0% under \'GST on Health Insurance: FAQs\' (place 2); GST = 0% under \'GS
+R|pb_gst|wrong|not|0%|None|words that can change the meaning were added at place 2: not. Options: GST = 0% under \'GST on Health Insurance: FAQs\' (place 2); GST = 0% under \'GS
+R|pb_gst|wrong|as it was last year|None|None|place 2 no longerwords that can change the meaning were added at place 2: was, last. Options: GST = 0% under \'GST on Health Insurance: FAQs\' (place 
+R|pb_gst|wrong|until last month|None|None|place 2 no longerwords that can change the meaning were added at place 2: until, last. Options: GST = 0% under \'GST on Health Insurance: FAQs\' (plac
+R|pb_gst|wrong|Earlier,|0%|None|words that can change the meaning were added at place 2: earlier. Options: GST = 0% under \'GST on Health Insurance: FAQs\' (place 2); GST = 0% under 
+R|pb_gst|wrong|is -> was|None|None|words that carry the meaning were swapped at place 2: is -> was (1.00, at most 0.2 is allowed). Options: GST = 0% under \'GST on Health Insurance: FAQ
+R|pb_gst|wrong|is -> could be|None|None|words that carry the meaning were swapped at place 2: is -> could, be (1.00, at most 0.2 is allowed). Options: GST = 0% under \'GST on Health Insuranc
+R|pb_gst|wrong|expected|None|None|place 2 no longerwords that can change the meaning were added at place 2: expected, next. Options: GST = 0% under \'GST on Health Insurance: FAQs\' (p
+R|pb_gst|wrong|if approved|0%|None|words that can change the meaning were added at place 2: if. Options: GST = 0% under \'GST on Health Insurance: FAQs\' (place 2); GST = 0% under \'GST
+R|pb_gst|wrong|example|None|None|place 2 no longerwords that can change the meaning were added at place 2: example. Options: GST = 0% under \'GST on Health Insurance: FAQs\' (place 2)
+R|pb_gst|wrong|in Nepal|0%|0%|
+R|bf_repo|right|only the figure|None|None|two places read almost alike. Options: repo rate = 6.10% under \'What is the current repo rate?\' (place 3); repo rate = 5.25% under \'What is the cur
+R|bf_repo|right|according to|None|None|two places read almost alike. Options: repo rate = 6.10% under \'What is the current repo rate?\' (place 3); repo rate = 5.25% under \'What is the cur
+R|bf_repo|right|effective from|None|None|two places read almost alike. Options: repo rate = 6.10% under \'What is the current repo rate?\' (place 3); repo rate = 5.25% under \'What is the cur
+R|bf_repo|right|highest|None|None|two places read almost alike. Options: repo rate = 6.10% under \'What is the current repo rate?\' (place 3); repo rate = 5.25% under \'What is the cur
+R|bf_repo|right|customers|None|None|two places read almost alike. Options: repo rate = 6.10% under \'What is the current repo rate?\' (place 3); repo rate = 5.25% under \'What is the cur
+R|bf_repo|right|today|None|None|place 3 no longertwo places read almost alike. Options: repo rate = 6.10% under \'What is the current repo rate?\' (place 3); repo rate = 5.25% under 
+R|bf_repo|right|after a review|None|None|two places read almost alike. Options: repo rate = 6.10% under \'What is the current repo rate?\' (place 3); repo rate = 5.25% under \'What is the cur
+R|bf_repo|right|unchanged from previous|None|None|place 3 no longertwo placeswords that can change the meaning were added at place 3: previous. Options: repo rate = 6.10% under \'What is the current r
+R|bf_repo|right|currently|None|None|two places read almost alike. Options: repo rate = 6.10% under \'What is the current repo rate?\' (place 3); repo rate = 5.25% under \'What is the cur
+R|bf_repo|wrong|one year ago|None|None|two placeswords that can change the meaning were added at place 3: ago. Options: repo rate = 6.10% under \'What is the current repo rate?\' (place 3);
+R|bf_repo|wrong|not|None|None|two placeswords that can change the meaning were added at place 3: not. Options: repo rate = 6.10% under \'What is the current repo rate?\' (place 3);
+R|bf_repo|wrong|as it was last year|None|None|place 3 no longertwo placeswords that can change the meaning were added at place 3: was, last. Options: repo rate = 6.10% under \'What is the current 
+R|bf_repo|wrong|until last month|None|None|place 3 no longertwo placeswords that can change the meaning were added at place 3: until, last. Options: repo rate = 6.10% under \'What is the curren
+R|bf_repo|wrong|Earlier,|None|None|two placeswords that can change the meaning were added at place 3: earlier. Options: repo rate = 6.10% under \'What is the current repo rate?\' (place
+R|bf_repo|wrong|is -> was|None|None|two placeswords that carry the meaning were swapped at place 3: is -> was (1.00, at most 0.2 is allowed). Options: repo rate = 6.10% under \'What is t
+R|bf_repo|wrong|is -> could be|None|None|two placeswords that carry the meaning were swapped at place 3: is -> could, be (1.00, at most 0.2 is allowed). Options: repo rate = 6.10% under \'Wha
+R|bf_repo|wrong|expected|None|None|place 3 no longertwo placeswords that can change the meaning were added at place 3: expected, next. Options: repo rate = 6.10% under \'What is the cur
+R|bf_repo|wrong|if approved|None|None|two placeswords that can change the meaning were added at place 3: if. Options: repo rate = 6.10% under \'What is the current repo rate?\' (place 3); 
+R|bf_repo|wrong|example|None|None|place 3 no longertwo placeswords that can change the meaning were added at place 3: example. Options: repo rate = 6.10% under \'What is the current re
+R|bf_repo|wrong|in Nepal|None|None|two places read almost alike. Options: repo rate = 6.10% under \'What is the current repo rate?\' (place 3); repo rate = 5.25% under \'What is the cur
+R|bf_gst|right|only the figure|18.1%|18.1%|
+R|bf_gst|right|according to|18.1%|18.1%|
+R|bf_gst|right|effective from|18.1%|18.1%|
+R|bf_gst|right|highest|18.1%|18.1%|
+R|bf_gst|right|customers|18.1%|18.1%|
+R|bf_gst|right|today|None|None|place 6 no longertwo places read almost alike. Options: GST = 18.1% under \'In Summary\' (place 6); GST = 18% under \'In Summary\' (place 9); GST = 9%
+R|bf_gst|right|after a review|18.1%|18.1%|
+R|bf_gst|right|unchanged from previous|None|None|place 6 no longertwo placeswords that can change the meaning were added at place 6: previous. Options: GST = 18.1% under \'In Summary\' (place 6); GST
+R|bf_gst|right|currently|18.1%|18.1%|
+R|bf_gst|wrong|one year ago|18.1%|None|words that can change the meaning were added at place 6: ago. Options: GST = 18.1% under \'In Summary\' (place 6); GST = 18% under \'In Summary\' (pla
+R|bf_gst|wrong|not|18.1%|None|words that can change the meaning were added at place 6: not. Options: GST = 18.1% under \'In Summary\' (place 6); GST = 18% under \'In Summary\' (pla
+R|bf_gst|wrong|as it was last year|None|None|place 6 no longertwo placeswords that can change the meaning were added at place 6: was, last. Options: GST = 18.1% under \'In Summary\' (place 6); GS
+R|bf_gst|wrong|until last month|None|None|place 6 no longertwo placeswords that can change the meaning were added at place 6: until, last. Options: GST = 18.1% under \'In Summary\' (place 6); 
+R|bf_gst|wrong|Earlier,|18.1%|None|words that can change the meaning were added at place 6: earlier. Options: GST = 18.1% under \'In Summary\' (place 6); GST = 18% under \'In Summary\' 
+R|bf_gst|wrong|is -> was|None|None|words that carry the meaning were swapped at place 6: is -> was (1.00, at most 0.2 is allowed). Options: GST = 18.1% under \'In Summary\' (place 6); G
+R|bf_gst|wrong|is -> could be|None|None|words that carry the meaning were swapped at place 6: is -> could, be (1.00, at most 0.2 is allowed). Options: GST = 18.1% under \'In Summary\' (place
+R|bf_gst|wrong|expected|None|None|place 6 no longertwo placeswords that can change the meaning were added at place 6: expected, next. Options: GST = 18.1% under \'In Summary\' (place 6
+R|bf_gst|wrong|if approved|18.1%|None|words that can change the meaning were added at place 6: if. Options: GST = 18.1% under \'In Summary\' (place 6); GST = 18% under \'In Summary\' (plac
+R|bf_gst|wrong|example|None|None|place 6 no longertwo placeswords that can change the meaning were added at place 6: example. Options: GST = 18.1% under \'In Summary\' (place 6); GST 
+R|bf_gst|wrong|in Nepal|18.1%|18.1%|
+R|te_infl|right|only the figure|None|None|two places read almost alike. Options: inflation rate = 6.27% under \'India Inflation Rate\' (place 4); inflation rate = 6.09% under \'India Inflation
+R|te_infl|right|according to|None|None|two places read almost alike. Options: inflation rate = 6.27% under \'India Inflation Rate\' (place 4); inflation rate = 6.09% under \'India Inflation
+R|te_infl|right|effective from|None|None|two places read almost alike. Options: inflation rate = 6.27% under \'India Inflation Rate\' (place 4); inflation rate = 6.09% under \'India Inflation
+R|te_infl|right|highest|None|None|two places read almost alike. Options: inflation rate = 6.27% under \'India Inflation Rate\' (place 4); inflation rate = 6.09% under \'India Inflation
+R|te_infl|right|customers|None|None|two places read almost alike. Options: inflation rate = 6.27% under \'India Inflation Rate\' (place 4); inflation rate = 6.09% under \'India Inflation
+R|te_infl|right|today|None|None|place 4 no longertwo places read almost alike. Options: inflation rate = 6.27% under \'India Inflation Rate\' (place 4); inflation rate = 6.09% under 
+R|te_infl|right|after a review|None|None|two places read almost alike. Options: inflation rate = 6.27% under \'India Inflation Rate\' (place 4); inflation rate = 6.09% under \'India Inflation
+R|te_infl|right|unchanged from previous|None|None|two placeswords that can change the meaning were added at place 4: previous. Options: inflation rate = 6.27% under \'India Inflation Rate\' (place 4);
+R|te_infl|right|currently|None|None|two places read almost alike. Options: inflation rate = 6.27% under \'India Inflation Rate\' (place 4); inflation rate = 6.09% under \'India Inflation
+R|te_infl|wrong|one year ago|None|None|two placeswords that can change the meaning were added at place 4: ago. Options: inflation rate = 6.27% under \'India Inflation Rate\' (place 4); infl
+R|te_infl|wrong|as it was last year|None|None|place 4 no longertwo placeswords that can change the meaning were added at place 4: was, last. Options: inflation rate = 6.27% under \'India Inflation
+R|te_infl|wrong|until last month|None|None|place 4 no longertwo placeswords that can change the meaning were added at place 4: until, last. Options: inflation rate = 6.27% under \'India Inflati
+R|te_infl|wrong|Earlier,|None|None|two placeswords that can change the meaning were added at place 4: earlier. Options: inflation rate = 6.27% under \'India Inflation Rate\' (place 4); 
+R|te_infl|wrong|expected|None|None|place 4 no longertwo placeswords that can change the meaning were added at place 4: expected, next. Options: inflation rate = 6.27% under \'India Infl
+R|te_infl|wrong|if approved|None|None|two placeswords that can change the meaning were added at place 4: if. Options: inflation rate = 6.27% under \'India Inflation Rate\' (place 4); infla
+R|te_infl|wrong|example|None|None|place 4 no longertwo placeswords that can change the meaning were added at place 4: example. Options: inflation rate = 6.27% under \'India Inflation R
+R|te_infl|wrong|in Nepal|None|None|two places read almost alike. Options: inflation rate = 6.27% under \'India Inflation Rate\' (place 4); inflation rate = 6.09% under \'India Inflation
+R|te_unemp|right|only the figure|None|None|two places read almost alike. Options: unemployment rate = 4.80% under \'India Unemployment Rate\' (place 9); unemployment rate = 4.90% under \'India 
+R|te_unemp|right|according to|None|None|two places read almost alike. Options: unemployment rate = 4.80% under \'India Unemployment Rate\' (place 9); unemployment rate = 4.90% under \'India 
+R|te_unemp|right|effective from|None|None|two places read almost alike. Options: unemployment rate = 4.80% under \'India Unemployment Rate\' (place 9); unemployment rate = 4.90% under \'India 
+R|te_unemp|right|highest|None|None|two places read almost alike. Options: unemployment rate = 4.80% under \'India Unemployment Rate\' (place 9); unemployment rate = 4.90% under \'India 
+R|te_unemp|right|customers|None|None|two places read almost alike. Options: unemployment rate = 4.80% under \'India Unemployment Rate\' (place 9); unemployment rate = 4.90% under \'India 
+R|te_unemp|right|today|None|None|place 9 no longertwo places read almost alike. Options: unemployment rate = 4.80% under \'India Unemployment Rate\' (place 9); unemployment rate = 4.9
+R|te_unemp|right|after a review|None|None|two places read almost alike. Options: unemployment rate = 4.80% under \'India Unemployment Rate\' (place 9); unemployment rate = 4.90% under \'India 
+R|te_unemp|right|unchanged from previous|None|None|place 9 no longertwo placeswords that can change the meaning were added at place 9: previous. Options: unemployment rate = 4.80% under \'India Unemplo
+R|te_unemp|right|currently|None|None|two places read almost alike. Options: unemployment rate = 4.80% under \'India Unemployment Rate\' (place 9); unemployment rate = 4.90% under \'India 
+R|te_unemp|wrong|one year ago|None|None|two placeswords that can change the meaning were added at place 9: ago. Options: unemployment rate = 4.80% under \'India Unemployment Rate\' (place 9)
+R|te_unemp|wrong|as it was last year|None|None|place 9 no longertwo placeswords that can change the meaning were added at place 9: was, last. Options: unemployment rate = 4.80% under \'India Unempl
+R|te_unemp|wrong|until last month|None|None|place 9 no longertwo placeswords that can change the meaning were added at place 9: until, last. Options: unemployment rate = 4.80% under \'India Unem
+R|te_unemp|wrong|Earlier,|None|None|two placeswords that can change the meaning were added at place 9: earlier. Options: unemployment rate = 4.80% under \'India Unemployment Rate\' (plac
+R|te_unemp|wrong|expected|None|None|place 9 no longertwo placeswords that can change the meaning were added at place 9: expected, next. Options: unemployment rate = 4.80% under \'India U
+R|te_unemp|wrong|if approved|None|None|two placeswords that can change the meaning were added at place 9: if. Options: unemployment rate = 4.80% under \'India Unemployment Rate\' (place 9);
+R|te_unemp|wrong|example|None|None|place 9 no longertwo placeswords that can change the meaning were added at place 9: example. Options: unemployment rate = 4.80% under \'India Unemploy
+R|te_unemp|wrong|in Nepal|None|None|two places read almost alike. Options: unemployment rate = 4.80% under \'India Unemployment Rate\' (place 9); unemployment rate = 4.90% under \'India 
+R|te_sensex|right|only the figure|None|None|two places read almost alike. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market IndexQuote - Chart - Historical Data - News\' (place 2); SENSEX 
+R|te_sensex|right|according to|None|None|two places read almost alike. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market IndexQuote - Chart - Historical Data - News\' (place 2); SENSEX 
+R|te_sensex|right|effective from|None|None|two places read almost alike. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market IndexQuote - Chart - Historical Data - News\' (place 2); SENSEX 
+R|te_sensex|right|highest|None|None|two places read almost alike. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market IndexQuote - Chart - Historical Data - News\' (place 2); SENSEX 
+R|te_sensex|right|customers|None|None|two places read almost alike. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market IndexQuote - Chart - Historical Data - News\' (place 2); SENSEX 
+R|te_sensex|right|today|None|None|place 2 no longertwo places read almost alike. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market IndexQuote - Chart - Historical Data - News\' (
+R|te_sensex|right|after a review|None|None|two places read almost alike. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market IndexQuote - Chart - Historical Data - News\' (place 2); SENSEX 
+R|te_sensex|right|unchanged from previous|None|None|two places read almost alike. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market IndexQuote - Chart - Historical Data - News\' (place 2); SENSEX 
+R|te_sensex|right|currently|None|None|two places read almost alike. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market IndexQuote - Chart - Historical Data - News\' (place 2); SENSEX 
+R|te_sensex|wrong|one year ago|None|None|two placeswords that can change the meaning were added at place 2: ago. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market IndexQuote - Chart - H
+R|te_sensex|wrong|not|None|None|two placeswords that can change the meaning were added at place 2: not. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market IndexQuote - Chart - H
+R|te_sensex|wrong|as it was last year|None|None|two placeswords that can change the meaning were added at place 2: was, last. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market IndexQuote - Cha
+R|te_sensex|wrong|until last month|None|None|two placeswords that can change the meaning were added at place 2: until, last. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market IndexQuote - C
+R|te_sensex|wrong|Earlier,|None|None|two placeswords that can change the meaning were added at place 2: earlier. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market IndexQuote - Chart
+R|te_sensex|wrong|expected|None|None|place 2 no longertwo placeswords that can change the meaning were added at place 2: expected, next. Options: SENSEX = 82362 under \'BSE SENSEX Stock M
+R|te_sensex|wrong|if approved|None|None|two placeswords that can change the meaning were added at place 2: if. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market IndexQuote - Chart - Hi
+R|te_sensex|wrong|example|None|None|place 2 no longertwo placeswords that can change the meaning were added at place 2: example. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market I
+R|te_sensex|wrong|in Nepal|None|None|two places read almost alike. Options: SENSEX = 82362 under \'BSE SENSEX Stock Market IndexQuote - Chart - Historical Data - News\' (place 2); SENSEX 

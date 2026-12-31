@@ -213,10 +213,12 @@ def test_another_topic_goes_to_claude_whatever_the_words_score(
     ("The repo rate is 5.75% for all banks now", ""),
     ("The repo rate is now cut to 5.75% for all the banks", ""),
     ("The repo rate stays unchanged at 6.00% for all banks now", ""),
-    ("The repo rate could be 5.75% for all banks now", "is -> be, could"),
+    ("The repo rate could be 5.75% for all banks now", "is -> could, be"),
     ("The repo rate was 6.50% for all banks", "is, now -> was"),
-    # Known limit: a word that is only added is not a swap.
-    ("The repo rate is not 6.50% for all banks now", ""),
+    # Only added: nothing stands against it.
+    ("The repo rate is not 6.50% for all banks now", "added at place 1: not"),
+    ("The repo rate is 6.50% for all banks now, unlike one year ago", "added at place 1: ago"),
+    # Known limit: a word that the dictionary does not have.
     ("The repo rate is 6.50% for all banks in Nepal now", "")])
 def test_a_swapped_word_that_carries_the_meaning_is_a_question(today, swap, places, order):
     text = (YAML if order == "true" else LOOSE).replace("1 of 2", f"1 of {1 + len(places)}")
@@ -227,7 +229,7 @@ def test_a_swapped_word_that_carries_the_meaning_is_a_question(today, swap, plac
     page.show(OURS.replace(before, today), *places)
     result = go(page)
     assert result.published is not bool(swap), result.issues
-    assert not swap or f"swapped at place 1: {swap} (" in str(result.issues)
+    assert not swap or (swap if "added" in swap else f"swapped at place 1: {swap} (") in str(result.issues)
 
 
 def test_a_close_meaning_never_raises_the_score(monkeypatch):
@@ -262,11 +264,48 @@ def test_the_yaml_says_how_much_must_be_the_same(order, limit, published):
     ("count: false", "match.count must be the same as match.order"),
     ("confidence: 30", "match.confidence must be a whole number from 50"),
     ("confidence: high", "match.confidence must be a whole number"),
+    ("topic: 10", "match.topic must be a whole number from 30"),
+    ("words: 500", "match.words must be a whole number from 20 to 180"),
+    ("turn_words: [stood]", "match.turn_words must look like"),
+    ('turn_words: { "was": ["is"] }', "'is' is in the dictionary already"),
+    ('turn_words: { "was": ["stood"], "is": ["stood"] }', "'stood' is in the dictionary already"),
+    ('turn_words: { "was": ["used to"] }', "'used to': one word"),
+    ('turn_words: { "was": ["may"] }', "'may' is never compared"),
+    ('only: ["Repo rate"]\n  turn_words: { "was": ["repo"] }', "'repo' is part of the name"),
     ("count_by: rows", "match.count_by 'rows'")])
 def test_wrong_settings_are_named(line, says):
     from pathlib import Path
     with pytest.raises(ConfigError, match=says):
         parse_source(YAML.replace("count: true", line), Path("repo.yaml"))
+
+
+@pytest.mark.parametrize("line, published", [
+    ("turn_words: {}", True),                                   # 'stood' is not known
+    ('turn_words: { "was": ["stood"] }', False),
+    ('turn_words: { "is": ["stood"] }', True),                  # this site means 'is' by it
+    ('turn_words: { "at that time": ["stood"] }', False)])      # a meaning of its own
+def test_a_site_adds_its_own_words_to_the_dictionary(line, published):
+    page = Page(OURS)
+    text = YAML.replace("1 of 2", "1 of 1").replace("  seen:", f"  {line}\n  seen:")
+    go(page, text)
+    page.show(OURS.replace("The repo rate is 6.00%", "The repo rate stood 6.50%"))
+    assert go(page).published is published
+
+
+@pytest.mark.parametrize("topic, published", [("35", True), ("50", False), ('{ "Repo rate": 50 }', False),
+                                              ('{ "X": 50 }', True)])
+def test_a_site_has_its_own_limit_for_the_meaning(monkeypatch, topic, published):
+    from datacapture.mapping import semantic
+    read = []
+    monkeypatch.setattr(semantic, "available", lambda: True)
+    monkeypatch.setattr(semantic, "similarity",
+                        lambda name, others: read.append(others[0]) or [0.45] * len(others))
+    page = Page(OURS)
+    go(page, YAML.replace("1 of 2", "1 of 1").replace(
+        "  seen:", f"  topic: {topic}\n  words: 20\n  seen:"))
+    page.show(OURS.replace("three days", "two long days"))
+    assert go(page).published is published
+    assert len(read[0].split()) <= 20
 
 
 # --- too many changes ---------------------------------------------------------------

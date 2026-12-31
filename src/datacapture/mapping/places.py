@@ -36,10 +36,10 @@ from dataclasses import asdict, dataclass, field, replace
 from typing import Any, Callable
 
 from .. import settings
-from ..models import Source
+from ..models import MatchSpec, Source
 from ..parsers.base import RawRow, normalise_key
 from . import semantic
-from .alike import MAX_TURNED, SKIP_WORDS, alike, overlap, steady, turned, words
+from .alike import MAX_TURNED, SKIP_WORDS, Turned, alike, numbers, overlap, steady, turned, words
 
 WEIGHTS = {"heading": 35, "neighbours": 35, "name": 15, "position": 10, "value": 5}
 MIN_LEAD = 20               # without the order: how far ahead of the next place
@@ -48,7 +48,8 @@ RENAME_CHOICES = 3          # how many look-alikes Claude is shown
 MIN_SIMILAR = 0.50
 MIN_SAME_PLACE = 0.60
 MIN_SAME_SENTENCE = 0.50
-MIN_TOPIC = 40              # meaning, 0..100: below it the text is about something else
+MAX_WORDS = MatchSpec.words     # the meaning model drops what is behind 256 tokens, about 200 words
+MIN_TOPIC = MatchSpec.topic     # meaning, 0..100: below it the text is about something else
 STEADY = {"percent", "ratio"}       # kinds of value that move slowly
 
 
@@ -64,6 +65,7 @@ class Spot:
     count: int = 0                  # how often it was found; 0 = not known
     sentence: str = ""              # in running text; `neighbours` are then the
                                     # sentences before and after it
+    before: int = -1                # how many of them stand before it; -1 = not known
 
 
 @dataclass
@@ -132,6 +134,39 @@ def _prose(spot: Spot) -> str:
     return " ".join([spot.sentence, *spot.neighbours])
 
 
+def window(spot: Spot, limit: int = MAX_WORDS) -> tuple[list[str], list[str], list[str]]:
+    """The heading and the text around a place, for the meaning model: at most `limit`
+    words. The name, the value and what is between them stay in the middle; the same
+    number of words is kept on both sides, more only when the other side has fewer.
+    Returns (words before, the middle, words after); the heading is not in it."""
+    text = spot.sentence
+    name = re.search(r"\s+".join(map(re.escape, spot.name.split())) or r"(?!)", text, re.I)
+    value = [m for m in re.finditer(re.escape(spot.value.rstrip("% ")) or r"(?!)", text)]
+    if name and value:              # the same figure twice: the one closest to the name
+        value.sort(key=lambda m: min(abs(m.start() - name.end()), abs(name.start() - m.end())))
+    ends = [x for x in (name, *value[:1]) if x]
+    start = min((x.start() for x in ends), default=0)
+    stop = max((x.end() for x in ends), default=len(text))
+    start = text.rfind(" ", 0, start) + 1                   # whole words
+    stop = next((i for i in range(stop, len(text)) if text[i] == " "), len(text))
+    split = spot.before if spot.before >= 0 else len(spot.neighbours) // 2
+    left = [*" ".join(spot.neighbours[:split]).split(), *text[:start].split()]
+    right = [*text[stop:].split(), *" ".join(spot.neighbours[split:]).split()]
+    middle = text[start:stop].split()[:limit]
+    room = max(0, limit - len(spot.heading.split()) - len(middle))
+    each = room // 2
+    first = min(len(left), max(each, room - len(right)))
+    return left[len(left) - first:], middle, right[:room - first]
+
+
+def topic_text(spot: Spot, limit: int = MAX_WORDS) -> str:
+    """What the meaning model reads. A short text is left as it is."""
+    whole = f"{spot.heading} {_prose(spot)}"
+    if len(whole.split()) > limit:
+        whole = " ".join([spot.heading, *(w for part in window(spot, limit) for w in part)])
+    return steady(whole)
+
+
 def _parts(last: Spot, spot: Spot, around: set[str], order: bool = True) -> dict[str, float]:
     """Each part 0..1. A part last time cannot speak to is left out, and the
     rest is scaled up to 100."""
@@ -160,32 +195,43 @@ def score(last: Spot, spot: Spot, around: set[str], order: bool = True) -> float
                  / sum(WEIGHTS[k] for k in parts), 1)
 
 
-def off_topic(last: Spot | None, spot: Spot) -> str:
+def off_topic(last: Spot | None, spot: Spot, need: int = MIN_TOPIC,
+              limit: int = MAX_WORDS) -> str:
     """Is the text here about something else than last time? The name alone may
     stand in a film review. The model can only stop a place, never recommend one:
     a forecast is close in meaning too. Empty: no, or it cannot be said."""
     if last is None or not last.sentence or not spot.sentence or not semantic.available():
         return ""
-    then, now = (steady(f"{s.heading} {_prose(s)}") for s in (last, spot))
+    then, now = topic_text(last, limit), topic_text(spot, limit)
     if not then or not now or then == now:
         return ""
     close = 100 * semantic.similarity(then, [now])[0]
-    return "" if close >= MIN_TOPIC else (
+    return "" if close >= need else (
         f"the text at place {spot.position} is about another topic: meaning {close:.0f}, "
-        f"{MIN_TOPIC} is needed")
+        f"{need} is needed")
 
 
-def swapped(last: Spot | None, spot: Spot, aliases: dict[str, str]) -> str:
+def compare_words(last: Spot, spot: Spot, match: MatchSpec) -> Turned:
+    """The words of the name do not count, nor those of a new name that is in the YAML:
+    that was settled before."""
+    names = " ".join([spot.name, *(n for n, ours in match.aliases.items() if ours == spot.name)])
+    return turned(last.sentence, spot.sentence, frozenset(words(names)),
+                  numbers(match.turn_words))
+
+
+def swapped(last: Spot | None, spot: Spot, match: MatchSpec) -> str:
     """One small word hardly moves the score, and 'was' is not 'is'. Empty: no such
-    swap, or no sentence to compare. The words of the name do not count, nor those
-    of a new name that is in the YAML: that was settled before."""
+    swap, or no sentence to compare. The rule is in alike.turned."""
     if last is None or not last.sentence or not spot.sentence:
         return ""
-    names = " ".join([spot.name, *(n for n, ours in aliases.items() if ours == spot.name)])
-    share, lost, came = turned(last.sentence, spot.sentence, frozenset(words(names)))
-    return (f"words that carry the meaning were swapped at place {spot.position}: "
-            f"{', '.join(lost)} -> {', '.join(came)} ({share:.2f}, at most "
-            f"{MAX_TURNED} is allowed)" if share > MAX_TURNED else "")
+    found = compare_words(last, spot, match)
+    lost, came = found.words
+    if found.swapped:
+        return (f"words that carry the meaning were swapped at place {spot.position}: "
+                f"{', '.join(lost)} -> {', '.join(came)} ({found.share:.2f}, at most "
+                f"{MAX_TURNED} is allowed)")
+    return (f"words that can change the meaning were added at place {spot.position}: "
+            f"{', '.join(found.added)}" if found.added else "")
 
 
 # --- memory -----------------------------------------------------------------
@@ -242,7 +288,7 @@ def _spots(source: Source, rows: list[RawRow]) -> list[Seen]:
         if row.place.sentence:
             out.append((Spot(names[i], value, kind_of(names[i], value), row.place.heading,
                              list(row.place.around), count[normalise_key(names[i])],
-                             sentence=row.place.sentence), set()))
+                             sentence=row.place.sentence, before=row.place.before), set()))
             continue
         out.append((Spot(names[i], value, kind_of(names[i], value), row.place.heading,
                          [names[j] for j in closest], count[normalise_key(names[i])]),
@@ -311,6 +357,7 @@ def resolve(source: Source, rows: list[RawRow],
             ids = under
 
         order, limit = source.match.order_matters(name), source.match.confidence_for(name)
+        topic = source.match.topic_for(name), source.match.words_for(name)
         points = {i: score(last, *spots[i], order) for i in ids} if last else {}
         ranked = sorted(ids, key=lambda i: -points[i]) if last else ids
         place, count = _expected(source, name, last)
@@ -324,7 +371,7 @@ def resolve(source: Source, rows: list[RawRow],
         if len(valued) == 1:
             ids = valued
             spot, around = spots[ids[0]]
-            if not pinned and (other := off_topic(last, spot)):
+            if not pinned and (other := off_topic(last, spot, *topic)):
                 doubt(name, last, ids, f"only one place has a value: {_where(spot)}; {other}")
                 continue
             # Being the only one proves nothing: ours may be gone, and this one is
@@ -333,7 +380,7 @@ def resolve(source: Source, rows: list[RawRow],
                 doubt(name, last, ids, "only one place has a value, and it does not read "
                       f"like ours: {_where(spot)} = {points[ids[0]]:.0f}, {limit} is needed")
                 continue
-            if not pinned and (other := swapped(last, spot, source.match.aliases)):
+            if not pinned and (other := swapped(last, spot, source.match)):
                 doubt(name, last, ids, f"only one place has a value: {_where(spot)}; {other}")
                 continue
             if order and place and not changed and spot.count > 1 and not pinned and (
@@ -387,9 +434,9 @@ def resolve(source: Source, rows: list[RawRow],
             if rival is not None and points[ours] - points[rival] < MIN_LEAD:
                 why.append("two places read almost alike")
         winner = spots[ours][0]
-        if other := off_topic(last, winner):
+        if other := off_topic(last, winner, *topic):
             why.append(other)
-        if other := swapped(last, winner, source.match.aliases):
+        if other := swapped(last, winner, source.match):
             why.append(other)
         if points[ours] < limit:
             why.insert(0, f"place {winner.position} no longer reads like last time, "
@@ -451,8 +498,8 @@ def resolve(source: Source, rows: list[RawRow],
                 score(old, spot, around, order) < source.match.confidence_for(name)):
             # Taken because a person forced its heading. Do not LEARN the new
             # place: without that line, the old one is what finds it.
-            new.heading, new.neighbours, new.position = (
-                old.heading, old.neighbours, old.position)
+            new.heading, new.neighbours, new.before, new.position = (
+                old.heading, old.neighbours, old.before, old.position)
         out.memory[name] = new
         # Only what is not the plain "1 of 1" has to be written down.
         place = f"{spot.position} of {spot.count}"

@@ -45,6 +45,7 @@ class Place:
     order: int = 0              # how far down the page
     sentence: str = ""          # figure in running text: the sentence it is in,
     around: tuple[str, ...] = ()    # up to 2 sentences before and 2 after,
+    before: int = 0             # so many of `around` stand before it,
     loose: bool = False         # and whether the value may belong to something else
     side: str = ""              # after | before: where the value stands to the name,
     words: int = 0              # with so many words between

@@ -2,16 +2,20 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from . import control, page_text
+from datacapture.mapping.alike import MAX_TURNED, wrong_words
+from datacapture.mapping.places import MAX_WORDS, MIN_LEAD, MIN_TOPIC, WEIGHTS, number
 from datacapture.parsers.base import normalise_key
 from datacapture.parsers.sentence_parser import MAX_SENTENCE, mentions
 
 SCRIPT = Path(__file__).with_name("figure_test.py")
+LIMITS = {"meaning": MIN_TOPIC, "words": MAX_WORDS, "share": MAX_TURNED, "lead": MIN_LEAD}
 AROUND = 4                      # lines shown above and below a place
 
 # Real pages, tried on 31 December 2026: (address, name, names that are not ours)
@@ -123,6 +127,45 @@ def windows(places: list[Found], lines: list[str]) -> list[Window]:
         else:
             out.append(Window(start, stop + 1, under[place.line], [number]))
     return out
+
+
+# What a website may do to the line overnight: label -> (new wording of "is", step of the figure)
+TRIES = {"Only the figure changes": ("is", 0.25), "It becomes an old figure: is → was": ("was", -0.6),
+         "Only words are added: one year ago": ("is", -0.6),
+         "It becomes a guess: is → could be": ("could be", 0.5), "The line is removed": (None, 0.0)}
+
+
+def tried(place: Found, line: str, what: str) -> str | None:
+    """The line after such a change. None: this line has nothing to change like that."""
+    word, step = TRIES[what]
+    if word is None:
+        return ""
+    old = number(place.value)
+    if old is None or place.value not in line:
+        return None
+    if word != "is":
+        line, found = re.subn(r"\bis\b", word, line, count=1)
+        if not found:
+            return None
+    digits = re.search(r"-?\d[\d,]*\.?\d*", place.value).group()
+    places = max(2, len(digits.partition(".")[2]))
+    new = place.value.replace(digits, f"{old + step:.{places}f}")
+    if "added" in what:
+        if line.startswith("|"):
+            return None
+        new += " one year ago"
+    return line.replace(place.value, new, 1)
+
+
+def own_words(text: str, name: str) -> tuple[dict[str, list[str]], list[str]]:
+    """'was: stood, hovered' line by line -> match.turn_words, and what is wrong with it."""
+    out: dict[str, list[str]] = {}
+    for line in filter(str.strip, text.splitlines()):
+        group, colon, given = line.partition(":")
+        if not colon or not group.strip():
+            return {}, [f"'{line.strip()}' must look like  was: stood"]
+        out.setdefault(group.strip(), []).extend(w.strip() for w in given.split(",") if w.strip())
+    return out, wrong_words(out, [name])
 
 
 def edited(lines: list[str], parts: list[Window], texts: list[str]) -> list[str]:

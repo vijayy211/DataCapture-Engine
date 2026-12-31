@@ -1,0 +1,30 @@
+old bf_repo 20261231 claude got 6.00% truth 6.00% | two places read almost alike
+old bf_toll 20261231 right got 320 truth 320 | The toll for a car at the Talegaon Toll Plaza is Rs. 320
+old gr_gold 20261018 claude got 14,766 truth 14,766 | two places read almost alike
+old gr_gold 20261105 claude got 14,602 truth 14,602 | two places read almost alike
+old gr_gold 20261202 claude got 12,535 truth 12,535 | two places read almost alike
+old gr_gold 20261205 claude got 13,200 truth 13,200 | two places read almost alike
+old gr_gold 20261231 claude got 12,528 truth 12,528 | two places read almost alike
+old gr_silver 20261231 claude got 159.90 truth 159.90 | two places read almost alike
+old te_gdp 20261231 claude got 7.90% truth 7.90% | place 2 no longer reads like last time, 80 is needed
+old te_repo 20261017 right got 5.50% truth 5.50% | The Reserve Bank of India (RBI) raised its key repo rate by 25 bps to 5.50%, marking the first hike since February 2023, at its October meet
+old te_repo 20261106 right got 5.50% truth 5.50% | The Reserve Bank of India (RBI) raised its key repo rate by 25 bps to 5.50%, marking the first hike since February 2023, at its October meet
+old te_repo 20261207 claude got 6.0% truth 6.0% | two places read almost alike
+old te_repo 20261209 right got 6.0% truth 6.0% | The Reserve Bank of India (RBI) raised its key repo rate by 50 bps to 6.0% at its December meeting, exceeding expectations of a 25 bps hike,
+old te_repo 20261231 right got 6.0% truth 6.0% | The Reserve Bank of India (RBI) raised its key repo rate by 50 bps to 6.0% at its December meeting, exceeding expectations of a 25 bps hike,
+STAT old {'right': 5, 'claude': 9, 'held': 0, 'wrong': 0}
+new bf_repo 20261231 claude got 6.00% truth 6.00% | two places read almost alike
+new bf_toll 20261231 right got 320 truth 320 | The toll for a car at the Talegaon Toll Plaza is Rs. 320
+new gr_gold 20261018 claude got 14,766 truth 14,766 | two places read almost alike
+new gr_gold 20261105 claude got 14,602 truth 14,602 | two places read almost alike
+new gr_gold 20261202 claude got 12,535 truth 12,535 | two places read almost alike
+new gr_gold 20261205 claude got 13,200 truth 13,200 | two places read almost alike
+new gr_gold 20261231 claude got 12,528 truth 12,528 | two places read almost alike
+new gr_silver 20261231 claude got 159.90 truth 159.90 | two places read almost alike
+new te_gdp 20261231 claude got 7.90% truth 7.90% | place 2 no longer reads like last time, 80 is needed
+new te_repo 20261017 right got 5.50% truth 5.50% | The Reserve Bank of India (RBI) raised its key repo rate by 25 bps to 5.50%, marking the first hike since February 2023, at its October meet
+new te_repo 20261106 right got 5.50% truth 5.50% | The Reserve Bank of India (RBI) raised its key repo rate by 25 bps to 5.50%, marking the first hike since February 2023, at its October meet
+new te_repo 20261207 claude got 6.0% truth 6.0% | two places read almost alike
+new te_repo 20261209 right got 6.0% truth 6.0% | The Reserve Bank of India (RBI) raised its key repo rate by 50 bps to 6.0% at its December meeting, exceeding expectations of a 25 bps hike,
+new te_repo 20261231 right got 6.0% truth 6.0% | The Reserve Bank of India (RBI) raised its key repo rate by 50 bps to 6.0% at its December meeting, exceeding expectations of a 25 bps hike,
+STAT new {'right': 5, 'claude': 9, 'held': 0, 'wrong': 0}

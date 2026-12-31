@@ -1,8 +1,6 @@
-import re
-
 import streamlit as st
 
-from components import ui
+from components import flow, ui
 from services import control, figures
 
 ui.head("Capture engine", "Single Figure Test",
@@ -11,7 +9,7 @@ ui.head("Capture engine", "Single Figure Test",
 
 S = st.session_state
 FIRST = next(iter(figures.PAGES))
-for k, v in zip(("fig_url", "fig_name", "fig_others"), figures.PAGES[FIRST]):
+for k, v in zip(("fig_url", "fig_name", "fig_others", "fig_own"), (*figures.PAGES[FIRST], "")):
     S.setdefault(k, v)
     S[k] = S[k]                             # keep it on a page change
 
@@ -55,6 +53,8 @@ if sent:
 
 page = S.get("fig_page")
 if page is None:
+    ui.section("How the engine decides", "the same seven stages every day")
+    flow.show()
     st.stop()
 
 # ---------------------------------------------------------------- 2. the places
@@ -74,7 +74,7 @@ ui.kpis([(total, "Lines with the name", f"of {len(lines)} lines on the page"),
          (len(places), "Places with a figure", "only these can be taken"),
          (len(sections), "Sections", "of the page with such a place")], 3)
 ui.table(["Place", "Section", "Text", "Figure"],
-         [(str(n), p.section or "(no heading)", p.text, p.value) for n, p in enumerate(places, 1)])
+         [(str(n), p.section or "(no heading)", ui.marked(p.text, page["name"], p.value), p.value) for n, p in enumerate(places, 1)])
 ours = st.selectbox("Which place is the figure we want?", range(1, len(places) + 1), key=f"ours_{edition}",
                     format_func=lambda n: f"Place {n}: {places[n - 1].value}, {places[n - 1].text[:110]}")
 
@@ -84,86 +84,96 @@ st.caption("One line is one sentence. '#' marks a heading, '| name | figure |' a
            "delete lines.")
 parts = figures.windows(places, lines)
 parts.sort(key=lambda w: ours not in w.places)      # ours first
+
+
+def box(w: figures.Window) -> str:
+    return f"text_{edition}_{w.start}"
+
+
+for w in parts:
+    S.setdefault(box(w), "\n".join(lines[w.start:w.stop]))
+    S[box(w)] = S[box(w)]
+
+
+def change(w: figures.Window, at: int, new: str) -> None:
+    """Our line in other words; the rest of its section as on the website."""
+    text = [new if n == at else lines[n] for n in range(w.start, w.stop)]
+    S[box(w)] = "\n".join(x for x in text if x)
+
+
+place = places[ours - 1]
+st.caption("Try what a website could do overnight with one click, or type below.")
+for col, what in zip(st.columns(len(figures.TRIES)), figures.TRIES):
+    new = figures.tried(place, lines[place.line], what)
+    col.button(what, key=f"try_{what}", width="stretch", disabled=new is None,
+               on_click=change, args=(parts[0], place.line, new))
 texts = []
 for w in parts:
     label = f"{w.section or '(no heading)'}: place {', '.join(map(str, w.places))}"
     with st.expander(label + (" (ours)" if ours in w.places else ""), expanded=ours in w.places):
-        old = "\n".join(lines[w.start:w.stop])
-        texts.append(st.text_area("Text", old, key=f"text_{edition}_{w.start}", max_chars=20000,
-                                  height=min(420, 90 + 30 * (w.stop - w.start)), label_visibility="collapsed"))
+        texts.append(st.text_area("Text", key=box(w), max_chars=20000,
+                                  height=min(340, 60 + 27 * (w.stop - w.start)), label_visibility="collapsed"))
 day2 = figures.edited(lines, parts, texts)
 with st.expander("The whole text of the page, with your changes"):
     st.code("\n".join(day2), language=None, height=400, wrap_lines=True)
-if changed := control.changes("\n".join(lines), "\n".join(day2)):
-    ui.caption("Your changes", "- day 1, as on the website   + day 2")
-    ui.diff(changed)
+if changed := day2 != lines:
+    ui.compare(lines, day2)
 
 ready = control.claude_ready()
-a, b, c = st.columns(3)
-limit = a.number_input("Word match needed", 50, 100, 80, help="match.confidence in the YAML")
-order = b.toggle("The place on the page stays the same", help="match.order in the YAML. Then the number of "
+with st.expander("Rules of this website", icon=":material/tune:"):
+    st.caption("Every website has its own rules in its YAML, under match. They are decided when the YAML is built.")
+    a, b, c = st.columns(3)
+    limit = a.number_input("Word match needed", 50, 100, 80, help="match.confidence")
+    topic = b.number_input("Meaning needed", 30, 90, figures.LIMITS["meaning"], help="match.topic")
+    read = c.number_input("Words around the figure", 20, 180, figures.LIMITS["words"],
+                          help="match.words: so many are read for the meaning, the same number on both sides.")
+    typed = st.text_area("Words of this website for the dictionary, for example  was: stood", key="fig_own",
+                         max_chars=2000, height=90, help="match.turn_words. One line per meaning: a name from the "
+                         "dictionary, or a new one, then the words with commas.")
+    own, wrong = figures.own_words(typed, page["name"])
+    if wrong:
+        ui.banner("bad", "These words cannot be used", "; ".join(wrong))
+a, b = st.columns(2)
+order = a.toggle("The place on the page stays the same", help="match.order in the YAML. Then the number of "
                  "places must stay the same too.")
-claude = c.toggle("Ask Claude when the rules stop", disabled=not ready,
+claude = b.toggle("Ask Claude when the rules stop", disabled=not ready,
                   help="Costs money on the API key. Off: a doubt is held.")
+rules = {"own": own if not wrong else {}, "topic": int(topic), "read": int(read)}
 a, b, _ = st.columns([1.4, 1, 1.6])
-go = a.button("Run the engine on the changed text", type="primary", width="stretch", icon=":material/play_arrow:")
+go = a.button("Run the engine on the changed text", type="primary", width="stretch", icon=":material/play_arrow:",
+              disabled=bool(wrong))
 b.button("Undo my changes", width="stretch", icon=":material/undo:", on_click=fresh, disabled=not changed)
 if go:
     with st.spinner("The engine reads day 1, then day 2"):
         S.fig_result = figures.test({**form, "day1": lines, "day2": day2, "place": ours, "order": order,
-                                     "confidence": int(limit), "claude": claude})
-        S.fig_result["asked"] = (day2, ours)
+                                     "confidence": int(limit), "claude": claude, "topic": int(topic),
+                                     "words": int(read), "turn_words": own})
+        S.fig_runs = S.get("fig_runs", 0) + 1
+        S.fig_result |= {"asked": (day2, ours, rules, limit, order), "rules": rules, "order": order, "with_claude": claude}
 
 # ----------------------------------------------------------------- 4. the result
 r = S.get("fig_result")
+ui.section("4. How the engine decides", "" if r else "run it to see the numbers")
 if r is None:
+    flow.show(order=order, limit=int(limit), **rules)
     st.stop()
-ui.section("4. What the engine decided")
 if "error" in r:
     ui.banner("bad", "The test did not run", r["error"])
     st.stop()
-if r["asked"] != (day2, ours):
+if r["asked"] != (day2, ours, rules, limit, order):
     st.caption("You changed something after this result. Run again.")
 
-second, need = r["second"], r["limits"]
-today = sorted(r["today"], key=lambda p: -p["score"])
+second = r["second"]
 if second["published"]:
     ui.banner("good", f"Taken: {', '.join(second['values'])}",
               "Claude confirmed it." if second["claude"] else "All checks passed. Claude was not needed.")
-elif not today:
+elif not r["today"]:
     ui.banner("bad", "Held, nothing was taken", "The name with a figure is no longer on the page.")
 else:
-    ui.banner("bad", f"Held, nothing was taken. The best place says {today[0]['value']}",
+    best = max(r["today"], key=lambda p: p["score"])
+    ui.banner("bad", f"Held, nothing was taken. The best place says {best['value']}",
               "Claude was asked and did not confirm a figure." if second["claude"] else
-              "The name and a figure are there, but it is not certain that it is ours. Claude would be asked now.")
-ui.caption("Day 1, the figure we want", f"{r['last']['value']}: {r['last']['sentence'] or r['last']['name']}")
-
-
-def verdict(ok: bool, text: str) -> ui.Html:
-    return ui.tag(("Passed: " if ok else "Stopped: ") + text, "good" if ok else "bad")
-
-
-def meaning(p: dict) -> str:
-    return ("table row" if not p["text"] else "not installed" if p["meaning"] is None
-            else verdict(p["topic_ok"], f"{p['meaning']:.0f}"))
-
-
-def turned(p: dict) -> str:
-    return ("table row" if not p["text"] else verdict(p["swap_ok"], "none") if p["swap_ok"]
-            else verdict(False, f"{', '.join(p['lost'])} → {', '.join(p['came'])}"))
-
-
-if today:
-    ui.table(["Place", "Figure", "Text on day 2", f"1. Meaning, {need['meaning']} needed", "2. Turned words",
-              f"3. Word match, {need['score']} needed"], [
-        (str(p["position"]), p["value"], p["sentence"] or f"{p['name']} (table, {p['heading']})", meaning(p),
-         turned(p), verdict(p["score"] >= need["score"], f"{p['score']:.0f}")) for p in today])
-st.caption("A figure is taken only when all three pass. "
-           + ("The place and the number of places must also be the same as on day 1. " if order else
-              f"It must also be {need['lead']} points ahead of the next different figure. ")
-           + "Otherwise Claude is asked; without Claude the data is held. For table rows only the word match counts.")
-if messages := [*second["notes"], *(re.sub(r" To decide yourself.*", "", i) for i in second["issues"])]:
-    with st.expander("What the engine wrote"):
-        for m in messages:
-            st.text(m)
+              "The name and a figure are there, but it is not certain that it is ours. "
+              + ("" if r["with_claude"] else "Claude would be asked now."))
+flow.show(S.fig_runs, r=r, order=r["order"], asked=r["with_claude"], **r["rules"])
 st.caption("Only for testing. Your sources and their output are not touched; the files are in data/figure_test.")

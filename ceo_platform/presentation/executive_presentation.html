@@ -82,11 +82,12 @@ footer{padding:26px 0;border-top:1px solid var(--line);color:var(--soft);font-si
 <h4>New source</h4><div class="flow"><div><b>Details</b>Name, address, category</div><div><b>Structure</b>Page or API, table, columns</div><div><b>Mapping and rules</b>Proposed, then edited</div><div><b>Two test runs</b>Both must pass</div><div class="ok"><b>Approval</b>Registered</div></div></div></section>
 
 <section id="demo" class="alt"><div class="wrap"><h2>Demo guide</h2><p class="lead">The Control Panel works on the real sources with the real engine: AMFI, CAMS, RBI and Taurus.</p>
-<div class="tw"><table><tr><th>Show</th><th>You do in the Control Panel</th><th>The engine</th><th>Result</th></tr>
+<div class="tw"><table><tr><th>Show</th><th>You do</th><th>The engine</th><th>Result</th></tr>
 <tr><td>A normal run</td><td>Choose AMFI, Run the engine</td><td>Reads the API, checks the records, writes the output file</td><td><span class="tag d">Automatic</span></td></tr>
 <tr><td>A new field</td><td>Add a field, Save and run the engine</td><td>Writes it into the settings file and delivers the new column</td><td><span class="tag d">Automatic</span></td></tr>
 <tr><td>A changed column name</td><td>Change a field: type a wrong name, Save and run</td><td>Finds the right name, tests it, corrects the settings file</td><td><span class="tag d">Automatic</span></td></tr>
 <tr><td>A changed address</td><td>Website and rules: make the address wrong, Save and run</td><td>Asks Claude for the right address and tests it before use</td><td><span class="tag d">Automatic if sure</span></td></tr>
+<tr><td>The text changes its meaning</td><td>Single Figure Test: open the page, click "is → was", run the engine</td><td>Finds the figure with a word match of 99, and still stops, because "is" became "was"</td><td><span class="tag p">Held</span></td></tr>
 <tr><td>A person decides</td><td>Switch off "Write a tested repair into the settings", repeat the changed name</td><td>Publishes the data, and the new setting waits for Approve or Reject</td><td><span class="tag p">Person</span></td></tr>
 <tr><td>Going back</td><td>Earlier versions, Go back to this version</td><td>Checks the old settings file and puts it back</td><td><span class="tag p">Person</span></td></tr>
 </table></div>

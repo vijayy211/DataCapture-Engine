@@ -322,6 +322,11 @@ def test_side_and_distance_are_measured_when_the_yaml_is_built(filled, site):
         'match: { name: label, value: value, only: ["Repo"], seen: { "Repo": "1 of 1" }, '
         'order: true, confidence: 90 }\n')
     request = form.read(filled(only="Repo", shape="single figures"))
+    told = " ".join(trial.run(request, text).problems)
+    assert all(f"decide match.{key}" in told for key in ("topic", "words", "turn_words"))
+    text = text.replace("confidence: 90", "confidence: 90, topic: 40, words: 140, turn_words: {}")
+    remarks = " ".join(trial.run(request, text).remarks)
+    assert "words around it" in remarks and "not in the dictionary" in remarks
     wanted = '{ "Repo": { occurrence: after, len: 20 } }'          # 4 words, times 5
     assert f"find: {wanted}" in " ".join(trial.run(request, text).problems)
     done = trial.run(request, text.replace("type: percent", f"type: percent, find: {wanted}"))

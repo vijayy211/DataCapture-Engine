@@ -1,0 +1,191 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
+:root{--ink:#1B2A3B;--soft:#5A6B7B;--line:#D9E1E7;--teal:#0F7A63;--tealbg:#E6F3EF;--gold:#F5C244;--red:#A33A2E;--redbg:#FBEAE7;--amber:#8A5A00;--amberbg:#FDF3DC}
+*{box-sizing:border-box}body{margin:0;padding:2px;font:15px/1.5 "Segoe UI",Inter,Arial,sans-serif;color:var(--ink)}
+#box{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+#top{background:linear-gradient(115deg,#1B2A3B 0%,#20384A 62%,#0F5F52 100%);padding:14px 18px 20px}
+#bar{display:flex;align-items:center;gap:12px;color:#D5E0E8;font-size:14px;margin-bottom:14px}#bar span{margin-right:auto}
+#bar button{background:none;border:1px solid #5B7183;color:#fff;border-radius:20px;padding:4px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer}#bar button:hover{border-color:var(--gold);color:var(--gold)}
+#flow{display:flex;align-items:flex-start}
+.st{flex:1 1 0;min-width:0;background:none;border:0;color:#fff;font:inherit;text-align:center;cursor:pointer;padding:6px 2px;border-radius:12px;transition:background .2s,transform .2s,opacity .4s}
+.st:hover{transform:translateY(-3px);background:#ffffff14}.st[aria-pressed=true]{background:#ffffff22}
+.st:focus-visible,#bar button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ic{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;background:#2B4155;border:2px solid #5B7183;transition:background .35s,border-color .35s,box-shadow .35s}
+.ic svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.st b{display:block;font-size:14.5px;line-height:1.25}.st small{display:block;color:#AFC0CD;font-size:12.5px;line-height:1.3;margin-top:2px}
+.chip{display:inline-block;margin-top:7px;font-size:12.5px;font-weight:600;border-radius:12px;padding:1px 9px;background:#EAEFF3;color:#4A5B6B;opacity:0;transform:scale(.6);transition:.3s;max-width:100%;overflow-wrap:anywhere;line-height:1.35}
+.done .chip{opacity:1;transform:none}.done.good .ic{background:var(--teal);border-color:#6FD0B8}.done.good .chip{background:var(--tealbg);color:#0B5E4C}
+.done.bad .ic{background:var(--red);border-color:#F0A79C}.done.bad .chip{background:var(--redbg);color:var(--red)}
+.done.warn .ic{background:#B57A00;border-color:var(--gold)}.done.warn .chip{background:var(--amberbg);color:var(--amber)}
+.done.skip .ic{border-style:dashed;opacity:.65}.busy .ic{border-color:var(--gold);box-shadow:0 0 0 6px #F5C24433}
+.ar{flex:0 0 26px;height:54px;margin-top:6px;position:relative}
+.ar::before{content:"";position:absolute;left:0;right:5px;top:26px;height:2px;background:#5B7183}
+.ar::after{content:"";position:absolute;right:1px;top:22px;border:5px solid transparent;border-left:7px solid #5B7183;border-right:0}
+.ar i{position:absolute;top:22px;left:0;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);opacity:0}
+.ar.on::before{background:var(--gold)}.ar.on::after{border-left-color:var(--gold)}
+.ar.go i{animation:go .32s linear}@keyframes go{0%{left:-4px;opacity:1}100%{left:18px;opacity:1}}
+.idle .ar i{animation:drift 3.5s linear infinite;animation-delay:calc(var(--n)*.5s)}@keyframes drift{0%{left:-4px;opacity:0}2%{opacity:1}12%{left:18px;opacity:1}14%,100%{left:18px;opacity:0}}
+.idle .ic{animation:glow 3.5s ease-in-out infinite;animation-delay:calc(var(--n)*.5s - .3s)}@keyframes glow{0%,18%,100%{box-shadow:none}8%{box-shadow:0 0 0 7px #F5C24433;border-color:var(--gold)}}
+#more{padding:18px 22px 20px;position:relative}#tip{position:absolute;top:-9px;width:18px;height:18px;background:#fff;transform:rotate(45deg);transition:left .3s;margin-left:-9px}
+#more h3{margin:0 0 6px;font-size:19px}#text{animation:in .3s ease-out;max-width:980px}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+p{margin:0 0 10px;color:#44566A}.formula{font-family:Consolas,monospace;font-size:14px;background:#F0F4F7;border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:8px 14px;margin:0 0 12px;white-space:pre-wrap}
+.bar{display:grid;grid-template-columns:230px 1fr 80px;gap:12px;align-items:center;margin:0 0 8px;font-size:14px}.bar>div{height:12px;background:#EAF0F2;border-radius:8px;position:relative}
+.bar i{display:block;height:100%;width:0;border-radius:8px;background:var(--teal);transition:width .8s cubic-bezier(.2,.8,.2,1)}.bar i.bad{background:var(--red)}
+.bar s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.list div{display:grid;grid-template-columns:74px 1fr 40px;gap:10px;padding:5px 10px;border-bottom:1px solid #E8EDF1;font-size:14px}.list .on{background:var(--tealbg);border-radius:8px}.list em{font-style:normal;text-align:right;color:var(--soft)}.list{margin:0 0 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 10px}.two>div{border:1px solid var(--line);border-radius:10px;padding:9px 13px}.two small{display:block;color:var(--soft)}
+mark{border-radius:4px;padding:0 4px;font-weight:600}.gone{background:var(--redbg);color:var(--red)}.came{background:#FFF1CC;color:#5F3F00}
+.rules{list-style:none;margin:0;padding:0}.rules li{padding:6px 12px;border-left:3px solid var(--line);margin-bottom:6px;background:#F6F8FA;border-radius:0 8px 8px 0}.rules .good{border-color:var(--teal)}.rules .bad{border-color:var(--red);background:var(--redbg)}.rules .good::before{content:"Passed. ";font-weight:600;color:var(--teal)}.rules .bad::before{content:"Stopped. ";font-weight:600;color:var(--red)}
+summary{cursor:pointer;font-weight:600;font-size:14px;margin:8px 0}.said{font-size:14px;background:#F6F8FA;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:7px;overflow-wrap:anywhere}
+.lab{margin-top:4px}.lab button{font:inherit;cursor:pointer}.lab button:focus-visible,svg [tabindex]:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.pick{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}.pick button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:3px 13px;font-size:13.5px;color:#33475A}.pick button:hover{border-color:var(--teal)}.pick [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}.days>div{border:1px solid var(--line);border-radius:10px;padding:8px 13px}.days small{display:block;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.steps button{border:1px solid var(--line);background:#F6F8FA;border-radius:10px;padding:9px 10px;text-align:left;transition:.2s;color:var(--ink)}
+.steps button:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 4px 12px #1b2a3b1a}.steps button[aria-expanded=true]{background:var(--tealbg);border-color:var(--teal)}.steps b{display:block;font-size:14px}.steps small{color:var(--soft);font-size:12.5px;line-height:1.3;display:block}
+.pane{border:1px solid #B5DBD0;border-radius:12px;padding:14px 16px;margin-top:10px;animation:in .35s ease-out}.pane:empty{display:none}
+.w{display:inline-block;border-radius:14px;padding:2px 11px;margin:3px;font-size:14px;background:#EAEFF3;animation:pop .35s backwards;animation-delay:calc(var(--i)*45ms);cursor:default;transition:transform .15s,box-shadow .15s;border:0}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}.w.a{background:#DCE8F5;color:#214A73}.w.b{background:#FFF1CC;color:#5F3F00}.w.x{background:var(--tealbg);color:#0B5E4C}.w.t{box-shadow:0 0 0 2px var(--red)}.w.hot{transform:scale(1.15);box-shadow:0 0 0 3px var(--gold)}
+.set{margin-bottom:8px}.set>b{display:block;font-size:14px}.hint{font-size:13.5px;color:var(--soft);margin:8px 0 0}
+svg.venn{display:block;width:100%;max-width:760px;margin:0 auto}svg.venn text{font:14px "Segoe UI",Arial,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}svg.venn .big{font-size:24px;font-weight:700}svg.venn .cap{font-size:13px;fill:var(--soft)}
+.ca{fill:#2A5C8F33;stroke:#2A5C8F;animation:fromleft .9s cubic-bezier(.2,.8,.2,1)}.cb{fill:#F5C24455;stroke:#C98A00;animation:fromright .9s cubic-bezier(.2,.8,.2,1)}@keyframes fromleft{from{transform:translateX(-130px)}}@keyframes fromright{from{transform:translateX(130px)}}
+.zone{fill:transparent;cursor:pointer;transition:fill .2s}.zone:hover,.zone:focus{fill:#0F7A6330;outline:none}.late{animation:show .5s .7s backwards}@keyframes show{from{opacity:0}}
+.dict{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.dict button{display:flex;gap:9px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 9px;text-align:left;font-size:13.5px;color:var(--ink);transition:.2s;animation:pop .3s backwards;animation-delay:calc(var(--i)*20ms)}
+.dict button:hover{border-color:var(--teal);transform:translateY(-2px)}.dict i{font-style:normal;font-weight:700;min-width:28px;height:28px;border-radius:8px;background:#EAEFF3;display:flex;align-items:center;justify-content:center}.dict small{display:block;color:var(--soft);font-size:12px}
+.dict .hit{border-color:var(--red);background:var(--redbg)}.dict .hit i{background:var(--red);color:#fff}.dict .syn{border-color:var(--teal);background:var(--tealbg)}.dict .syn i{background:var(--teal);color:#fff}.dict [aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}
+.line{display:grid;grid-template-columns:minmax(90px,1fr) 24px 52px 24px 2.6fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #E8EDF1;font-size:14px;animation:in .4s backwards;animation-delay:calc(var(--i)*160ms)}.line em{font-style:normal;color:var(--teal);text-align:center}.line .w{justify-self:start}.hint+.formula{margin-top:12px}.num{font-weight:700;background:var(--ink);color:#fff;border-radius:8px;text-align:center;padding:1px 0}
+.score{display:flex;gap:14px;margin-top:12px;flex-wrap:wrap}.score div{border:1px solid var(--line);border-radius:10px;padding:6px 18px;font-size:14px}.score b{font-size:26px;margin-right:8px}
+.dict .own{border-style:dashed;border-color:#C98A00}.calc{border-left:3px solid var(--teal);background:#F0F4F7;border-radius:0 8px 8px 0;padding:9px 14px;margin-bottom:9px;animation:in .4s backwards;animation-delay:calc(var(--i)*350ms)}.calc code{font:14.5px Consolas,monospace;display:block}.calc span{color:#44566A;font-size:14px}.calc.bad{border-color:var(--red);background:var(--redbg)}.calc.good{background:var(--tealbg)}
+.stack{display:flex;height:34px;border-radius:9px;background:#EAF0F2;position:relative;margin:4px 0 30px}.stack button{border:0;border-right:2px solid #fff;height:100%;color:#fff;font-size:13px;font-weight:600;padding:0;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1),filter .2s;overflow:hidden}.stack button:first-child{border-radius:9px 0 0 9px}.stack button:hover{filter:brightness(1.2)}
+.stack s{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}.stack s::after{content:attr(data-t);position:absolute;top:44px;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;color:var(--soft)}
+.row{display:grid;grid-template-columns:14px 1.4fr auto 1fr 18px;gap:12px;align-items:center;width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;margin-top:7px;text-align:left;color:var(--ink);transition:.2s}.row:hover{border-color:var(--teal);transform:translateX(4px)}.row[aria-expanded=true]{background:var(--tealbg);border-color:var(--teal)}.row>i{width:14px;height:14px;border-radius:4px}.row span{color:var(--soft);font-size:13.5px}.row b{font-weight:600}
+.axis{position:relative;height:74px;margin:8px 20px 0}.axis::before{content:"";position:absolute;left:0;right:0;top:36px;height:4px;border-radius:4px;background:#D9E1E7}.axis .zoneok{position:absolute;top:28px;height:20px;border-radius:10px;background:#0F7A6330;animation:grow .7s}@keyframes grow{from{transform:scaleX(0)}}.axis div.pt{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:13px;white-space:nowrap}.axis .pt.low{top:28px}.pt::after{content:"";display:block;width:16px;height:16px;border-radius:50%;background:var(--ink);margin:9px auto 0}.pt.low{display:flex;flex-direction:column-reverse}.pt.low::after{background:var(--gold);margin:2px auto 3px}
+.strip{display:flex;height:34px;border-radius:9px;overflow:hidden;font-size:13px;font-weight:600;color:#fff;margin:4px 0 10px;text-align:center;line-height:34px}.strip div{animation:grow .8s;white-space:nowrap;overflow:hidden}.strip .cut{background:repeating-linear-gradient(45deg,#D9E1E7 0 6px,#EEF2F5 6px 12px);color:#5A6B7B}.strip .side{background:#2A5C8F}.strip .mid{background:var(--teal)}
+@media(max-width:820px){#flow{flex-direction:column}.st{width:100%;flex:none}.ar{align-self:center;transform:rotate(90deg);height:26px;margin:0}.ar::before{top:12px}.ar::after,.ar i{top:8px}#tip{display:none}.bar{grid-template-columns:1fr 60px}.bar span{grid-column:1/-1}.two,.days{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.row{grid-template-columns:14px 1fr auto}.row span,.row em{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="box"><div id="top"><div id="bar"><span></span><button type="button" id="again">Play again</button></div><div id="flow"></div></div>
+<div id="more" aria-live="polite"><div id="tip"></div><h3></h3><div id="text"></div></div></div>
+<script>
+const D=/*DATA*/null,I={
+find:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>',
+brain:'<path d="M12 5a3 3 0 0 0-5.6 1A3.5 3.5 0 0 0 5 12a3.5 3.5 0 0 0 2.5 5.5A2.8 2.8 0 0 0 12 18zM12 5a3 3 0 0 1 5.6 1A3.5 3.5 0 0 1 19 12a3.5 3.5 0 0 1-2.5 5.5A2.8 2.8 0 0 1 12 18"/>',
+swap:'<path d="M4 8h15l-4-4M20 16H5l4 4"/>',
+math:'<path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/>',
+clear:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM12 14v4M8 20h8M7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4"/>',
+agent:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9.5 13v1M14.5 13v1M2.5 12v4M21.5 12v4"/>',
+flag:'<path d="M5 21V4M5 5h13l-3 4 3 4H5"/>'};
+const $=s=>document.querySelector(s),flow=$('#flow'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let turn=0;
+// --- what can be opened inside a stage. Texts are only ever put in as text.
+const h=(tag,cls,text,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(tag=='button')e.type='button';e.append(...kids);return e};
+const pct=x=>Math.round(100*x)+'%',f2=x=>x.toFixed(2),many=(n,w)=>n+' '+w+(n==1?'':'s');
+const at=(e,i)=>{e.style.setProperty('--i',i);return e};
+const chips=(words,cls,marked={})=>words.length?words.map((w,i)=>{const c=at(h('span','w '+cls+(w in marked?' t':''),w),i);c.dataset.w=w;
+  c.onmouseenter=()=>{const p=c.closest('.pane')||document;p.querySelectorAll('.w').forEach(o=>o.classList.toggle('hot',o.dataset.w==w))};
+  c.onmouseleave=()=>document.querySelectorAll('.hot').forEach(o=>o.classList.remove('hot'));return c}):[h('span','hint','none')];
+// One button open at a time; a second click closes it.
+function tabs(buttons,pane,draw){buttons.forEach((b,i)=>{b.setAttribute('aria-expanded','false');b.onclick=()=>{const was=b.getAttribute('aria-expanded')=='true';
+  buttons.forEach(o=>o.setAttribute('aria-expanded','false'));pane.replaceChildren();if(!was){b.setAttribute('aria-expanded','true');pane.style.animation='none';pane.offsetWidth;pane.style.animation='';pane.append(...draw(i))}}})}
+function venn(s,marks={}){
+  const box=h('div'),info=h('div','hint','Click a part of the picture to see its words.'),N='http://www.w3.org/2000/svg',svg=document.createElementNS(N,'svg');
+  const el=(n,a,t)=>{const e=document.createElementNS(N,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;svg.append(e);return e};
+  svg.setAttribute('viewBox','0 0 760 270');svg.setAttribute('class','venn');
+  el('circle',{cx:310,cy:140,r:120,class:'ca','stroke-width':2});el('circle',{cx:450,cy:140,r:120,class:'cb','stroke-width':2});
+  el('text',{x:120,y:40,class:'cap'},`A = day 1: ${many(s.before.length,'word')}`);el('text',{x:640,y:40,class:'cap'},`B = day 2: ${many(s.today.length,'word')}`);
+  const lens='M380 42.5 A120 120 0 0 1 380 237.5 A120 120 0 0 1 380 42.5Z';
+  const parts=[['A − X, only day 1',s.gone,250,'M380 42.5 A120 120 0 1 0 380 237.5 A120 120 0 0 1 380 42.5Z','a'],['X, in both',s.both,380,lens,'x'],['B − X, only day 2',s.new,510,'M380 42.5 A120 120 0 1 1 380 237.5 A120 120 0 0 0 380 42.5Z','b']];
+  parts.forEach(([title,words,x,d,cls])=>{
+    el('text',{x,y:105,class:'big late'},words.length);el('text',{x,y:124,class:'cap late'},title.split(',')[0]);
+    words.slice(0,3).forEach((w,i)=>el('text',{x,y:148+i*18,class:'late'},w.length>13?w.slice(0,12)+'…':w));
+    if(words.length>3)el('text',{x,y:202,class:'cap late'},`+ ${words.length-3} more`);
+    const z=el('path',{d,class:'zone',tabindex:0,role:'button','aria-label':title});
+    const show=()=>{info.replaceChildren(h('b','',`${title}: ${many(words.length,'word')} `),...chips(words,cls,marks))};
+    z.onclick=show;z.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();show()}}});
+  box.append(svg,info);return box}
+const LAB={
+words(L){
+  const lab=h('div','lab'),pick=h('div','pick'),body=h('div');lab.append(pick,body);
+  const show=i=>{[...pick.children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));
+    const c=L.cases[i],marks={...c.lost,...c.came},days=h('div','days'),steps=h('div','steps'),pane=h('div','pane');
+    days.append(h('div','',null,h('small','','Day 1'),c.day1),h('div','',null,h('small','','Day 2'),c.day2));
+    const S=[['1. Two sets','Sentences become words'],['2. Venn diagram','Common and different'],['3. Dictionary','Each meaning has a number'],['4. Count m and n','Synonyms do not count'],['5. The formula','Go on, or ask Claude']].map(([a,b])=>h('button','',null,h('b','',a),h('small','',b)));
+    steps.append(...S);body.replaceChildren(days,steps,h('div','hint','Click a step to open it, click again to close it.'),pane);
+    const group=n=>L.groups[n-1],bigger=Math.max(c.gone.length,c.new.length,1);
+    tabs(S,pane,k=>[
+    ()=>[h('div','set',null,h('b','',`A, day 1: ${many(c.before.length,'word')}`),...chips(c.before,'a',marks)),
+      h('div','set',null,h('b','',`B, day 2: ${many(c.today.length,'word')}`),...chips(c.today,'b',marks)),
+      h('p','hint',`Move the mouse over a word to find it in the other set. A red ring: the word differs and is in the dictionary. Left out: numbers, dates, the name we look for, and small words (${L.skip.join(', ')}).`)],
+    ()=>[venn(c,marks),h('p','hint',`X has ${c.both.length} of ${Math.max(c.before.length,c.today.length)} words, that is ${pct(c.common)}. How many words must be the same is checked in stage 4, together with the heading, the name and the figure.`)],
+    ()=>{const info=h('div','hint','Click a number to see its words. Red: found on one side. Green: found on both sides, so a synonym.'),grid=h('div','dict');
+      L.groups.forEach((g,i)=>{const a=Object.keys(c.lost).filter(w=>c.lost[w]==g.n),b=Object.keys(c.came).filter(w=>c.came[w]==g.n);
+        const e=at(h('button',a.length&&b.length?'syn':a.length||b.length?'hit':'',null,h('i','',g.n),h('span','',g.name,h('small','',a.length||b.length?[a.length?'A: '+a.join(', '):'',b.length?'B: '+b.join(', '):''].filter(Boolean).join('  '):many(g.words.length,'word')+(g.own.length?', '+g.own.length+' of this site':'')))),i);
+        if(g.own.length)e.classList.add('own');e.title=g.words.join(', ');e.onclick=()=>{[...grid.children].forEach(o=>o.setAttribute('aria-pressed',o==e));info.replaceChildren(h('b','',`Number ${g.n}, all of these mean about the same: `),...chips(g.words,'x',marks))};grid.append(e)});
+      return [grid,info]},
+    ()=>{const rows=[...Object.keys(c.lost).map(w=>['A − X',w,c.lost[w],'m']),...Object.keys(c.came).map(w=>['B − X',w,c.came[w],'n'])],seen={};
+      const out=rows.map(([side,w,n,v],i)=>{const syn=c.synonyms.includes(n),again=seen[v+n];seen[v+n]=1;
+        return at(h('div','line',null,h('span','w '+(v=='m'?'a':'b'),w),h('em','','→'),h('span','num',n),h('em','','→'),h('span','',`${side}, "${group(n).name}": `+(syn?'the same number is on the other side, a synonym. It does not count.':again?'this number is already counted.':`only on this side, ${v} + 1`))),i)});
+      return [...(out.length?out:[h('p','hint','No word that differs is in the dictionary.')]),h('div','score',null,h('div','',null,h('b','',c.m),'m, only day 1'),h('div','',null,h('b','',c.n),'n, only day 2'))]},
+    ()=>{const near=c.gap<=L.gap||Math.abs(c.m-c.n)<=1,card=(cls,code,text,i)=>at(h('div','calc '+cls,null,h('code','',code),h('span','',text)),i);
+      const out=[card('',`|m − n| ÷ max(|A−X|, |B−X|) = |${c.m} − ${c.n}| ÷ ${bigger} = ${f2(c.gap)}`,near?(c.gap<=L.gap?`Not more than ${L.gap}: m and n are about the same.`:`A difference of one word always counts as about the same.`):`More than ${L.gap}, and more than one word: m and n are not about the same, so this is no simple swap.`,0)];
+      if(near)out.push(card('',`min(m, n) ÷ |A−X| = ${Math.min(c.m,c.n)} ÷ ${c.gone.length} = ${f2(c.share)}`,c.share>L.share?`More than ${L.share}: words that carry the meaning were swapped.`:`Not more than ${L.share}: no swap worth a question.`,1));
+      if(!c.swapped)out.push(card('',`new meanings without a partner: ${c.extra} ${c.added.length?'>':'≤'} m = ${c.m}`,(c.added.length?`Only added: ${c.added.join(', ')}. Nothing on day 1 stands against it.`:'No meaning was only added.')+` These are harmless and not counted: ${L.calm.join(', ')}.`,2));
+      const halt=c.swapped||c.added.length;out.push(card(halt?'bad':'good',halt?'Stop: the AI agent is asked':'Go on to the word match',halt?'The figure may stand for something else now.':'This check has no objection. The other checks still have to pass.',3));return out}][k]())};
+  L.cases.forEach((c,i)=>{const b=h('button','',c.label);b.onclick=()=>show(i);pick.append(b)});show(0);return lab},
+weights(L){
+  const lab=h('div','lab'),color=['#0F7A63','#2A5C8F','#7A5BA6','#B57A00','#526475'],stack=h('div','stack'),pane=h('div','pane');
+  if(L.example)lab.append(h('p','hint','An example. After a run you see the real numbers here.'));
+  const line=h('s');line.style.left=L.limit+'%';line.dataset.t=`${L.limit} needed`;
+  const rows=L.items.map((p,i)=>{const s=h('button','',Math.round(p.points)>4?Math.round(p.points):'');s.style.background=color[i];s.title=p.label;s.setAttribute('aria-label',p.label);stack.append(s);setTimeout(()=>s.style.width=p.points+'%',60+i*180);
+    const sq=h('i');sq.style.background=color[i];const r=h('button','row',null,sq,h('b','',p.label),h('span','',`weight ${p.weight}`),h('span','',`${pct(p.match)} the same → ${p.points.toFixed(1)} points`),h('em','','▾'));s.onclick=()=>r.click();return r});
+  stack.append(line);lab.append(h('b','',`Word match: ${Math.round(L.score)} of 100`),stack,...rows,pane);
+  tabs(rows,pane,i=>{const p=L.items[i],out=[h('b','',p.label),h('p','',p.rule)];
+    if(p.sets){const s=p.sets,all=s.both.length+s.gone.length+s.new.length;out.push(venn(s));
+      out.push(h('div','formula',`match = common ÷ all different words = ${s.both.length} ÷ (${s.gone.length} + ${s.both.length} + ${s.new.length}) = ${all?f2(s.both.length/all):'0.00'}`));
+      if(p.capped)out.push(h('p','hint','A word such as previous, last or forecast is on one side only. Then this part gets 40% at most.'))}
+    if(p.lists)['Day 1','Day 2'].forEach((d,k)=>out.push(h('div','set',null,h('b','',d),...chips(p.lists[k],k?'b':'a'))));
+    if(p.places)out.push(h('div','formula',`day 1: place ${p.places[0]}        day 2: place ${p.places[1]}        match = ${f2(p.match)}`));
+    if(p.figures){const g=p.figures,lo=Math.min(g.old-g.room,g.new),hi=Math.max(g.old+g.room,g.new),pad=(hi-lo)*.12||1,x=v=>100*(v-lo+pad)/(hi-lo+2*pad)+'%',ax=h('div','axis'),ok=h('div','zoneok');
+      ok.style.left=x(g.old-g.room);ok.style.width=200*g.room/(hi-lo+2*pad)+'%';const a=h('div','pt','day 1: '+g.texts[0]),b=h('div','pt low','day 2: '+g.texts[1]);a.style.left=x(g.old);b.style.left=x(g.new);ax.append(ok,a,b);
+      out.push(ax,h('div','formula',`|${g.new} − ${g.old}| = ${f2(Math.abs(g.new-g.old))}        allowed: max(1, ${g.old} × 0.25) = ${f2(g.room)}`),h('p','hint','The green area is what counts as close.'))}
+    out.push(h('div','formula',`points = weight × match ÷ sum of weights × 100 = ${p.weight} × ${f2(p.match)} ÷ ${L.total} × 100 = ${p.points.toFixed(1)}`));return out});
+  lab.append(h('div','formula',`(${L.items.map(p=>`${p.weight}×${f2(p.match)}`).join(' + ')}) ÷ ${L.total} × 100 = ${Math.round(L.score)}        ${L.limit} is needed`));
+  lab.lastChild.style.marginTop='12px';return lab},
+reading(L){
+  const lab=h('div','lab'),b=h('button','row',null,h('i'),h('b','',`What the model reads: at most ${L.limit} words`),h('span',''),h('span','','same number on both sides'),h('em','','▾')),pane=h('div','pane');
+  b.firstChild.style.background='#0F7A63';lab.append(b,pane);
+  const strip=(l,m,r,cl,cr)=>{const s=h('div','strip'),add=(c,w,t)=>{const e=h('div',c,t);e.style.flex=w;s.append(e)};if(cl)add('cut',14,cl+' cut');add('side',Math.max(l,6),l+' words');add('mid',Math.max(m,34),m?`name … figure: ${m} words`:'name … figure');add('side',Math.max(r,6),r+' words');if(cr)add('cut',14,cr+' cut');return s};
+  tabs([b],pane,()=>{const out=[h('p','',`The small model cannot read a long text: what is too long, it drops without a word. So the engine keeps the name and the figure in the middle and takes the same number of words before and after. When one side has fewer words, the other side may have more. The heading counts too, and a text of up to ${L.limit} words is not cut at all.`)];
+    if(!L.days.length)out.push(strip(66,0,66,'the rest is','the rest is'));
+    L.days.forEach((d,i)=>{out.push(h('b','',`Day ${i+1}`),strip(...d.count,...d.cut));const t=h('p','');t.append(d.left+' ',h('mark','came',d.middle),' '+d.right);out.push(t)});return out});
+  return lab}};
+const nodes=D.stages.map((s,n)=>{
+  if(n){const a=document.createElement('div');a.className='ar';a.style.setProperty('--n',n);a.innerHTML='<i></i>';flow.append(a)}
+  const b=document.createElement('button');b.type='button';b.className='st '+s.state;b.style.setProperty('--n',n);
+  b.innerHTML=`<div class="ic"><svg viewBox="0 0 24 24">${I[s.icon]}</svg></div><b></b><small></small>`+(s.chip?'<span class="chip"></span>':'');
+  b.querySelector('b').textContent=(n+1)+'. '+s.title;b.querySelector('small').textContent=s.sub;
+  if(s.chip)b.querySelector('.chip').textContent=s.chip;
+  b.onclick=()=>{if(D.live)finish();open(n)};flow.append(b);return b});
+const arrows=[...document.querySelectorAll('.ar')];
+function fit(){try{frameElement.style.height=$('#box').offsetHeight+6+'px'}catch(e){}}
+function tip(n){if(n>=0)$('#tip').style.left=nodes[n].offsetLeft-$('#box').offsetLeft+nodes[n].offsetWidth/2+'px'}
+function open(n){
+  nodes.forEach((b,i)=>b.setAttribute('aria-pressed',i==n));
+  $('#more h3').textContent=(n+1)+'. '+D.stages[n].title;
+  const t=$('#text'),c=t.cloneNode();c.innerHTML=D.stages[n].html;if(D.stages[n].lab)c.append(LAB[D.stages[n].lab.kind](D.stages[n].lab));t.replaceWith(c);c.querySelectorAll('details').forEach(d=>d.ontoggle=fit);
+  tip(n);
+  setTimeout(()=>c.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%'),40);fit()}
+function finish(){turn++;nodes.forEach(b=>{b.classList.remove('busy');b.classList.add('done')});arrows.forEach(a=>{a.classList.remove('go');a.classList.add('on')})}
+new ResizeObserver(fit).observe($('#box'));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const stop=D.stages.findIndex(s=>s.state=='bad'),end=stop<0?D.stages.length-1:stop;
+async function play(){
+  if(still){finish();open(end);return}
+  const mine=++turn;nodes.forEach(b=>b.classList.remove('done','busy'));arrows.forEach(a=>a.classList.remove('on','go'));
+  for(let n=0;n<nodes.length;n++){
+    if(n){arrows[n-1].classList.add('go','on');await wait(320);if(mine!=turn)return}
+    nodes[n].classList.add('busy');open(n);await wait(D.stages[n].state=='skip'?350:750);if(mine!=turn)return;
+    nodes[n].classList.remove('busy');nodes[n].classList.add('done')}
+  await wait(500);if(mine==turn)open(end)}
+$('#bar span').textContent=D.live?'Click a stage to see its logic and its numbers in this run.':'Click a stage to see its logic.';
+$('#again').onclick=play;$('#again').hidden=!D.live;
+addEventListener('resize',()=>tip(nodes.findIndex(b=>b.getAttribute('aria-pressed')=='true')));
+if(D.live)play();else{flow.classList.add('idle');open(0)}
+</script></body></html>

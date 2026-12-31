@@ -18,7 +18,8 @@ from ..config.loader import parse_source
 from ..fetchers.base import RecordingFetcher, StaleConfigError
 from ..fetchers import chain
 from ..fetchers.registry import available_names, get_fetcher
-from ..mapping import places
+from ..mapping import places, semantic
+from ..mapping.alike import SKIP_WORDS, numbers
 from ..mapping.mapper import map_rows
 from ..models import (CompareSpec, FetchSpec, FieldSpec, FieldType, FindSpec, HealSpec, MatchSpec, NavStep,
                       OutputSpec, ParseSpec, SentenceSpec, Source,
@@ -38,6 +39,11 @@ _DOWNLOAD = {"via", "via_fallback", "link_selector", "match", "pick", "base_url"
 
 
 LOWEST, HIGHEST = 60, 95        # match.confidence of a new YAML
+SENTENCE_KEYS = (               # decided for every page with figures in sentences
+    ("topic", "how close in meaning the text must stay, normally 40, see the remark"),
+    ("words", "how many words around the figure are read for the meaning, normally 140"),
+    ("turn_words", "words of this site that turn a sentence round and are not in the dictionary "
+                   "yet, or {} when there are none"))
 
 
 @dataclass
@@ -251,6 +257,32 @@ def _what_if(source: Source, picked: places.Picked, rows: list[Any]) -> str:
     return "; ".join(out)
 
 
+def _about_the_text(source: Source, picked: places.Picked, rows: list[Any]) -> list[str]:
+    """What is needed to choose match.topic, match.words and match.turn_words: measured
+    on this page. The words are for Claude to judge, nothing is added by itself."""
+    out = []
+    dictionary = numbers(source.match.turn_words)
+    for name, spot in picked.memory.items():
+        if not spot.sentence:
+            continue
+        limit = source.match.words_for(name)
+        long = len(f"{spot.heading} {places._prose(spot)}".split())
+        text = f"'{name}': there are {long} words around it, {min(long, limit)} are read"
+        others = [o for o, _ in places._spots(source, rows) if o.sentence and o.kind != "none"
+                  and o.sentence != spot.sentence][:20]
+        if others and semantic.available():
+            close = semantic.similarity(places.topic_text(spot, limit),
+                                        [places.topic_text(o, limit) for o in others])
+            text += (". Meaning of the other places with a figure, compared with ours: "
+                     + ", ".join(f"{o.value} = {100 * c:.0f}" for o, c in zip(others, close)))
+        out.append(text)
+        plain = [w for w in dict.fromkeys(places.steady(places._prose(spot)).split())
+                 if w not in dictionary and w not in SKIP_WORDS][:60]
+        out.append(f"'{name}': words of this text that are not in the dictionary of "
+                   f"match.turn_words: {', '.join(plain)}")
+    return out
+
+
 def _too_loose(source: Source) -> list[str]:
     given = source.match.confidence
     return [f"match.confidence must be from {LOWEST} to {HIGHEST}, not {one}"
@@ -304,6 +336,8 @@ def run(request: Request, text: str,
         if now != source.match.seen:
             trial.problems.append(f"match.seen must list every name of match.only: {now}")
         trial.problems += _where_the_value_is(source, picked, int(request.room))
+        if source.parse.sentences:
+            trial.remarks += _about_the_text(source, picked, raw)
         if scores := _what_if(source, picked, raw):
             trial.remarks.append("to choose match.confidence, the scores on this page after a "
                                  f"change: {scores}")
@@ -313,10 +347,11 @@ def run(request: Request, text: str,
                           "there that often, false if places move or the page mentions it "
                           "freely"),
                 ("confidence", f"{LOWEST} to {HIGHEST}, see the guide and the scores "
-                               "in the remark")):
+                               "in the remark"),
+                *(SENTENCE_KEYS if source.parse.sentences else ())):
             said = (yaml.safe_load(text).get("match") or {}).get(key)
-            open_ = [n for n in picked.memory
-                     if said is None or isinstance(said, dict) and n not in said]
+            each = isinstance(said, dict) and key != "turn_words"
+            open_ = [n for n in picked.memory if said is None or each and n not in said]
             if open_:
                 trial.problems.append(f"{open_}: decide match.{key}: {meaning}")
     if source.match and source.match.under:

@@ -163,6 +163,9 @@ match:
   order: true                     # must ours stay the 2nd? true | false, or one per name:
                                   # { "Policy Repo Rate": true, "Bank Rate": false }
   confidence: 85                  # how much ours must read like last time, 60 to 95, or per name
+  topic: 40                       # sentences only: how close in meaning the text must stay, 30 to 90
+  words: 140                      # sentences only: words around the figure that are read for it, 20 to 180
+  turn_words: { "was": ["stood"] }    # sentences only: words of this site for the dictionary
   count_by: value                 # value: count only places with a figure (default)
                                   # keyword: count every place where the name stands
   # under: { "Policy Repo Rate": "Policy Rates" }   forces a heading; for people only
@@ -202,13 +205,66 @@ wording will change from one issue to the next:
 place scores. Stay at least 10 above every wrong place where you can. Write the reason
 behind the line, for example `confidence: 75   # daily news, heading stays, sentences are new`.
 
+**`topic`, `words`, `turn_words`: only for figures in sentences, decide them for this page.**
+
+`topic`: a small model compares the meaning of the text around the figure with last time's. The same news in
+new words gives 54 to 63, another topic 23 to 37, so 40 is normal. `test_yaml` tells you what the other places of
+this page score. Go up to 50 when the page has other topics near 40 and its own text hardly changes. A high
+number is no protection against a forecast or an old figure: these are close in meaning too.
+
+`words`: the figure stays in the middle, with the same number of words on both sides. 140 is normal. Take
+fewer, 40 to 80, when other news stands directly around our sentence. More than 180 the model cannot read.
+
+`turn_words`: the engine knows a dictionary of words that turn a sentence round. If a word is gone and one with
+another number came, `is` and then `was`, or one was only added, `one year ago`, Claude is asked. Words in one line mean the same, one for the
+other changes nothing. Think of how THIS site, and financial writing in general, says that a figure is old,
+planned, denied or not exact, and add the words that are missing:
+
+```yaml
+  turn_words:
+    "was": ["stood"]                      # one more word for a line that is there
+    "not certain": ["mulls", "eyes"]
+    "provisional": ["provisional", "unaudited"]   # a new line, with a number of its own
+```
+
+- Single words in small letters, exactly as they are written on the page: every form is its own word.
+- Only a word that means the same in nearly every sentence. `stood` is fine; `rate`, `high`, `point`, `cut`,
+  `raised` are not: they are in the right sentence too. When in doubt leave it out.
+- A wrong line does harm: words in one line are taken for the same. Never put opposites together.
+- Nothing to add: `turn_words: {}`. Up to 10 words are normal.
+
+| Line | Words that are there |
+|---|---|
+| `is` | is are am do does |
+| `was` | was were had did |
+| `now` | now today tonight current latest new recent recently already still |
+| `earlier` | yesterday ago earlier before previous previously former formerly last past old historical history archive archived |
+| `later` | will shall tomorrow next upcoming future soon later yet |
+| `not certain` | would should can could might must be being likely possible possibly probably perhaps maybe expect expects expected forecast forecasts predicted projected projection estimate estimated planned proposed proposes seen hoped rumoured |
+| `example` | example sample |
+| `no` | no not never none nor neither cannot without unlikely |
+| `condition` | if unless |
+| `since` | after since |
+| `until` | until |
+| `roughly` | about around nearly almost roughly approximately |
+| `more than` | over above least minimum |
+| `less than` | under below most maximum |
+| `average` | average |
+| `fixed` | fixed |
+| `variable` | variable |
+| `reverse` | reverse |
+| `direct` | direct |
+| `regular` | regular |
+| `opening` | opening |
+| `closing` | closing |
+
 **`count_by`: leave it at `value`.** "The repo rate is important" gives no figure and is not
 counted. `keyword` counts it too; use it only when the form asks for it.
 
 **`llm_dependency: high`**, at the top level, only when the form says so. Claude then reads the
 5 lines above and below each name on every run. It needs `shape: single` and `match.only`; put
 other wordings into `match.aliases` as `{ "CRR": "Cash Reserve Ratio" }`. Leave out `sentences`,
-`row_pattern`, `order`, `confidence` and `seen`: none of them is used. The default is `low`.
+`row_pattern`, `order`, `confidence`, `topic`, `words`, `turn_words` and `seen`: none of them is used. The default is `low`.
 
 ## 6. fields: our columns
 

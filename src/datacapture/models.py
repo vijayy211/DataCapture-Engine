@@ -219,6 +219,13 @@ class MatchSpec:
     # What is counted. value: only places that give a figure. keyword: every place
     # where the name stands, 'the repo rate is important' too.
     count_by: str = "value"
+    # Running text only. How close in meaning the text must be, 0 to 100, and how many
+    # words around the figure the meaning model reads. Per page, or one per name.
+    topic: int | dict[str, int] = 40
+    words: int | dict[str, int] = 140
+    # Words of this site for the dictionary of mapping/alike.py: "was": [stood] is one more
+    # word for `was`; a name that is not there starts a meaning of its own.
+    turn_words: dict[str, tuple[str, ...]] = field(default_factory=dict)
 
     def order_matters(self, name: str) -> bool:
         return self.order if isinstance(self.order, bool) else self.order.get(name, True)
@@ -227,8 +234,17 @@ class MatchSpec:
         return self.order_matters(name)
 
     def confidence_for(self, name: str) -> int:
-        return (self.confidence if isinstance(self.confidence, int)
-                else self.confidence.get(name, MatchSpec.confidence))
+        return self._for("confidence", name)
+
+    def topic_for(self, name: str) -> int:
+        return self._for("topic", name)
+
+    def words_for(self, name: str) -> int:
+        return self._for("words", name)
+
+    def _for(self, key: str, name: str) -> int:
+        given = getattr(self, key)
+        return given if isinstance(given, int) else given.get(name, getattr(MatchSpec, key))
 
     @property
     def names(self) -> dict[str, str]:

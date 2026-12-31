@@ -191,4 +191,67 @@ def test_the_model_never_removes_a_rename_suggestion(monkeypatch):
     ("The repo rate is not 6.50% for all banks", 0)])       # added only: no swap
 def test_a_swapped_word_that_carries_the_meaning(today, share):
     from datacapture.mapping.alike import turned
-    assert turned("The repo rate is 6.00% for all banks", today)[0] == pytest.approx(share)
+    assert turned("The repo rate is 6.00% for all banks", today).share == pytest.approx(share)
+
+
+def test_every_word_of_the_dictionary_has_one_number():
+    from datacapture.mapping.alike import SKIP_WORDS, TURN_GROUPS, TURN_NUMBERS
+    assert sum(map(len, TURN_GROUPS.values())) == len(TURN_NUMBERS)
+    assert not SKIP_WORDS & set(TURN_NUMBERS)
+    assert len(set(TURN_NUMBERS.values())) == len(TURN_GROUPS)
+    assert TURN_NUMBERS["today"] == TURN_NUMBERS["now"] != TURN_NUMBERS["yesterday"]
+    assert len({TURN_NUMBERS[w] for w in ("is", "was", "will", "could", "not")}) == 5
+
+
+@pytest.mark.parametrize("before, today, m, n, synonyms, swapped", [
+    ("The rate is 6% for banks", "The rate was 5% for banks", 1, 1, 0, True),
+    ("The rate is 6% for banks", "The rate was 5% for banks one year ago", 1, 2, 0, True),
+    ("The rate is 6% for banks", "The rate was not 5% for banks", 1, 2, 0, True),
+    # another word for the same: counted on neither side
+    ("The rate now is 6% for banks", "The rate today is 5% for banks", 0, 0, 1, False),
+    ("The latest rate is 6% for banks", "The new rate was 5% for banks", 1, 1, 1, True),
+    # 4 against 5 is about the same number, 1 against 3 is not
+    ("is now about unless", "was yesterday average until not", 4, 5, 0, True),
+    ("The rate is 6%", "The rate was not expected at 5%", 1, 3, 0, False),
+    # only added, only removed
+    ("The rate is 6% for banks", "The rate is not 6% for banks", 0, 1, 0, False),
+    ("The rate is now 6% for banks", "The rate is 6% for banks", 1, 0, 0, False)])
+def test_the_dictionary_counts_meanings_not_words(before, today, m, n, synonyms, swapped):
+    from datacapture.mapping.alike import turned
+    found = turned(before, today)
+    assert (found.m, found.n, len(found.synonyms), found.swapped) == (m, n, synonyms, swapped)
+    assert set(found.before) == set(found.both) | set(found.gone)
+    assert set(found.today) == set(found.both) | set(found.new)
+
+
+def test_the_meaning_model_gets_the_words_around_the_figure():
+    from datacapture.mapping.places import MAX_WORDS, Spot, topic_text, window
+    before, after = [f"b{c}" for c in "abcdefghij" * 12], [f"c{c}" for c in "abcdefghij" * 12]
+    spot = Spot("Repo Rate", "6.00%", "percent", "Bank news", [" ".join(before), " ".join(after)],
+                sentence="Today the repo rate is at 6.00% for all.", before=1)
+    left, middle, right = window(spot)
+    assert middle == "repo rate is at 6.00%".split()
+    assert len(left) + len(middle) + len(right) + 2 == MAX_WORDS and abs(len(left) - len(right)) <= 1
+    assert left[-2:] == ["Today", "the"] and right[:2] == ["for", "all."]
+    # Few words on one side: the other side may have the rest.
+    short = Spot("Repo Rate", "6.00%", "percent", "", [" ".join(after * 2)], before=0,
+                 sentence="The repo rate is 6.00% now.")
+    left, middle, right = window(short)
+    assert left == ["The"] and len(left) + len(middle) + len(right) == MAX_WORDS
+    # A short text is not touched.
+    small = Spot("Repo Rate", "6.00%", "percent", "News", ["One.", "Two."], sentence="Repo rate is 6.00%.")
+    assert topic_text(small) == "news repo rate is one two"
+
+
+@pytest.mark.parametrize("today, added", [
+    ("The rate is 6% for banks one year ago", ["ago"]),
+    ("The rate is not 6% for banks", ["not"]),
+    ("The rate was not expected at 6% for banks", ["not", "expected"]),     # 1 against 3
+    ("The rate is now 6% for banks", []),                                   # harmless
+    ("The rate is 6% for banks after a review", []),
+    ("The rate is 6% for banks in Nepal", []),                              # not in the dictionary
+    ("The rate 6% for banks", [])])                                         # only removed
+def test_a_word_that_was_only_added(today, added):
+    from datacapture.mapping.alike import turned
+    found = turned("The rate is 6% for banks", today)
+    assert not found.swapped and [w for w in found.added if w != "was"] == added

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from difflib import SequenceMatcher
 from html import escape as e
 from pathlib import Path
 from typing import Any, Iterable
@@ -80,3 +81,41 @@ def diff(lines: list[str]) -> None:
     st.html("<div class='diff'>" + "".join(
         f"<div class='{'p' if line[0] == '+' else 'm'}'>{e(line)}</div>" for line in lines)
         + "</div>")
+
+
+def marked(text: str, *words: str) -> Html:
+    """The text with these words highlighted: the first the name, the others figures."""
+    found = "|".join(re.escape(w) for w in sorted(filter(None, words), key=len, reverse=True))
+    out, at = "", 0
+    for m in re.finditer(found, text, re.I) if found else ():
+        kind = "name" if m.group().lower() == words[0].lower() else "fig"
+        out += f"{e(text[at:m.start()])}<mark class='{kind}'>{e(m.group())}</mark>"
+        at = m.end()
+    return Html(out + e(text[at:]))
+
+
+def word_diff(old: str, new: str) -> tuple[Html, Html]:
+    """Both texts, with the words that differ highlighted."""
+    a, b = old.split(), new.split()
+    left, right = [], []
+    for what, i, j, k, m in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        for side, part, kind in ((left, a[i:j], "gone"), (right, b[k:m], "came")):
+            if part:
+                text = e(" ".join(part))
+                side.append(text if what == "equal" else f"<mark class='{kind}'>{text}</mark>")
+    return Html(" ".join(left)), Html(" ".join(right))
+
+
+def compare(old: list[str], new: list[str]) -> None:
+    """Day 1 beside day 2: only the lines that differ, changed words highlighted."""
+    rows = []
+    for what, i, j, k, m in SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
+        if what == "equal":
+            continue
+        for n in range(max(j - i, m - k)):
+            a, b = old[i + n] if i + n < j else "", new[k + n] if k + n < m else ""
+            left, right = word_diff(a, b)
+            rows.append(f"<div class='day'>{left or '<i>(this line is new)</i>'}</div><div class='to'>→</div>"
+                        f"<div class='day two'>{right or '<i>(the line is gone)</i>'}</div>")
+    st.html("<div class='days'><b>Day 1: as on the website</b><span></span><b>Day 2: your change</b>"
+            + "".join(rows) + "</div>")

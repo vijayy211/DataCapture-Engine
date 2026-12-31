@@ -25,7 +25,7 @@ from datacapture.config.loader import load_source, parse_source     # noqa: E402
 from datacapture.fetchers.base import FetchError                    # noqa: E402
 from datacapture.fetchers.registry import get_fetcher               # noqa: E402
 from datacapture.mapping import places, semantic                    # noqa: E402
-from datacapture.mapping.alike import MAX_TURNED, turned, words     # noqa: E402
+from datacapture.mapping.alike import MAX_TURNED                 # noqa: E402
 from datacapture.models import FetchResult                          # noqa: E402
 from datacapture.pipeline import run_source                         # noqa: E402
 from datacapture.store import capture, fixlog                       # noqa: E402
@@ -74,16 +74,20 @@ def open_page(form: dict) -> dict:
 def measure(source, last, spot, around) -> dict:
     """The same checks as mapping/places.py, with their numbers. A table row has no
     sentence: there only the score is used."""
+    order = source.match.order_matters(spot.name)
+    topic = source.match.topic_for(spot.name), source.match.words_for(spot.name)
     out = {**asdict(spot), "text": bool(last.sentence and spot.sentence), "meaning": None,
-           "score": places.score(last, spot, around, source.match.order_matters(spot.name)),
-           "topic_ok": not places.off_topic(last, spot),
-           "swap_ok": not places.swapped(last, spot, source.match.aliases)}
+           "score": places.score(last, spot, around, order),
+           "parts": places._parts(last, spot, around, order),
+           "same_kind": places._same_kind(last, spot),
+           "jump": last.kind in places.STEADY and places.near(last.value, spot.value) is False,
+           "topic_ok": not places.off_topic(last, spot, *topic),
+           "swap_ok": not places.swapped(last, spot, source.match)}
     if out["text"]:
-        then, now = (places.steady(f"{s.heading} {places._prose(s)}") for s in (last, spot))
+        then, now = (places.topic_text(s, topic[1]) for s in (last, spot))
         if semantic.available():
             out["meaning"] = 100.0 if then == now else 100 * semantic.similarity(then, [now])[0]
-        _, out["lost"], out["came"] = turned(last.sentence, spot.sentence,
-                                             frozenset(words(spot.name)))
+        out["turned"] = asdict(places.compare_words(last, spot, source.match))
     return out
 
 
@@ -119,9 +123,10 @@ def both_days(form: dict) -> dict:
     today = [measure(source, last, s, around) for s, around in page_text.spots(form, form["day2"])]
     return {"first": first, "last": asdict(last), "today": today,
             "second": run(path, Page(form["day2"])),
-            "limits": {"meaning": places.MIN_TOPIC, "share": MAX_TURNED,
+            "limits": {"meaning": source.match.topic_for(form["name"]),
+                       "words": source.match.words_for(form["name"]), "share": MAX_TURNED,
                        "score": source.match.confidence_for(form["name"]),
-                       "lead": places.MIN_LEAD}}
+                       "lead": places.MIN_LEAD, "claude": settings.llm_pick_min_confidence()}}
 
 
 if __name__ == "__main__":

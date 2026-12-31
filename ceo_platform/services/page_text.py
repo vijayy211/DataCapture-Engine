@@ -60,6 +60,9 @@ match:
   only: [{q(name)}]
   order: {str(form['order']).lower()}
   confidence: {int(form['confidence'])}
+  topic: {int(form.get('topic', 40))}
+  words: {int(form.get('words', 140))}
+  turn_words: {q(form.get('turn_words', {}))}
 {f'  seen: {{ {q(name)}: {q(seen)} }}' if seen else ''}
 fields:
   - {{ target: "Name", source: "label", required: true }}

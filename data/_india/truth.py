@@ -1,0 +1,27 @@
+"""The sentence with the CURRENT figure, written by reading each page. The first value in it is
+ours, unless PICK gives another number."""
+T={
+"pb_gst":r"^However, starting from September 22, 2025, 0% GST|^However, starting",
+"pb_fd":r"offers the highest fixed deposit interest rate of",
+"bb_ppf":r"^The PPF interest rate for the current quarter",
+"bb_repo":r"^The current repo rate in India",
+"bf_repo":r"^India's current repo rate|current repo rate (in India )?(is|stands)",
+"bf_revrepo":r"^The fixed reverse repo rate in India stands",
+"bf_epf":r"^EPF interest rate for FY .* (remains|is|stands)",
+"bf_toll":r"^The toll for a car at the Talegaon",
+"bf_gst":r"^Goods and Services Tax \(GST\) is levied at",
+"gr_gold":r"gold price in India stands",
+"gr_silver":r"^The price of silver in India today",
+"gr_petrol":r"^Today's petrol price in India",
+"te_infl":r"^Inflation Rate in India (increased|decreased|remained|eased)",
+"te_gdp":r"\(GDP\) in India expanded",
+"te_repo":r"repo rate",
+"te_rupee":r"^The USD/INR exchange rate (rose|fell|was|traded)",
+"te_unemp":r"^Unemployment Rate in India (increased|decreased|remained)",
+"te_fx":r"^Foreign Exchange Reserves in India (increased|decreased)",
+"te_yield":r"^The yield on India 10Y Bond Yield",
+"te_crr":r"^Cash Reserve Ratio in India (remained|increased|decreased)",
+"te_sensex":r"^India's main stock market index, the SENSEX",
+"zurich_gst":r"renewal premium will attract",
+"au_toll":r"^FASTag Annual Pass fee hiked to Rs 3,075 from April 1$",
+"bt_toll":r"fee to apply from April 1$"}

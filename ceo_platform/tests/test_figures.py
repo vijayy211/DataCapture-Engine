@@ -12,6 +12,7 @@ from streamlit.testing.v1 import AppTest
 HOME = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HOME))
 
+from components import flow, labs                                  # noqa: E402
 from services import control, figures, page_text             # noqa: E402
 
 RIGHT = "The current repo rate is 5.50% for all banks."
@@ -72,6 +73,7 @@ def test_places_and_sections(lines):
     (RIGHT.replace("is 5.50%", "was 4.90%"), []),
     ("The repo rate was 4.90% one year ago for all banks.", []),
     (RIGHT.replace("is 5.50%", "could be 6.00%"), []),
+    (RIGHT.replace("5.50%", "4.90% one year ago"), []),
     ("", []),
 ])
 def test_edits(lines, text, taken):
@@ -79,6 +81,65 @@ def test_edits(lines, text, taken):
     r = figures.test(form(day1=lines, day2=[x for x in day2 if x], place=1, claude=False))
     assert "error" not in r, r
     assert r["second"]["values"] == taken and r["second"]["claude"] == 0, r["second"]
+    # The picture must say what the engine did: all checks green only when it took the figure.
+    states = [s["state"] for s in flow.stages(r)]
+    assert states[6] == ("good" if taken else "bad") and ("bad" not in states[:5]) == bool(taken), states
+    if "was 4.90% for" in text:
+        assert states[:6] == ["good", "good", "bad", "good", "good", "warn"], states
+
+
+def test_what_can_be_opened_says_the_same_as_the_engine(lines):
+    r = figures.test(form(day1=lines, day2=[x.replace("is 5.50% for", "was 4.90% for") for x in lines],
+                          place=1, claude=False))
+    items = flow.stages(r)
+    run = items[2]["lab"]["cases"][0]
+    assert (run["label"], run["gone"], run["new"], run["m"], run["n"], run["swapped"]) == (
+        "This run", ["is"], ["was"], 1, 1, True)
+    weights = items[3]["lab"]
+    assert sum(i["points"] for i in weights["items"]) == pytest.approx(weights["score"], abs=0.06)
+    day = items[1]["lab"]["days"][1]
+    assert day["middle"] == "repo rate was 4.90%" and day["cut"] == [0, 0]
+
+
+def test_the_rules_of_a_website(lines):
+    own, wrong = figures.own_words("was: stood, hovered\nprovisional: provisional", "repo rate")
+    assert own == {"was": ["stood", "hovered"], "provisional": ["provisional"]} and not wrong
+    assert figures.own_words("stood", "repo rate")[1] and figures.own_words("was: is", "repo rate")[1]
+    day2 = [x.replace("is 5.50% for", "stood 4.90% for") for x in lines]
+    given = form(day1=lines, day2=day2, place=1, claude=False)
+    assert figures.test(given)["second"]["values"] == ["4.90%"]          # nobody told it what 'stood' means
+    r = figures.test({**given, "turn_words": own, "topic": 45, "words": 60})
+    assert not r["second"]["published"] and (r["limits"]["meaning"], r["limits"]["words"]) == (45, 60)
+    items = flow.stages(r, own=own)
+    assert items[2]["chip"] == "is → stood" and items[2]["lab"]["groups"][1]["own"] == ["stood", "hovered"]
+    assert len(items[2]["lab"]["groups"]) == len(labs.words(None, None)["groups"]) + 1
+
+
+def test_the_examples_show_every_outcome():
+    cases = {c["label"]: c for c in labs.words(None, None)["cases"]}
+    seen = [(c["m"], c["n"], len(c["synonyms"]), c["swapped"]) for c in cases.values()]
+    assert seen == [(1, 1, 0, True), (0, 0, 1, False), (0, 1, 0, False), (4, 5, 0, True), (1, 1, 0, False)]
+
+
+def test_the_flow_shows_website_text_as_text(lines):
+    evil = "The current repo rate is 5.50% </script><img src=x onerror=alert(1)>."
+    r = figures.test(form(day1=lines, day2=[evil if x == RIGHT else x for x in lines], place=1, claude=False))
+    assert "<img" not in "".join(s["html"] + s["chip"] for s in flow.stages(r))
+
+
+def test_one_click_changes(lines):
+    place = figures.find(form(), lines)[0]
+    assert [figures.tried(place, RIGHT, t) for t in figures.TRIES] == [
+        RIGHT.replace("5.50", "5.75"), RIGHT.replace("is 5.50", "was 4.90"),
+        RIGHT.replace("5.50%", "4.90% one year ago"), RIGHT.replace("is 5.50", "could be 6.00"), ""]
+    row = figures.find(form(), lines)[1]
+    assert [figures.tried(row, lines[row.line], t) for t in figures.TRIES][1:] == [None, None, None, ""]
+
+
+def test_the_presentation_page():
+    at = AppTest.from_file(str(HOME / "app.py"), default_timeout=60).run()
+    at.switch_page("views/presentation.py").run()
+    assert not at.exception and len(at.get("iframe")) == 1
 
 
 def test_a_table_row_can_be_ours(lines):
@@ -102,7 +163,10 @@ def test_page(site):
     next(t for t in at.text_input if t.label == "Address").set_value(site)
     press("Open the website")
     box = next(t for t in at.text_area if RIGHT in t.value)
-    box.set_value(box.value.replace("is 5.50%", "was 4.90%")).run()
+    box.set_value(box.value.replace("5.50%", "5.75%")).run()
+    press("Run the engine on the changed text")
+    assert "Taken: 5.75%" in " ".join(h.proto.body for h in at.get("html"))
+    press("It becomes an old figure: is → was")
     press("Run the engine on the changed text")
     assert "Held, nothing was taken. The best place says 4.90%" in " ".join(h.proto.body for h in at.get("html"))
     press("Undo my changes")

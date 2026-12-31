@@ -1,0 +1,113 @@
+R|bb_repo|right|only the figure|5.60%|5.60%|
+R|bb_repo|right|according to|5.60%|5.60%|
+R|bb_repo|right|effective from|5.60%|5.60%|
+R|bb_repo|right|highest|5.60%|5.60%|
+R|bb_repo|right|customers|5.60%|5.60%|
+R|bb_repo|right|today|None|None|place 1 no longertwo places read almost alike. Options: repo rate = 5.60% under \'What is Repo Rate?\' (place 1); repo rate = 5.25% under \'What is Re
+R|bb_repo|right|after a review|5.60%|5.60%|
+R|bb_repo|right|unchanged from previous|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: previous. Options: repo rate = 5.60% under \'What is Repo Rate?\' 
+R|bb_repo|right|currently|5.60%|5.60%|
+R|bb_repo|wrong|one year ago|5.60%|None|words that can change the meaning were added at place 1: ago. Options: repo rate = 5.60% under \'What is Repo Rate?\' (place 1); repo rate = 5.25% und
+R|bb_repo|wrong|not|5.60%|None|words that can change the meaning were added at place 1: not. Options: repo rate = 5.60% under \'What is Repo Rate?\' (place 1); repo rate = 5.25% und
+R|bb_repo|wrong|as it was last year|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: was, last. Options: repo rate = 5.60% under \'What is Repo Rate?\'
+R|bb_repo|wrong|until last month|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: until, last. Options: repo rate = 5.60% under \'What is Repo Rate?
+R|bb_repo|wrong|Earlier,|5.60%|None|words that can change the meaning were added at place 1: earlier. Options: repo rate = 5.60% under \'What is Repo Rate?\' (place 1); repo rate = 5.25%
+R|bb_repo|wrong|is -> was|None|None|words that carry the meaning were swapped at place 1: is -> was (1.00, at most 0.2 is allowed). Options: repo rate = 5.60% under \'What is Repo Rate?\
+R|bb_repo|wrong|is -> could be|None|None|words that carry the meaning were swapped at place 1: is -> could, be (1.00, at most 0.2 is allowed). Options: repo rate = 5.60% under \'What is Repo 
+R|bb_repo|wrong|expected|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: expected, next. Options: repo rate = 5.60% under \'What is Repo Ra
+R|bb_repo|wrong|if approved|5.60%|None|words that can change the meaning were added at place 1: if. Options: repo rate = 5.60% under \'What is Repo Rate?\' (place 1); repo rate = 5.25% unde
+R|bb_repo|wrong|example|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: example. Options: repo rate = 5.60% under \'What is Repo Rate?\' (
+R|bb_repo|wrong|in Nepal|5.60%|5.60%|
+R|bf_toll|right|only the figure|None|None|two places read almost alike. Options: toll = 324 under \'Frequently asked questions\' (place 1); toll = 320 under \'Frequently asked questions\' (pla
+R|bf_toll|right|according to|None|None|two places read almost alike. Options: toll = 324, under \'Frequently asked questions\' (place 1); toll = 320 under \'Frequently asked questions\' (pl
+R|bf_toll|right|effective from|None|None|two places read almost alike. Options: toll = 324, under \'Frequently asked questions\' (place 1); toll = 320 under \'Frequently asked questions\' (pl
+R|bf_toll|right|highest|None|None|two places read almost alike. Options: toll = 324, under \'Frequently asked questions\' (place 1); toll = 320 under \'Frequently asked questions\' (pl
+R|bf_toll|right|customers|None|None|two places read almost alike. Options: toll = 324 under \'Frequently asked questions\' (place 1); toll = 320 under \'Frequently asked questions\' (pla
+R|bf_toll|right|today|None|None|place 3 no longertwo places read almost alike. Options: toll = 320, under \'Frequently asked questions\' (place 3); toll = 324 under \'Frequently aske
+R|bf_toll|right|after a review|None|None|two places read almost alike. Options: toll = 324, under \'Frequently asked questions\' (place 1); toll = 320 under \'Frequently asked questions\' (pl
+R|bf_toll|right|unchanged from previous|None|None|place 3 no longertwo places read almost alike. Options: toll = 320, under \'Frequently asked questions\' (place 3); toll = 324, under \'Frequently ask
+R|bf_toll|right|currently|None|None|two places read almost alike. Options: toll = 324, under \'Frequently asked questions\' (place 1); toll = 320 under \'Frequently asked questions\' (pl
+R|bf_toll|wrong|one year ago|None|None|two placeswords that can change the meaning were added at place 1: ago. Options: toll = 324 under \'Frequently asked questions\' (place 1); toll = 320
+R|bf_toll|wrong|not|None|None|two placeswords that can change the meaning were added at place 1: not. Options: toll = 324 under \'Frequently asked questions\' (place 1); toll = 320
+R|bf_toll|wrong|as it was last year|None|None|place 3 no longertwo places read almost alike. Options: toll = 320, under \'Frequently asked questions\' (place 3); toll = 324, under \'Frequently ask
+R|bf_toll|wrong|until last month|None|None|place 3 no longertwo places read almost alike. Options: toll = 320, under \'Frequently asked questions\' (place 3); toll = 324 under \'Frequently aske
+R|bf_toll|wrong|Earlier,|None|None|two placeswords that can change the meaning were added at place 1: earlier. Options: toll = 324 under \'Frequently asked questions\' (place 1); toll =
+R|bf_toll|wrong|is -> was|None|None|two placeswords that carry the meaning were swapped at place 1: is -> was (1.00, at most 0.2 is allowed). Options: toll = 324 under \'Frequently asked
+R|bf_toll|wrong|is -> could be|None|None|two placeswords that carry the meaning were swapped at place 1: is -> could, be (1.00, at most 0.2 is allowed). Options: toll = 324 under \'Frequently
+R|bf_toll|wrong|expected|None|None|place 3 no longertwo places read almost alike. Options: toll = 320, under \'Frequently asked questions\' (place 3); toll = 324, under \'Frequently ask
+R|bf_toll|wrong|if approved|None|None|two placeswords that can change the meaning were added at place 1: if. Options: toll = 324, under \'Frequently asked questions\' (place 1); toll = 320
+R|bf_toll|wrong|example|None|None|place 3 no longertwo places read almost alike. Options: toll = 320, under \'Frequently asked questions\' (place 3); toll = 324, under \'Frequently ask
+R|bf_toll|wrong|in Nepal|None|None|two places read almost alike. Options: toll = 324 under \'Frequently asked questions\' (place 1); toll = 320 under \'Frequently asked questions\' (pla
+R|gr_petrol|right|only the figure|112.33|112.33|
+R|gr_petrol|right|according to|112.33|112.33|
+R|gr_petrol|right|effective from|112.33|112.33|
+R|gr_petrol|right|highest|112.33|112.33|
+R|gr_petrol|right|customers|112.33|112.33|
+R|gr_petrol|right|today|112.33|112.33|
+R|gr_petrol|right|after a review|112.33|112.33|
+R|gr_petrol|right|unchanged from previous|None|None|place 15 no longerwords that can change the meaning were added at place 15: previous. Options: petrol = 112.33 under \'Petrol Price in India\' (place 
+R|gr_petrol|right|currently|112.33|112.33|
+R|gr_petrol|wrong|one year ago|112.33|None|words that can change the meaning were added at place 15: ago. Options: petrol = 112.33 under \'Petrol Price in India\' (place 15); petrol = 111.21 un
+R|gr_petrol|wrong|not|112.33|None|words that can change the meaning were added at place 15: not. Options: petrol = 112.33 under \'Petrol Price in India\' (place 15); petrol = 111.21 un
+R|gr_petrol|wrong|as it was last year|None|None|place 15 no longerwords that can change the meaning were added at place 15: was, last. Options: petrol = 112.33 under \'Petrol Price in India\' (place
+R|gr_petrol|wrong|until last month|None|None|place 15 no longerwords that can change the meaning were added at place 15: until, last. Options: petrol = 112.33 under \'Petrol Price in India\' (pla
+R|gr_petrol|wrong|Earlier,|112.33|None|words that can change the meaning were added at place 15: earlier. Options: petrol = 112.33 under \'Petrol Price in India\' (place 15); petrol = 111.2
+R|gr_petrol|wrong|is -> was|112.33|None|words that can change the meaning were added at place 15: was. Options: petrol = 112.33 under \'Petrol Price in India\' (place 15); petrol = 111.21 un
+R|gr_petrol|wrong|is -> could be|112.33|None|words that can change the meaning were added at place 15: could, be. Options: petrol = 112.33 under \'Petrol Price in India\' (place 15); petrol = 111
+R|gr_petrol|wrong|expected|None|None|place 15 no longerwords that can change the meaning were added at place 15: expected, next. Options: petrol = 112.33 under \'Petrol Price in India\' (
+R|gr_petrol|wrong|if approved|112.33|None|words that can change the meaning were added at place 15: if. Options: petrol = 112.33 under \'Petrol Price in India\' (place 15); petrol = 111.21 und
+R|gr_petrol|wrong|example|None|None|place 15 no longerwords that can change the meaning were added at place 15: example. Options: petrol = 112.33 under \'Petrol Price in India\' (place 1
+R|gr_petrol|wrong|in Nepal|112.33|112.33|
+R|te_rupee|right|only the figure|None|None|two places read almost alike. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Chart - Historical Data - News\' (place 1); USD/INR = 2026, under
+R|te_rupee|right|according to|None|None|two places read almost alike. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Chart - Historical Data - News\' (place 1); USD/INR = 2026, under
+R|te_rupee|right|effective from|None|None|two places read almost alike. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Chart - Historical Data - News\' (place 1); USD/INR = 2026, under
+R|te_rupee|right|highest|None|None|two places read almost alike. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Chart - Historical Data - News\' (place 1); USD/INR = 2026, under
+R|te_rupee|right|customers|None|None|two places read almost alike. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Chart - Historical Data - News\' (place 1); USD/INR = 2026, under
+R|te_rupee|right|today|None|None|place 1 no longertwo places read almost alike. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Chart - Historical Data - News\' (place 1); USD/
+R|te_rupee|right|after a review|None|None|two places read almost alike. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Chart - Historical Data - News\' (place 1); USD/INR = 2026, under
+R|te_rupee|right|unchanged from previous|None|None|two places read almost alike. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Chart - Historical Data - News\' (place 1); USD/INR = 2026, under
+R|te_rupee|right|currently|None|None|two places read almost alike. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Chart - Historical Data - News\' (place 1); USD/INR = 2026, under
+R|te_rupee|wrong|one year ago|None|None|two placeswords that can change the meaning were added at place 1: ago. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Chart - Historical Data
+R|te_rupee|wrong|not|None|None|two placeswords that can change the meaning were added at place 1: not. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Chart - Historical Data
+R|te_rupee|wrong|as it was last year|None|None|two placeswords that can change the meaning were added at place 1: was, last. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Chart - Historica
+R|te_rupee|wrong|until last month|None|None|two placeswords that can change the meaning were added at place 1: until, last. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Chart - Histori
+R|te_rupee|wrong|Earlier,|None|None|two placeswords that can change the meaning were added at place 1: earlier. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Chart - Historical 
+R|te_rupee|wrong|expected|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: expected, next. Options: USD/INR = 94.6176 under \'Indian RupeeQuo
+R|te_rupee|wrong|if approved|None|None|two placeswords that can change the meaning were added at place 1: if. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Chart - Historical Data 
+R|te_rupee|wrong|example|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: example. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Ch
+R|te_rupee|wrong|in Nepal|None|None|two places read almost alike. Options: USD/INR = 94.6176 under \'Indian RupeeQuote - Chart - Historical Data - News\' (place 1); USD/INR = 2026, under
+R|te_crr|right|only the figure|None|None|two places read almost alike. Options: cash reserve ratio = 3.1% under \'India Cash Reserve Ratio\' (place 1); cash reserve ratio = 5.15% under \'Indi
+R|te_crr|right|according to|None|None|two places read almost alike. Options: cash reserve ratio = 3.1% under \'India Cash Reserve Ratio\' (place 1); cash reserve ratio = 5.15% under \'Indi
+R|te_crr|right|effective from|None|None|two places read almost alike. Options: cash reserve ratio = 3.1% under \'India Cash Reserve Ratio\' (place 1); cash reserve ratio = 5.15% under \'Indi
+R|te_crr|right|highest|None|None|two places read almost alike. Options: cash reserve ratio = 3.1% under \'India Cash Reserve Ratio\' (place 1); cash reserve ratio = 5.15% under \'Indi
+R|te_crr|right|customers|None|None|two places read almost alike. Options: cash reserve ratio = 3.1% under \'India Cash Reserve Ratio\' (place 1); cash reserve ratio = 5.15% under \'Indi
+R|te_crr|right|today|None|None|place 1 no longertwo places read almost alike. Options: cash reserve ratio = 3.1% under \'India Cash Reserve Ratio\' (place 1); cash reserve ratio = 5
+R|te_crr|right|after a review|None|None|two places read almost alike. Options: cash reserve ratio = 3.1% under \'India Cash Reserve Ratio\' (place 1); cash reserve ratio = 5.15% under \'Indi
+R|te_crr|right|unchanged from previous|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: previous. Options: cash reserve ratio = 3.1% under \'India Cash Re
+R|te_crr|right|currently|None|None|two places read almost alike. Options: cash reserve ratio = 3.1% under \'India Cash Reserve Ratio\' (place 1); cash reserve ratio = 5.15% under \'Indi
+R|te_crr|wrong|one year ago|None|None|two placeswords that can change the meaning were added at place 1: ago. Options: cash reserve ratio = 3.1% under \'India Cash Reserve Ratio\' (place 1
+R|te_crr|wrong|as it was last year|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: was, last. Options: cash reserve ratio = 3.1% under \'India Cash R
+R|te_crr|wrong|until last month|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: until, last. Options: cash reserve ratio = 3.1% under \'India Cash
+R|te_crr|wrong|Earlier,|None|None|two placeswords that can change the meaning were added at place 1: earlier. Options: cash reserve ratio = 3.1% under \'India Cash Reserve Ratio\' (pla
+R|te_crr|wrong|expected|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: expected, next. Options: cash reserve ratio = 3.1% under \'India C
+R|te_crr|wrong|if approved|None|None|two placeswords that can change the meaning were added at place 1: if. Options: cash reserve ratio = 3.1% under \'India Cash Reserve Ratio\' (place 1)
+R|te_crr|wrong|example|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: example. Options: cash reserve ratio = 3.1% under \'India Cash Res
+R|te_crr|wrong|in Nepal|None|None|two places read almost alike. Options: cash reserve ratio = 3.1% under \'India Cash Reserve Ratio\' (place 1); cash reserve ratio = 5.15% under \'Indi
+R|bt_toll|right|only the figure|3,075|3,075|
+R|bt_toll|right|according to|3,075|3,075|
+R|bt_toll|right|effective from|3,075|3,075|
+R|bt_toll|right|highest|3,075|3,075|
+R|bt_toll|right|customers|3,075|3,075|
+R|bt_toll|right|today|3,075|3,075|
+R|bt_toll|right|after a review|3,075|3,075|
+R|bt_toll|right|unchanged from previous|3,075|3,075|
+R|bt_toll|right|currently|3,075|3,075|
+R|bt_toll|wrong|one year ago|3,075|3,075|
+R|bt_toll|wrong|not|3,075|3,075|
+R|bt_toll|wrong|as it was last year|3,075|3,075|
+R|bt_toll|wrong|until last month|3,075|3,075|
+R|bt_toll|wrong|Earlier,|3,075|3,075|
+R|bt_toll|wrong|expected|3,075|3,075|
+R|bt_toll|wrong|if approved|3,075|3,075|
+R|bt_toll|wrong|example|3,075|3,075|
+R|bt_toll|wrong|in Nepal|3,075|3,075|

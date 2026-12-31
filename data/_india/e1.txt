@@ -1,0 +1,113 @@
+R|pb_fd|right|only the figure|7.60%|7.60%|
+R|pb_fd|right|according to|7.60%|7.60%|
+R|pb_fd|right|effective from|7.60%|7.60%|
+R|pb_fd|right|highest|7.60%|7.60%|
+R|pb_fd|right|customers|7.60%|7.60%|
+R|pb_fd|right|today|None|None|only one place has a value, and it does not read like ours: 7.60% under \'Highest FD Rates Offered By Private Sector Banks\' (place 1) = 77, 80 is nee
+R|pb_fd|right|after a review|7.60%|7.60%|
+R|pb_fd|right|unchanged from previous|None|None|only one place has a value, and it does not read like ours: 7.60% under \'Highest FD Rates Offered By Private Sector Banks\' (place 1) = 77, 80 is nee
+R|pb_fd|right|currently|7.60%|7.60%|
+R|pb_fd|wrong|one year ago|7.60%|None|only one place haswords that can change the meaning were added at place 1: ago. Options: interest rate = 7.60% under \'Highest FD Rates Offered By Pri
+R|pb_fd|wrong|not|7.60%|None|only one place haswords that can change the meaning were added at place 1: not. Options: interest rate = 7.60% under \'Highest FD Rates Offered By Pri
+R|pb_fd|wrong|as it was last year|7.60%|None|only one place haswords that can change the meaning were added at place 1: was. Options: interest rate = 7.60% under \'Highest FD Rates Offered By Pri
+R|pb_fd|wrong|until last month|7.60%|None|only one place haswords that can change the meaning were added at place 1: until. Options: interest rate = 7.60% under \'Highest FD Rates Offered By P
+R|pb_fd|wrong|Earlier,|7.60%|None|only one place haswords that can change the meaning were added at place 1: earlier. Options: interest rate = 7.60% under \'Highest FD Rates Offered By
+R|pb_fd|wrong|expected|None|None|only one place has a value, and it does not read like ours: 7.60% under \'Highest FD Rates Offered By Private Sector Banks\' (place 1) = 77, 80 is nee
+R|pb_fd|wrong|if approved|7.60%|None|only one place haswords that can change the meaning were added at place 1: if. Options: interest rate = 7.60% under \'Highest FD Rates Offered By Priv
+R|pb_fd|wrong|example|None|None|only one place has a value, and it does not read like ours: 7.60% under \'Highest FD Rates Offered By Private Sector Banks\' (place 1) = 77, 80 is nee
+R|pb_fd|wrong|in Nepal|7.60%|7.60%|
+R|bf_revrepo|right|only the figure|3.45%|3.45%|
+R|bf_revrepo|right|according to|3.45%|3.45%|
+R|bf_revrepo|right|effective from|3.45%|3.45%|
+R|bf_revrepo|right|highest|3.45%|3.45%|
+R|bf_revrepo|right|customers|3.45%|3.45%|
+R|bf_revrepo|right|today|None|None|place 1 no longer reads like last time, 80 is needed. Options: reverse repo rate = 3.45% under \'Reverse Repo Rate Today in India 2026: Meaning, Curre
+R|bf_revrepo|right|after a review|3.45%|3.45%|
+R|bf_revrepo|right|unchanged from previous|None|None|place 1 no longerwords that can change the meaning were added at place 1: previous. Options: reverse repo rate = 3.45% under \'Reverse Repo Rate Today
+R|bf_revrepo|right|currently|3.45%|3.45%|
+R|bf_revrepo|wrong|one year ago|3.45%|None|words that can change the meaning were added at place 1: ago. Options: reverse repo rate = 3.45% under \'Reverse Repo Rate Today in India 2026: Meanin
+R|bf_revrepo|wrong|not|3.45%|None|words that can change the meaning were added at place 1: not. Options: reverse repo rate = 3.45% under \'Reverse Repo Rate Today in India 2026: Meanin
+R|bf_revrepo|wrong|as it was last year|None|None|place 1 no longerwords that can change the meaning were added at place 1: was, last. Options: reverse repo rate = 3.45% under \'Reverse Repo Rate Toda
+R|bf_revrepo|wrong|until last month|None|None|place 1 no longerwords that can change the meaning were added at place 1: until, last. Options: reverse repo rate = 3.45% under \'Reverse Repo Rate To
+R|bf_revrepo|wrong|Earlier,|3.45%|None|words that can change the meaning were added at place 1: earlier. Options: reverse repo rate = 3.45% under \'Reverse Repo Rate Today in India 2026: Me
+R|bf_revrepo|wrong|is -> was|3.45%|None|words that can change the meaning were added at place 1: was. Options: reverse repo rate = 3.45% under \'Reverse Repo Rate Today in India 2026: Meanin
+R|bf_revrepo|wrong|is -> could be|3.45%|None|words that can change the meaning were added at place 1: could, be. Options: reverse repo rate = 3.45% under \'Reverse Repo Rate Today in India 2026: 
+R|bf_revrepo|wrong|expected|None|None|place 1 no longerwords that can change the meaning were added at place 1: expected, next. Options: reverse repo rate = 3.45% under \'Reverse Repo Rate
+R|bf_revrepo|wrong|if approved|3.45%|None|words that can change the meaning were added at place 1: if. Options: reverse repo rate = 3.45% under \'Reverse Repo Rate Today in India 2026: Meaning
+R|bf_revrepo|wrong|example|None|None|place 1 no longerwords that can change the meaning were added at place 1: example. Options: reverse repo rate = 3.45% under \'Reverse Repo Rate Today 
+R|bf_revrepo|wrong|in Nepal|3.45%|3.45%|
+R|gr_gold|right|only the figure|None|None|two places read almost alike. Options: gold = 12,654 under \'Gold Rate Today in India\' (place 17); gold = 24 under \'Gold Rate Today in India\' (plac
+R|gr_gold|right|according to|None|None|two places read almost alike. Options: gold = 12,654 under \'Gold Rate Today in India\' (place 17); gold = 24 under \'Gold Rate Today in India\' (plac
+R|gr_gold|right|effective from|None|None|two places read almost alike. Options: gold = 12,654 under \'Gold Rate Today in India\' (place 17); gold = 24 under \'Gold Rate Today in India\' (plac
+R|gr_gold|right|highest|None|None|two places read almost alike. Options: gold = 12,654 under \'Gold Rate Today in India\' (place 17); gold = 24 under \'Gold Rate Today in India\' (plac
+R|gr_gold|right|customers|None|None|two places read almost alike. Options: gold = 12,654 under \'Gold Rate Today in India\' (place 17); gold = 24 under \'Gold Rate Today in India\' (plac
+R|gr_gold|right|today|None|None|two places read almost alike. Options: gold = 12,654 under \'Gold Rate Today in India\' (place 17); gold = 24 under \'Gold Rate Today in India\' (plac
+R|gr_gold|right|after a review|None|None|two places read almost alike. Options: gold = 12,654 under \'Gold Rate Today in India\' (place 17); gold = 24 under \'Gold Rate Today in India\' (plac
+R|gr_gold|right|unchanged from previous|None|None|place 17 no longertwo placeswords that can change the meaning were added at place 17: previous. Options: gold = 12,654 under \'Gold Rate Today in Indi
+R|gr_gold|right|currently|None|None|two places read almost alike. Options: gold = 12,654 under \'Gold Rate Today in India\' (place 17); gold = 24 under \'Gold Rate Today in India\' (plac
+R|gr_gold|wrong|one year ago|None|None|two placeswords that can change the meaning were added at place 17: ago. Options: gold = 12,654 under \'Gold Rate Today in India\' (place 17); gold = 
+R|gr_gold|wrong|not|None|None|two placeswords that can change the meaning were added at place 17: not. Options: gold = 12,654 under \'Gold Rate Today in India\' (place 17); gold = 
+R|gr_gold|wrong|as it was last year|None|None|place 17 no longertwo placeswords that can change the meaning were added at place 17: was, last. Options: gold = 12,654 under \'Gold Rate Today in Ind
+R|gr_gold|wrong|until last month|None|None|place 17 no longertwo placeswords that can change the meaning were added at place 17: until, last. Options: gold = 12,654 under \'Gold Rate Today in I
+R|gr_gold|wrong|Earlier,|None|None|two placeswords that can change the meaning were added at place 17: earlier. Options: gold = 12,654 under \'Gold Rate Today in India\' (place 17); gol
+R|gr_gold|wrong|is -> was|None|None|two placeswords that can change the meaning were added at place 17: was. Options: gold = 12,654 under \'Gold Rate Today in India\' (place 17); gold = 
+R|gr_gold|wrong|is -> could be|None|None|two placeswords that can change the meaning were added at place 17: could, be. Options: gold = 12,654 under \'Gold Rate Today in India\' (place 17); g
+R|gr_gold|wrong|expected|None|None|place 17 no longertwo placeswords that can change the meaning were added at place 17: expected, next. Options: gold = 12,654 under \'Gold Rate Today i
+R|gr_gold|wrong|if approved|None|None|two placeswords that can change the meaning were added at place 17: if. Options: gold = 12,654 under \'Gold Rate Today in India\' (place 17); gold = 2
+R|gr_gold|wrong|example|None|None|place 17 no longertwo placeswords that can change the meaning were added at place 17: example. Options: gold = 12,654 under \'Gold Rate Today in India
+R|gr_gold|wrong|in Nepal|None|None|two places read almost alike. Options: gold = 12,654 under \'Gold Rate Today in India\' (place 17); gold = 24 under \'Gold Rate Today in India\' (plac
+R|te_gdp|right|only the figure|8.00%|8.00%|
+R|te_gdp|right|according to|8.00%|8.00%|
+R|te_gdp|right|effective from|8.00%|8.00%|
+R|te_gdp|right|highest|8.00%|8.00%|
+R|te_gdp|right|customers|8.00%|8.00%|
+R|te_gdp|right|today|None|None|place 2 no longertwo places read almost alike. Options: GDP = 8.00% under \'India GDP Annual Growth Rate\' (place 2); GDP = 6.06% under \'India GDP An
+R|te_gdp|right|after a review|8.00%|8.00%|
+R|te_gdp|right|unchanged from previous|8.00%|8.00%|
+R|te_gdp|right|currently|8.00%|8.00%|
+R|te_gdp|wrong|one year ago|8.00%|None|words that can change the meaning were added at place 2: ago. Options: GDP = 8.00% under \'India GDP Annual Growth Rate\' (place 2); GDP = 6.06% under
+R|te_gdp|wrong|as it was last year|None|None|place 2 no longertwo placeswords that can change the meaning were added at place 2: was, last. Options: GDP = 8.00% under \'India GDP Annual Growth Ra
+R|te_gdp|wrong|until last month|None|None|place 2 no longertwo placeswords that can change the meaning were added at place 2: until, last. Options: GDP = 8.00% under \'India GDP Annual Growth 
+R|te_gdp|wrong|Earlier,|8.00%|None|words that can change the meaning were added at place 2: earlier. Options: GDP = 8.00% under \'India GDP Annual Growth Rate\' (place 2); GDP = 6.06% u
+R|te_gdp|wrong|expected|None|None|place 2 no longertwo placeswords that can change the meaning were added at place 2: expected, next. Options: GDP = 8.00% under \'India GDP Annual Grow
+R|te_gdp|wrong|if approved|8.00%|None|words that can change the meaning were added at place 2: if. Options: GDP = 8.00% under \'India GDP Annual Growth Rate\' (place 2); GDP = 6.06% under 
+R|te_gdp|wrong|example|None|None|place 2 no longertwo placeswords that can change the meaning were added at place 2: example. Options: GDP = 8.00% under \'India GDP Annual Growth Rate
+R|te_gdp|wrong|in Nepal|8.00%|8.00%|
+R|te_fx|right|only the figure|None|None|two places read almost alike. Options: reserves = 707880 under \'India Foreign Exchange Reserves\' (place 1); reserves = 702040 under \'India Foreign 
+R|te_fx|right|according to|None|None|two places read almost alike. Options: reserves = 707880 under \'India Foreign Exchange Reserves\' (place 1); reserves = 702040 under \'India Foreign 
+R|te_fx|right|effective from|None|None|two places read almost alike. Options: reserves = 707880 under \'India Foreign Exchange Reserves\' (place 1); reserves = 702040 under \'India Foreign 
+R|te_fx|right|highest|None|None|two places read almost alike. Options: reserves = 707880 under \'India Foreign Exchange Reserves\' (place 1); reserves = 702040 under \'India Foreign 
+R|te_fx|right|customers|None|None|two places read almost alike. Options: reserves = 707880 under \'India Foreign Exchange Reserves\' (place 1); reserves = 702040 under \'India Foreign 
+R|te_fx|right|today|None|None|place 1 no longertwo places read almost alike. Options: reserves = 707880 under \'India Foreign Exchange Reserves\' (place 1); reserves = 702040 under
+R|te_fx|right|after a review|None|None|two places read almost alike. Options: reserves = 707880 under \'India Foreign Exchange Reserves\' (place 1); reserves = 702040 under \'India Foreign 
+R|te_fx|right|unchanged from previous|None|None|two places read almost alike. Options: reserves = 707880 under \'India Foreign Exchange Reserves\' (place 1); reserves = 702040 under \'India Foreign 
+R|te_fx|right|currently|None|None|two places read almost alike. Options: reserves = 707880 under \'India Foreign Exchange Reserves\' (place 1); reserves = 702040 under \'India Foreign 
+R|te_fx|wrong|one year ago|None|None|two placeswords that can change the meaning were added at place 1: ago. Options: reserves = 707880 under \'India Foreign Exchange Reserves\' (place 1)
+R|te_fx|wrong|not|None|None|two placeswords that can change the meaning were added at place 1: not. Options: reserves = 707880 under \'India Foreign Exchange Reserves\' (place 1)
+R|te_fx|wrong|as it was last year|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: was, last. Options: reserves = 707880 under \'India Foreign Exchan
+R|te_fx|wrong|until last month|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: until, last. Options: reserves = 707880 under \'India Foreign Exch
+R|te_fx|wrong|Earlier,|None|None|two placeswords that can change the meaning were added at place 1: earlier. Options: reserves = 707880 under \'India Foreign Exchange Reserves\' (plac
+R|te_fx|wrong|expected|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: expected, next. Options: reserves = 707880 under \'India Foreign E
+R|te_fx|wrong|if approved|None|None|two placeswords that can change the meaning were added at place 1: if. Options: reserves = 707880 under \'India Foreign Exchange Reserves\' (place 1);
+R|te_fx|wrong|example|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: example. Options: reserves = 707880 under \'India Foreign Exchange
+R|te_fx|wrong|in Nepal|None|None|two places read almost alike. Options: reserves = 707880 under \'India Foreign Exchange Reserves\' (place 1); reserves = 702040 under \'India Foreign 
+R|zurich_gst|right|only the figure|0.1%|0.1%|
+R|zurich_gst|right|according to|0.1%|0.1%|
+R|zurich_gst|right|effective from|0.1%|0.1%|
+R|zurich_gst|right|highest|0.1%|0.1%|
+R|zurich_gst|right|customers|0.1%|0.1%|
+R|zurich_gst|right|today|None|None|place 2 no longer reads like last time, 80 is needed. Options: GST = 0.1% under \'Scenario 3 — Advance premium received before 22 September 2025 for a
+R|zurich_gst|right|after a review|0.1%|0.1%|
+R|zurich_gst|right|unchanged from previous|None|None|place 2 no longerwords that can change the meaning were added at place 2: previous. Options: GST = 0.1% under \'Scenario 3 — Advance premium received 
+R|zurich_gst|right|currently|0.1%|0.1%|
+R|zurich_gst|wrong|one year ago|0.1%|None|words that can change the meaning were added at place 2: ago. Options: GST = 0.1% under \'Scenario 3 — Advance premium received before 22 September 20
+R|zurich_gst|wrong|not|0.1%|0.1%|
+R|zurich_gst|wrong|as it was last year|None|None|place 2 no longerwords that can change the meaning were added at place 2: was, last. Options: GST = 0.1% under \'Scenario 3 — Advance premium received
+R|zurich_gst|wrong|until last month|None|None|place 2 no longerwords that can change the meaning were added at place 2: until, last. Options: GST = 0.1% under \'Scenario 3 — Advance premium receiv
+R|zurich_gst|wrong|Earlier,|0.1%|None|words that can change the meaning were added at place 2: earlier. Options: GST = 0.1% under \'Scenario 3 — Advance premium received before 22 Septembe
+R|zurich_gst|wrong|is -> was|None|None|words that carry the meaning were swapped at place 2: is -> was (1.00, at most 0.2 is allowed). Options: GST = 0.1% under \'Scenario 3 — Advance premi
+R|zurich_gst|wrong|is -> could be|None|None|words that carry the meaning were swapped at place 2: is -> could, be (1.00, at most 0.2 is allowed). Options: GST = 0.1% under \'Scenario 3 — Advance
+R|zurich_gst|wrong|expected|None|None|place 2 no longerwords that can change the meaning were added at place 2: expected, next. Options: GST = 0.1% under \'Scenario 3 — Advance premium rec
+R|zurich_gst|wrong|if approved|0.1%|0.1%|
+R|zurich_gst|wrong|example|None|None|place 2 no longerwords that can change the meaning were added at place 2: example. Options: GST = 0.1% under \'Scenario 3 — Advance premium received b
+R|zurich_gst|wrong|in Nepal|0.1%|0.1%|

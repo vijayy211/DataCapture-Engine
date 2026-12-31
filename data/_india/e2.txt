@@ -1,0 +1,114 @@
+R|bb_ppf|right|only the figure|7.2%|7.2%|
+R|bb_ppf|right|according to|7.2%|7.2%|
+R|bb_ppf|right|effective from|7.2%|7.2%|
+R|bb_ppf|right|highest|7.2%|7.2%|
+R|bb_ppf|right|customers|7.2%|7.2%|
+R|bb_ppf|right|today|None|None|only one place has a value, and it does not read like ours: 7.2% under \'PPF Interest Rate\' (place 1) = 77, 80 is needed. Options: PPF interest rate 
+R|bb_ppf|right|after a review|7.2%|7.2%|
+R|bb_ppf|right|unchanged from previous|None|None|only one place has a value, and it does not read like ours: 7.2% under \'PPF Interest Rate\' (place 1) = 77, 80 is needed. Options: PPF interest rate 
+R|bb_ppf|right|currently|7.2%|7.2%|
+R|bb_ppf|wrong|one year ago|7.2%|None|only one place haswords that can change the meaning were added at place 1: ago. Options: PPF interest rate = 7.2% under \'PPF Interest Rate\' (place 1
+R|bb_ppf|wrong|not|7.2%|None|only one place haswords that can change the meaning were added at place 1: not. Options: PPF interest rate = 7.2% under \'PPF Interest Rate\' (place 1
+R|bb_ppf|wrong|as it was last year|None|None|only one place has a value, and it does not read like ours: 7.2% under \'PPF Interest Rate\' (place 1) = 77, 80 is needed. Options: PPF interest rate 
+R|bb_ppf|wrong|until last month|None|None|only one place has a value, and it does not read like ours: 7.2% under \'PPF Interest Rate\' (place 1) = 77, 80 is needed. Options: PPF interest rate 
+R|bb_ppf|wrong|Earlier,|7.2%|None|only one place haswords that can change the meaning were added at place 1: earlier. Options: PPF interest rate = 7.2% under \'PPF Interest Rate\' (pla
+R|bb_ppf|wrong|is -> was|None|None|only one place haswords that carry the meaning were swapped at place 1: is -> was (1.00, at most 0.2 is allowed). Options: PPF interest rate = 7.2% un
+R|bb_ppf|wrong|is -> could be|None|None|only one place haswords that carry the meaning were swapped at place 1: is -> could, be (1.00, at most 0.2 is allowed). Options: PPF interest rate = 7
+R|bb_ppf|wrong|expected|None|None|only one place has a value, and it does not read like ours: 7.2% under \'PPF Interest Rate\' (place 1) = 77, 80 is needed. Options: PPF interest rate 
+R|bb_ppf|wrong|if approved|7.2%|None|only one place haswords that can change the meaning were added at place 1: if. Options: PPF interest rate = 7.2% under \'PPF Interest Rate\' (place 1)
+R|bb_ppf|wrong|example|None|None|only one place has a value, and it does not read like ours: 7.2% under \'PPF Interest Rate\' (place 1) = 77, 80 is needed. Options: PPF interest rate 
+R|bb_ppf|wrong|in Nepal|7.2%|7.2%|
+R|bf_epf|right|only the figure|8.35%|8.35%|
+R|bf_epf|right|according to|8.35%|8.35%|
+R|bf_epf|right|effective from|8.35%|8.35%|
+R|bf_epf|right|highest|8.35%|8.35%|
+R|bf_epf|right|customers|8.35%|8.35%|
+R|bf_epf|right|today|None|None|place 1 no longertwo places read almost alike. Options: EPF interest rate = 8.35% under \'EPF Interest Rate\' (place 1); EPF interest rate = 8.25% und
+R|bf_epf|right|after a review|8.35%|8.35%|
+R|bf_epf|right|unchanged from previous|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: previous. Options: EPF interest rate = 8.35% under \'EPF Interest 
+R|bf_epf|right|currently|8.35%|8.35%|
+R|bf_epf|wrong|one year ago|8.35%|None|words that can change the meaning were added at place 1: ago. Options: EPF interest rate = 8.35% under \'EPF Interest Rate\' (place 1); EPF interest r
+R|bf_epf|wrong|not|8.35%|None|words that can change the meaning were added at place 1: not. Options: EPF interest rate = 8.35% under \'EPF Interest Rate\' (place 1); EPF interest r
+R|bf_epf|wrong|as it was last year|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: was, last. Options: EPF interest rate = 8.35% under \'EPF Interest
+R|bf_epf|wrong|until last month|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: until, last. Options: EPF interest rate = 8.35% under \'EPF Intere
+R|bf_epf|wrong|Earlier,|8.35%|None|words that can change the meaning were added at place 1: earlier. Options: EPF interest rate = 8.35% under \'EPF Interest Rate\' (place 1); EPF intere
+R|bf_epf|wrong|is -> was|8.35%|None|words that can change the meaning were added at place 1: was. Options: EPF interest rate = 8.35% under \'EPF Interest Rate\' (place 1); EPF interest r
+R|bf_epf|wrong|is -> could be|8.35%|None|words that can change the meaning were added at place 1: could, be. Options: EPF interest rate = 8.35% under \'EPF Interest Rate\' (place 1); EPF inte
+R|bf_epf|wrong|expected|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: expected, next. Options: EPF interest rate = 8.35% under \'EPF Int
+R|bf_epf|wrong|if approved|8.35%|None|words that can change the meaning were added at place 1: if. Options: EPF interest rate = 8.35% under \'EPF Interest Rate\' (place 1); EPF interest ra
+R|bf_epf|wrong|example|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: example. Options: EPF interest rate = 8.35% under \'EPF Interest R
+R|bf_epf|wrong|in Nepal|8.35%|8.35%|
+R|gr_silver|right|only the figure|None|None|two places read almost alike. Options: silver = 161.51 under \'Silver Price in India\' (place 16); silver = 1,59,900 under \'Silver Price in India\' (
+R|gr_silver|right|according to|None|None|two places read almost alike. Options: silver = 161.51 under \'Silver Price in India\' (place 16); silver = 1,59,900 under \'Silver Price in India\' (
+R|gr_silver|right|effective from|None|None|two places read almost alike. Options: silver = 161.51 under \'Silver Price in India\' (place 16); silver = 1,59,900 under \'Silver Price in India\' (
+R|gr_silver|right|highest|None|None|two places read almost alike. Options: silver = 161.51 under \'Silver Price in India\' (place 16); silver = 1,59,900 under \'Silver Price in India\' (
+R|gr_silver|right|customers|None|None|two places read almost alike. Options: silver = 161.51 under \'Silver Price in India\' (place 16); silver = 1,59,900 under \'Silver Price in India\' (
+R|gr_silver|right|today|None|None|two places read almost alike. Options: silver = 161.51 under \'Silver Price in India\' (place 16); silver = 1,59,900 under \'Silver Price in India\' (
+R|gr_silver|right|after a review|None|None|two places read almost alike. Options: silver = 161.51 under \'Silver Price in India\' (place 16); silver = 1,59,900 under \'Silver Price in India\' (
+R|gr_silver|right|unchanged from previous|None|None|place 16 no longertwo placeswords that can change the meaning were added at place 16: previous. Options: silver = 161.51 under \'Silver Price in India
+R|gr_silver|right|currently|None|None|two places read almost alike. Options: silver = 161.51 under \'Silver Price in India\' (place 16); silver = 1,59,900 under \'Silver Price in India\' (
+R|gr_silver|wrong|one year ago|None|None|two placeswords that can change the meaning were added at place 16: ago. Options: silver = 161.51 under \'Silver Price in India\' (place 16); silver =
+R|gr_silver|wrong|not|None|None|two placeswords that can change the meaning were added at place 16: not. Options: silver = 161.51 under \'Silver Price in India\' (place 16); silver =
+R|gr_silver|wrong|as it was last year|None|None|place 16 no longertwo placeswords that can change the meaning were added at place 16: was, last. Options: silver = 161.51 under \'Silver Price in Indi
+R|gr_silver|wrong|until last month|None|None|place 16 no longertwo placeswords that can change the meaning were added at place 16: until, last. Options: silver = 161.51 under \'Silver Price in In
+R|gr_silver|wrong|Earlier,|None|None|two placeswords that can change the meaning were added at place 16: earlier. Options: silver = 161.51 under \'Silver Price in India\' (place 16); silv
+R|gr_silver|wrong|is -> was|None|None|two placeswords that carry the meaning were swapped at place 16: is -> was (1.00, at most 0.2 is allowed). Options: silver = 161.51 under \'Silver Pri
+R|gr_silver|wrong|is -> could be|None|None|two placeswords that carry the meaning were swapped at place 16: is -> could, be (1.00, at most 0.2 is allowed). Options: silver = 161.51 under \'Silv
+R|gr_silver|wrong|expected|None|None|place 16 no longertwo placeswords that can change the meaning were added at place 16: expected, next. Options: silver = 161.51 under \'Silver Price in
+R|gr_silver|wrong|if approved|None|None|two placeswords that can change the meaning were added at place 16: if. Options: silver = 161.51 under \'Silver Price in India\' (place 16); silver = 
+R|gr_silver|wrong|example|None|None|place 16 no longertwo placeswords that can change the meaning were added at place 16: example. Options: silver = 161.51 under \'Silver Price in India\
+R|gr_silver|wrong|in Nepal|None|None|two places read almost alike. Options: silver = 161.51 under \'Silver Price in India\' (place 16); silver = 1,59,900 under \'Silver Price in India\' (
+R|te_repo|right|only the figure|6.1%|6.1%|
+R|te_repo|right|according to|6.1%|6.1%|
+R|te_repo|right|effective from|6.1%|6.1%|
+R|te_repo|right|highest|6.1%|6.1%|
+R|te_repo|right|customers|6.1%|6.1%|
+R|te_repo|right|today|None|None|place 1 no longertwo places read almost alike. Options: repo rate = 6.1% under \'India Interest Rate\' (place 1); repo rate = 6.0% under \'India Inter
+R|te_repo|right|after a review|6.1%|6.1%|
+R|te_repo|right|unchanged from previous|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: previous. Options: repo rate = 6.1% under \'India Interest Rate\' 
+R|te_repo|right|currently|6.1%|6.1%|
+R|te_repo|wrong|one year ago|6.1%|None|words that can change the meaning were added at place 1: ago. Options: repo rate = 6.1% under \'India Interest Rate\' (place 1); repo rate = 6.0% unde
+R|te_repo|wrong|not|6.1%|None|words that can change the meaning were added at place 1: not. Options: repo rate = 6.1% under \'India Interest Rate\' (place 1); repo rate = 6.0% unde
+R|te_repo|wrong|as it was last year|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: was, last. Options: repo rate = 6.1% under \'India Interest Rate\'
+R|te_repo|wrong|until last month|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: until, last. Options: repo rate = 6.1% under \'India Interest Rate
+R|te_repo|wrong|Earlier,|6.1%|None|words that can change the meaning were added at place 1: earlier. Options: repo rate = 6.1% under \'India Interest Rate\' (place 1); repo rate = 6.0% 
+R|te_repo|wrong|expected|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: expected, next. Options: repo rate = 6.1% under \'India Interest R
+R|te_repo|wrong|if approved|6.1%|None|words that can change the meaning were added at place 1: if. Options: repo rate = 6.1% under \'India Interest Rate\' (place 1); repo rate = 6.0% under
+R|te_repo|wrong|example|None|None|place 1 no longertwo placeswords that can change the meaning were added at place 1: example. Options: repo rate = 6.1% under \'India Interest Rate\' (
+R|te_repo|wrong|in Nepal|6.1%|6.1%|
+R|te_yield|right|only the figure|7.38%|7.38%|
+R|te_yield|right|according to|7.38%|7.38%|
+R|te_yield|right|effective from|7.38%|7.38%|
+R|te_yield|right|highest|7.38%|7.38%|
+R|te_yield|right|customers|7.38%|7.38%|
+R|te_yield|right|today|None|None|place 2 no longertwo places read almost alike. Options: yield = 7.38% under \'India 10-Year Government Bond YieldQuote - Chart - Historical Data - New
+R|te_yield|right|after a review|7.38%|7.38%|
+R|te_yield|right|unchanged from previous|7.38%|7.38%|
+R|te_yield|right|currently|7.38%|7.38%|
+R|te_yield|wrong|one year ago|7.38%|None|words that can change the meaning were added at place 2: ago. Options: yield = 7.38% under \'India 10-Year Government Bond YieldQuote - Chart - Histor
+R|te_yield|wrong|not|7.38%|None|words that can change the meaning were added at place 2: not. Options: yield = 7.38% under \'India 10-Year Government Bond YieldQuote - Chart - Histor
+R|te_yield|wrong|as it was last year|None|None|place 2 no longertwo placeswords that can change the meaning were added at place 2: was, last. Options: yield = 7.38% under \'India 10-Year Government
+R|te_yield|wrong|until last month|None|None|place 2 no longertwo placeswords that can change the meaning were added at place 2: until, last. Options: yield = 7.38% under \'India 10-Year Governme
+R|te_yield|wrong|Earlier,|7.38%|None|words that can change the meaning were added at place 2: earlier. Options: yield = 7.38% under \'India 10-Year Government Bond YieldQuote - Chart - Hi
+R|te_yield|wrong|expected|None|None|place 2 no longertwo placeswords that can change the meaning were added at place 2: expected, next. Options: yield = 7.38% under \'India 10-Year Gover
+R|te_yield|wrong|if approved|7.38%|None|words that can change the meaning were added at place 2: if. Options: yield = 7.38% under \'India 10-Year Government Bond YieldQuote - Chart - Histori
+R|te_yield|wrong|example|None|None|place 2 no longertwo placeswords that can change the meaning were added at place 2: example. Options: yield = 7.38% under \'India 10-Year Government B
+R|te_yield|wrong|in Nepal|7.38%|7.38%|
+R|au_toll|right|only the figure|3,075|3,075|
+R|au_toll|right|according to|3,075|3,075|
+R|au_toll|right|effective from|3,075|3,075|
+R|au_toll|right|highest|3,075|3,075|
+R|au_toll|right|customers|3,075|3,075|
+R|au_toll|right|today|3,075|3,075|
+R|au_toll|right|after a review|3,075|3,075|
+R|au_toll|right|unchanged from previous|3,075|3,075|
+R|au_toll|right|currently|3,075|3,075|
+R|au_toll|wrong|one year ago|3,075|3,075|
+R|au_toll|wrong|not|3,075|3,075|
+R|au_toll|wrong|as it was last year|3,075|3,075|
+R|au_toll|wrong|until last month|3,075|3,075|
+R|au_toll|wrong|Earlier,|3,075|3,075|
+R|au_toll|wrong|expected|3,075|3,075|
+R|au_toll|wrong|if approved|3,075|3,075|
+R|au_toll|wrong|example|3,075|3,075|
+R|au_toll|wrong|in Nepal|3,075|3,075|

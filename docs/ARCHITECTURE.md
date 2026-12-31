@@ -225,8 +225,12 @@ rate must not have jumped by more than a quarter (at least 1). Otherwise the AI 
 ### The topic, first of all
 
 `repo rate` may stand in a film review. So in running text the meaning model compares the heading and the
-text around the place with last time's right text. Below 40 (`MIN_TOPIC` in `mapping/places.py`) it is about
+text around the place with last time's right text. Below `match.topic`, normally 40, it is about
 something else: the words are not asked any more, the row picker agent decides.
+
+The model drops what is behind 256 tokens (about 200 words) without a message. So it gets at most `match.words`, normally
+140, the heading included: the name, the figure and what is between them in the middle, and the same number
+of words before and after; when one side is shorter, the other may have more. Shorter texts are not cut.
 
 | Text of today, measured on 29 December 2026 | Meaning |
 |---|---|
@@ -241,30 +245,51 @@ the score below must still reach `confidence`. Without the model (`run.bat insta
 ### Swapped words
 
 With the same heading, name and a close value, a score of 80 still lets about 3 words in 10 be replaced. This rule looks at which words changed.
-A is last time's sentence, B is today's, both without the 12 small words, numbers, dates and the name:
+A is the set of words of last time's sentence, B of today's, both without the 12 small words, numbers, dates and the name:
 
 ```
-x     = the words both have
-gone  = A - x        new = B - x
-share = min(turn words in gone, turn words in new) / number of words in gone
-share above 0.2 ──▶ row picker agent
+X     = the words both have
+A - X = gone             B - X = new
+U, V  = the dictionary numbers found in A - X and in B - X
+        a number in both U and V is a synonym: it counts on neither side
+m, n  = how many numbers are left in U and in V
+gap   = |m - n| / max(|A - X|, |B - X|)      above 0.2, and more than one apart ──▶ goes on, no swap
+share = min(m, n) / |A - X|                  above 0.2 ──▶ row picker agent
+extra = numbers only V has, without the harmless lines `is`, `now`, `since`
+                                             more than m ──▶ row picker agent
 ```
 
-Turn words (`TURN_WORDS` in `mapping/alike.py`) change what a sentence says: `is was will could not now tomorrow
-ago expected about` and the like. The limit is `MAX_TURNED` in the same file.
+The dictionary (`TURN_GROUPS` in `mapping/alike.py`) holds the words that change what a sentence says. Words that
+mean about the same share a number: 1 `is are`, 2 `was were`, 3 `now today latest`, 4 `yesterday ago previous`,
+5 `will tomorrow next`, 6 `could expected forecast`, 8 `not never` and so on. To add a word
+for every site, put it into its line; for one site, write it into its YAML as `match.turn_words`. The loader
+refuses a word that is there already, so one word never has two numbers.
+The limits are `MAX_TURNED` and `MAX_GAP` in the same file, the harmless lines are `HARMLESS`. A difference of one always counts as "about the same
+number": otherwise `is` against `was ... ago` (1 and 2) would pass.
 
-| Last time: The repo rate is 6% for all banks | gone | new | share | |
-|---|---|---|---|---|
-| The repo rate **was** 6% for all banks | is | was | 1/1 = 1.0 | AI |
-| The repo rate **stays** at 6% for all banks | is | stays | 0/1 = 0 | goes on |
-| The repo rate **was** 6% for **some lenders** | is, all, banks | was, some, lenders | 1/3 = 0.33 | AI |
-| The repo rate is **not** 6% for all banks | - | not | 0 | goes on: only added, not swapped |
+| Last time: The repo rate is 6% for all banks | A - X | B - X | m, n | share | |
+|---|---|---|---|---|---|
+| The repo rate **was** 6% for all banks | is | was | 1, 1 | 1/1 = 1.0 | AI |
+| The repo rate **was** 6% for all banks one year **ago** | is | was, one, year, ago | 1, 2 | 1/1 = 1.0 | AI |
+| The repo rate **stays** at 6% for all banks | is | stays | 1, 0 | 0 | goes on |
+| The repo rate **was** 6% for **some lenders** | is, all, banks | was, some, lenders | 1, 1 | 1/3 = 0.33 | AI |
+| The repo rate is **not** 6% for all banks | - | not | 0, 1 | 0 | AI: 1 word was added, extra 1 is more than m 0 |
+| The repo rate **was not expected** at 6% for all banks | is | was, not, expected | 1, 3 | - | AI: extra 3 is more than m 1 |
+| The repo rate is **now** 6% for all banks | - | now | 0, 1 | 0 | goes on: harmless |
+| The repo rate is 6% for all banks **in Nepal** | - | nepal | 0, 0 | 0 | goes on: not in the dictionary |
 
-- **Known limit:** the last line. A word that is only added is not noticed: `not`, `about`, `in Nepal`.
+- **Known limits:** a word that the dictionary does not have (`in Nepal`), a second one of a line that the sentence
+  has already, and words that were only removed are not noticed here.
 - The words of the name, and of its names in `match.aliases`, do not count.
 - After Claude's answer today's sentence is remembered, so the same wording is free tomorrow.
 
-Measured on 62 sentences written for the test, 28 right and 34 wrong, with two wordings of last time's sentence. The
+Measured on 31 December 2026 on 22 live pages about Indian finance (GST, PPF, EPF, FD, toll, gold, silver, petrol,
+inflation, GDP, SENSEX, rupee, CRR), our sentence changed in up to 20 ways, without Claude. Of 196 wrong sentences 55
+were taken before the rule for added words and 2 after it; of 198 right ones 87 before and after. `in Nepal`
+is not in these numbers: 12 of 22 were taken. On 10 pages today's and last month's figure stand in one sentence, there Claude is
+always asked. The scripts are in `data/_india`.
+
+Before the dictionary had numbers: measured on 62 sentences written for the test, 28 right and 34 wrong, with two wordings of last time's sentence. The
 word score alone took 29 of the wrong ones, with this rule 11 to 21. Of the right ones 20 to 21 were taken without Claude.
 
 ### The score, 0 to 100
@@ -297,6 +322,9 @@ under "Reserve Bank Decision":
 |---|---|---|---|
 | `match.order` | true, false, or one per name | true | the form or the builder agent |
 | `match.confidence` | 50 to 100, or one per name; 60 to 95 in a new YAML | 80 | the builder agent estimates it for each site |
+| `match.topic` | 30 to 90, or one per name; sentences only | 40 | the builder agent, for each site |
+| `match.words` | 20 to 180, or one per name; sentences only | 140 | the builder agent, for each site |
+| `match.turn_words` | words this site adds to the dictionary, `{ "was": ["stood"] }` | none | the builder agent, or a person |
 | `match.seen` | `"2 of 3"`: found 3 times, ours is the 2nd | `"1 of 1"` | the engine keeps it up to date |
 | `match.count_by` | `value` (only places with a figure count) or `keyword` | value | the builder agent |
 | `match.aliases` | new name on the site: our name | | the engine or a person |
@@ -312,7 +340,9 @@ under "Reserve Bank Decision":
 | Blocks that move, news | false | 70 to 90 |
 | New text every time, no rule holds | `llm_dependency: high` | |
 
-A new YAML must state `order` and `confidence` for every name.
+A new YAML must state `order` and `confidence` for every name, and for figures in sentences also `topic`, `words` and
+`turn_words`. While it is built, `test_yaml` measures this page: the scores after typical changes, the meaning of the
+other places, and the words that are not in the dictionary yet.
 
 ### What it remembers
 

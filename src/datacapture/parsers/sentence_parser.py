@@ -227,12 +227,14 @@ def parse(content: bytes, spec: ParseSpec, name_group: str, value_group: str) ->
             target = ours.get(normalise_key(match.group()))
             if target is None:
                 continue
-            around = tuple(s.text[:MAX_SENTENCE] for s in (
-                *lines[max(0, at - CONTEXT):at], *lines[at + 1:at + 1 + CONTEXT])
-                if s.heading == line.heading and s.text not in headings)    # not the next story's
+            above, below = ([s.text[:MAX_SENTENCE] for s in part       # not the next story's
+                             if s.heading == line.heading and s.text not in headings]
+                            for part in (lines[max(0, at - CONTEXT):at],
+                                         lines[at + 1:at + 1 + CONTEXT]))
             values, loose = _read(line.text, found, n, target, wanted)
             place = Place(line.heading, table=-1 - at, order=line.order,
-                          sentence=line.text[:MAX_SENTENCE], around=around, loose=loose)
+                          sentence=line.text[:MAX_SENTENCE], around=(*above, *below),
+                          before=len(above), loose=loose)
             if wanted.mentions:
                 values = values or [("", "", 0)]
             rows += [DictRow({name_group: target, value_group: v},
