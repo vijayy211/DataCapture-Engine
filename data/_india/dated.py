@@ -1,6 +1,6 @@
 """Our sentence of each live page, changed as a website could change it. Without Claude: TAKEN or
 ASKED. `python edits.py old|new`: without and with the rule for words that were only added."""
-import sys; sys.path[:0]=["data/_india","src","ceo_platform/services"]
+import sys; sys.path[:0]=["data/_india","src","demo_platform/services"]
 import re, dataclasses, tempfile, collections, pathlib
 from datacapture import settings; settings.load_env()
 from datacapture.mapping import alike, places, semantic

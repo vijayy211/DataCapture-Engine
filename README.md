@@ -37,7 +37,8 @@ A new website: copy `register\TEMPLATE.xlsx`, fill it, then `.\run.bat register 
 | `data/` (rest) | memory of the last run, held rows, log, old YAMLs. See the runbook before you delete |
 | `src/datacapture/` | the engine; the agents are in `agents/`, `repair/` and `llm/` |
 | `samples/` | two test pages and three YAMLs to copy from |
-| `scripts/`, `demo_single_figure/` | the demos, and helper scripts |
+| `demo_platform/` | the control panel in the browser, open it with `demo_platform\start.bat` |
+| `scripts/` | the demos, and helper scripts |
 | `tests/` | the tests, `.\run.bat test` |
 | `archive/` | backups and removed files |
 

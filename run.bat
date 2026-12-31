@@ -41,11 +41,10 @@ REM   run.bat approvals               config changes awaiting sign-off
 REM   run.bat approve <source>        accept a proposed change AND write the YAML
 REM   run.bat reject <source>         discard it
 REM   run.bat prompt <source>         show the brief the LLM would get
-REM   ---- THE THREE DEMOS, see docs\DEMO.md ----------------------------------
+REM   ---- THE TWO DEMOS -----------------------------------------------------
 REM   run.bat demo-ceo                the whole story in 6 steps, for an audience
 REM   run.bat demo-register sentence  Claude agents register a new website, live
-REM   run.bat demo-sites              3 small websites that change, page by page
-REM   Add no-llm to demo-ceo or demo-sites: free, shows where it would stop
+REM   Add no-llm to demo-ceo: free, shows where it would stop
 REM   ------------------------------------------------------------------------
 REM   run.bat install-semantic        optional, once: meaning search for renamed rows
 REM   run.bat ca-bundle               rebuild the corporate CA bundle
@@ -57,7 +56,6 @@ cd /d "%~dp0"
 if /i "%~1"=="ca-bundle" goto :cabundle
 if /i "%~1"=="test" goto :test
 if /i "%~1"=="run"  goto :run
-if /i "%~1"=="demo-sites" goto :demosites
 if /i "%~1"=="demo-ceo" goto :democeo
 if /i "%~1"=="install-semantic" goto :semantic
 if /i "%~1"=="demo-register" goto :demoregister
@@ -68,10 +66,6 @@ if "%~3"=="" ("%PY%" -m datacapture.cli run %2) else ("%PY%" -m datacapture.cli 
 goto :eof
 :cabundle
 "%PY%" scripts\build_ca_bundle.py
-goto :eof
-
-:demosites
-"%PY%" demo_single_figure\run_demo.py %2 %3 %4 %5
 goto :eof
 
 :demoregister

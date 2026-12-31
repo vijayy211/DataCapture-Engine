@@ -50,7 +50,7 @@ cd C:\S2\Git\Production\DataCapture-Engine
 | `.\run.bat ca-bundle` | builds the certificate file again |
 | `.\run.bat install-semantic` | optional: the meaning model. Stops text about another topic, suggests renamed rows |
 | `.\run.bat test` | the tests, no network |
-| `.\run.bat demo-ceo`, `demo-register`, `demo-sites` | see [DEMO.md](DEMO.md) |
+| `.\run.bat demo-ceo`, `demo-register` | the demos in the terminal |
 
 The exit code is `1` when a source failed or was held. A scheduler can use that.
 
